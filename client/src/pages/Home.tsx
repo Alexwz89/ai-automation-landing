@@ -223,31 +223,52 @@ function UserPersonaSection() {
     {
       icon: BookOpen,
       title: "AI自动化新手",
-      description: "想了解AI自动化能做什么,还没有明确的业务场景",
-      pain: "不知道从哪里开始学习",
-      solution: "知识星球提供入门资讯和案例",
-      recommendation: "知识星球",
-      price: "¥388/年",
+      stage: "探索阶段",
+      description: "对AI自动化感兴趣,但不确定能做什么",
+      problems: [
+        "网上信息太零散,不知道从哪里开始",
+        "不确定AI自动化是否适合自己",
+        "想先了解再决定是否深入学习"
+      ],
+      needs: [
+        "需要:持续的资讯和案例输入",
+        "需要:低成本的试错机会",
+        "需要:行业动态和趋势追踪"
+      ],
       color: "from-accent/20 to-accent/5"
     },
     {
       icon: TrendingUp,
       title: "技能提升者",
-      description: "想系统学习n8n和AI工具,为未来业务做准备",
-      pain: "自学效率低,缺少反馈",
-      solution: "伴学营提供系统课程和社群答疑",
-      recommendation: "伴学营",
-      price: "¥1,999",
+      stage: "学习阶段",
+      description: "想系统掌握n8n和AI工具,提升竞争力",
+      problems: [
+        "自学效率低,遇到问题没人问",
+        "学习进度拖拖拉拉,容易放弃",
+        "学了基础,不知道如何进阶"
+      ],
+      needs: [
+        "需要:成体系的课程和学习路径",
+        "需要:社群答疑和学习节奏保障",
+        "需要:实战案例和持续更新"
+      ],
       color: "from-primary/20 to-primary/5"
     },
     {
       icon: Rocket,
       title: "业务落地者",
-      description: "有明确的业务场景,需要专业指导快速落地",
-      pain: "不知道如何将想法变成现实",
-      solution: "陪跑营提供1v1定制方案和全程陪跑",
-      recommendation: "陪跑营",
-      price: "¥9,800",
+      stage: "落地阶段",
+      description: "有明确业务场景,需要快速落地见效",
+      problems: [
+        "不知道技术选型和架构设计",
+        "担心走弯路,浪费时间和成本",
+        "缺少经验,不确定方案可行性"
+      ],
+      needs: [
+        "需要:1v1定制方案和技术选型",
+        "需要:全程陪跑和关键节点指导",
+        "需要:确保落地成功和后续迭代能力"
+      ],
       color: "from-secondary/20 to-secondary/5"
     }
   ];
@@ -276,8 +297,13 @@ function UserPersonaSection() {
               <div className={`absolute inset-0 bg-gradient-to-br ${persona.color} rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
               
               <div className="relative space-y-4">
-                <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <persona.icon className="w-7 h-7 text-primary" />
+                <div className="flex items-start justify-between">
+                  <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                    <persona.icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <div className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                    {persona.stage}
+                  </div>
                 </div>
                 
                 <div>
@@ -289,31 +315,35 @@ function UserPersonaSection() {
                   </p>
                 </div>
                 
-                <div className="pt-4 border-t border-border/50 space-y-3">
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-destructive/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <div className="w-2 h-2 rounded-full bg-destructive" />
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">痛点:</span> {persona.pain}
+                <div className="pt-4 border-t border-border/50 space-y-4">
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-foreground flex items-center gap-2">
+                      <div className="w-4 h-4 rounded-full bg-destructive/20 flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-destructive" />
+                      </div>
+                      当前困扰
                     </p>
+                    <ul className="space-y-1.5 pl-6">
+                      {persona.problems.map((problem, idx) => (
+                        <li key={idx} className="text-xs text-muted-foreground leading-relaxed">
+                          • {problem}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                   
-                  <div className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">方案:</span> {persona.solution}
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-foreground flex items-center gap-2">
+                      <Check className="w-4 h-4 text-primary" />
+                      解决思路
                     </p>
-                  </div>
-                </div>
-                
-                <div className="pt-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-1">推荐方案</p>
-                    <p className="font-bold text-primary">{persona.recommendation}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-mono text-lg font-bold">{persona.price}</p>
+                    <ul className="space-y-1.5 pl-6">
+                      {persona.needs.map((need, idx) => (
+                        <li key={idx} className="text-xs text-primary leading-relaxed font-medium">
+                          {need}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>
