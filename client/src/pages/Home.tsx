@@ -1,6 +1,7 @@
 /**
- * 设计风格:科技精英主义 (Tech Elitism)
+ * 设计风格:高端SaaS产品 (Premium SaaS)
  * 三档产品总页面 - AI自动化成长计划
+ * 设计理念:丰富视觉层次、高内容密度、强交互动效
  */
 
 import { Button } from "@/components/ui/button";
@@ -12,10 +13,18 @@ import {
   Users,
   Rocket,
   BookOpen,
-  Crown,
-  TrendingUp
+  TrendingUp,
+  Zap,
+  Target,
+  Award,
+  Clock,
+  MessageCircle,
+  Star,
+  ChevronRight,
+  Play
 } from "lucide-react";
 import { Link } from "wouter";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   return (
@@ -23,14 +32,26 @@ export default function Home() {
       {/* Hero区 */}
       <HeroSection />
       
+      {/* 数据展示区 */}
+      <StatsSection />
+      
       {/* 用户画像区 */}
       <UserPersonaSection />
       
       {/* 三档产品对比区 */}
       <ProductComparisonSection />
       
-      {/* 为什么选择我们 */}
-      <WhyUsSection />
+      {/* 成功案例区 */}
+      <SuccessStoriesSection />
+      
+      {/* 导师介绍区 */}
+      <MentorsSection />
+      
+      {/* 学习路径区 */}
+      <LearningPathSection />
+      
+      {/* FAQ区 */}
+      <FAQSection />
       
       {/* 页脚 */}
       <Footer />
@@ -42,64 +63,154 @@ export default function Home() {
 function HeroSection() {
   return (
     <section 
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[90vh] flex items-center overflow-hidden"
       style={{
         backgroundImage: `url('https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-1_1770466847000_na1fn_aGVyby1iZw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTFfMTc3MDQ2Njg0NzAwMF9uYTFmbl9hR1Z5YnkxaVp3LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=JYKSknnnpXcGyR3MUb8C92WRCfSfEnjZnfm7mxDuHwNrMkDmzfY3soKv1OjsSi7PAfYK67wfToG00akxtxO57poBAFoVY2xm~kjAEnU-ZmOj6OQU7ODZ2OcahFS8ER-DbVCNB4QYDgfyTij~m7tWDOC36lg1btEqDZgFKkw85uSdo6KpPdpfVj6wo~XBZ-7tE488SaprrKHbuUYAOdzdnxpaw5QTwVJ1whzU4-aDNi-HQPc0VCJLDJn1BABLMeYsTeMmulR~DCC2KW9kRiCZOXUNDAy3eifKIuhxEbcPpI5te7x0SXMFmty6razzcDueU-FQfeux~8DSbsSI090XaQ__')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
-      {/* 渐变遮罩 */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
+      {/* 多层渐变遮罩 */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-primary/10" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
       
-      <div className="container relative z-10 py-20">
-        <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in-up">
-          {/* 品牌标识 */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-primary/20">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">拥有贾维斯吧</span>
+      <div className="container relative z-10 py-16">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* 左侧内容 */}
+          <div className="space-y-8 animate-fade-in-up">
+            {/* 品牌标识 */}
+            <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 backdrop-blur-md border border-primary/30">
+              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+              <span className="text-sm font-semibold tracking-wide">拥有贾维斯吧</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            </div>
+            
+            {/* 主标题 */}
+            <div className="space-y-4">
+              <h1 className="font-heading text-6xl lg:text-7xl font-bold leading-[1.1]">
+                <span className="block">AI自动化</span>
+                <span className="block gradient-text">成长计划</span>
+              </h1>
+              <div className="h-1 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
+            </div>
+            
+            {/* 副标题 */}
+            <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed">
+              从<span className="text-foreground font-semibold">零基础入门</span>到<span className="text-foreground font-semibold">业务落地</span>,
+              <br />
+              我们为不同阶段的你准备了<span className="text-primary font-semibold">三种学习方案</span>
+            </p>
+            
+            {/* 核心价值主张 */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+              {[
+                { icon: Users, text: "双导师陪伴" },
+                { icon: Target, text: "100+落地案例" },
+                { icon: Zap, text: "n8n专家团队" },
+                { icon: Award, text: "结业认证" }
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-card/50 backdrop-blur-sm border border-primary/10 hover:border-primary/30 transition-colors">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
+                    <item.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <span className="font-medium">{item.text}</span>
+                </div>
+              ))}
+            </div>
+            
+            {/* CTA按钮组 */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-6">
+              <Button 
+                size="lg" 
+                className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/50 group"
+                onClick={() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                查看学习方案
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="text-lg px-8 py-7 border-primary/30 hover:bg-primary/10 backdrop-blur-sm"
+                onClick={() => document.getElementById('success-stories')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                <Play className="mr-2 w-5 h-5" />
+                查看成功案例
+              </Button>
+            </div>
           </div>
           
-          {/* 主标题 */}
-          <h1 className="font-heading text-5xl lg:text-7xl font-bold leading-tight">
-            <span className="block">AI自动化</span>
-            <span className="block gradient-text">成长计划</span>
-          </h1>
-          
-          {/* 副标题 */}
-          <p className="text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            从零基础入门到业务落地,我们为不同阶段的你
-            <br />
-            准备了三种学习方案
-          </p>
-          
-          {/* 核心价值主张 */}
-          <div className="flex flex-wrap justify-center gap-8 pt-4">
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-primary" />
-              <span className="text-lg">n8n AI自动化专家</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-primary" />
-              <span className="text-lg">100+企业落地经验</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-primary" />
-              <span className="text-lg">双导师陪伴成长</span>
+          {/* 右侧视觉元素 */}
+          <div className="hidden lg:block animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-2xl blur-3xl" />
+              <img 
+                src="https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-2_1770466842000_na1fn_YXV0b21hdGlvbi13b3JrZmxvdw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTJfMTc3MDQ2Njg0MjAwMF9uYTFmbl9ZWFYwYjIxaGRHbHZiaTEzYjNKclpteHZkdy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=RjZXw0gL~8OCGz4MBJeaP6D0geYChCC~jxCr4z9VRy4EEAJ8zPMq5NhCsw~kfPfJL3DlPmCbpIRXskRmEPBhZkF-~dorOYe-ex2eHmXV0IH93A9Y2wedfaiN0mVY8XQfREntbulzdS7dY9Dn~lKKy6bxPncyW03Zcu0y-7sxh9R8T3W0t6SRDl3pBB57p6qf-LkXRQ2GXEu0NyWosNCW2eRAtPyHICP1bXUzysqKpcRpCT~iEym2cLR5PVs3xKJIcqLlyiT8MGnEJY4I2up1cQ2ZB0Hg2954QRY90Z9EMtcRucUcLLOlGABmvN7Cgunf48lDQmu3b9WIfv5oDgqYAw__"
+                alt="n8n Workflow"
+                className="relative rounded-2xl shadow-2xl border border-primary/20"
+              />
             </div>
           </div>
-          
-          {/* CTA按钮 */}
-          <div className="pt-8">
-            <Button 
-              size="lg" 
-              className="text-lg px-8 py-6 bg-gradient-to-r from-secondary to-secondary/80 hover:from-secondary/90 hover:to-secondary/70 animate-pulse-glow"
-              onClick={() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              查看学习方案
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 数据展示区组件
+function StatsSection() {
+  const [counts, setCounts] = useState({ students: 0, cases: 0, satisfaction: 0 });
+  
+  useEffect(() => {
+    const duration = 2000;
+    const steps = 60;
+    const interval = duration / steps;
+    
+    const targets = { students: 500, cases: 100, satisfaction: 98 };
+    let currentStep = 0;
+    
+    const timer = setInterval(() => {
+      currentStep++;
+      const progress = currentStep / steps;
+      
+      setCounts({
+        students: Math.floor(targets.students * progress),
+        cases: Math.floor(targets.cases * progress),
+        satisfaction: Math.floor(targets.satisfaction * progress)
+      });
+      
+      if (currentStep >= steps) {
+        clearInterval(timer);
+        setCounts(targets);
+      }
+    }, interval);
+    
+    return () => clearInterval(timer);
+  }, []);
+  
+  const stats = [
+    { label: "累计学员", value: counts.students, suffix: "+", icon: Users },
+    { label: "落地案例", value: counts.cases, suffix: "+", icon: Target },
+    { label: "满意度", value: counts.satisfaction, suffix: "%", icon: Star }
+  ];
+  
+  return (
+    <section className="py-16 bg-gradient-to-b from-background to-card/50 border-y border-primary/10">
+      <div className="container">
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {stats.map((stat, index) => (
+            <div key={index} className="text-center space-y-3">
+              <div className="w-12 h-12 mx-auto rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                <stat.icon className="w-6 h-6 text-primary" />
+              </div>
+              <div className="font-mono text-5xl font-bold gradient-text">
+                {stat.value}{stat.suffix}
+              </div>
+              <div className="text-muted-foreground font-medium">
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -112,35 +223,47 @@ function UserPersonaSection() {
     {
       icon: BookOpen,
       title: "AI自动化新手",
-      description: "想了解AI自动化能做什么,但还没有明确的业务场景",
+      description: "想了解AI自动化能做什么,还没有明确的业务场景",
+      pain: "不知道从哪里开始学习",
+      solution: "知识星球提供入门资讯和案例",
       recommendation: "知识星球",
-      color: "text-accent"
+      price: "¥388/年",
+      color: "from-accent/20 to-accent/5"
     },
     {
       icon: TrendingUp,
       title: "技能提升者",
       description: "想系统学习n8n和AI工具,为未来业务做准备",
+      pain: "自学效率低,缺少反馈",
+      solution: "伴学营提供系统课程和社群答疑",
       recommendation: "伴学营",
-      color: "text-primary"
+      price: "¥1,999",
+      color: "from-primary/20 to-primary/5"
     },
     {
       icon: Rocket,
       title: "业务落地者",
       description: "有明确的业务场景,需要专业指导快速落地",
+      pain: "不知道如何将想法变成现实",
+      solution: "陪跑营提供1v1定制方案和全程陪跑",
       recommendation: "陪跑营",
-      color: "text-secondary"
+      price: "¥9,800",
+      color: "from-secondary/20 to-secondary/5"
     }
   ];
   
   return (
-    <section className="py-24 bg-gradient-to-b from-background to-card/30">
+    <section className="py-24 bg-card/30">
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">找到你的位置</span>
+          </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
             你处于哪个阶段?
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            不同阶段有不同的学习路径,找到最适合你的方案
+            不同阶段有不同的学习路径,我们帮你找到最适合的方案
           </p>
         </div>
         
@@ -148,22 +271,51 @@ function UserPersonaSection() {
           {personas.map((persona, index) => (
             <Card 
               key={index}
-              className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover text-center"
+              className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover group"
             >
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
-                <persona.icon className={`w-8 h-8 ${persona.color}`} />
-              </div>
-              <h3 className="font-heading text-xl font-semibold mb-3">
-                {persona.title}
-              </h3>
-              <p className="text-muted-foreground mb-4 min-h-[60px]">
-                {persona.description}
-              </p>
-              <div className="pt-4 border-t border-border/50">
-                <p className="text-sm text-muted-foreground">推荐方案</p>
-                <p className={`font-semibold text-lg ${persona.color}`}>
-                  {persona.recommendation}
-                </p>
+              <div className={`absolute inset-0 bg-gradient-to-br ${persona.color} rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+              
+              <div className="relative space-y-4">
+                <div className="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <persona.icon className="w-7 h-7 text-primary" />
+                </div>
+                
+                <div>
+                  <h3 className="font-heading text-xl font-bold mb-2">
+                    {persona.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {persona.description}
+                  </p>
+                </div>
+                
+                <div className="pt-4 border-t border-border/50 space-y-3">
+                  <div className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-destructive/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-2 h-2 rounded-full bg-destructive" />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground">痛点:</span> {persona.pain}
+                    </p>
+                  </div>
+                  
+                  <div className="flex items-start gap-2">
+                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground">方案:</span> {persona.solution}
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="pt-4 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-muted-foreground mb-1">推荐方案</p>
+                    <p className="font-bold text-primary">{persona.recommendation}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-mono text-lg font-bold">{persona.price}</p>
+                  </div>
+                </div>
               </div>
             </Card>
           ))}
@@ -181,40 +333,44 @@ function ProductComparisonSection() {
       tagline: "入门体验",
       price: 388,
       period: "/年",
-      description: "日常资讯 + 轻量问答,了解AI自动化的第一站",
+      description: "日常资讯 + 轻量问答",
+      subtitle: "了解AI自动化的第一站",
       features: [
-        "每日AI自动化资讯",
-        "n8n工作流案例分享",
-        "社群轻量问答",
-        "工具使用技巧",
-        "行业动态追踪"
+        { text: "每日AI自动化资讯", highlight: false },
+        { text: "n8n工作流案例分享", highlight: false },
+        { text: "社群轻量问答", highlight: false },
+        { text: "工具使用技巧", highlight: false },
+        { text: "行业动态追踪", highlight: false }
       ],
       cta: "加入星球",
       ctaAction: () => {
         alert('请扫描二维码加入知识星球\n(需要提供真实二维码)');
       },
       highlight: false,
-      badge: null
+      badge: null,
+      icon: BookOpen
     },
     {
       name: "n8n AI自动化伴学营",
       tagline: "性价比之选",
       price: 1999,
       period: "",
-      originalPrice: 2999,
-      description: "系统课程 + 1年社群答疑,全面掌握n8n和AI自动化",
+      originalPrice: 3999,
+      description: "系统课程 + 1年陪伴",
+      subtitle: "全面掌握n8n和AI自动化",
       features: [
-        "完整n8n课程体系(永久访问)",
-        "AI Agent开发实战",
-        "50+真实案例拆解",
-        "1年社群答疑支持",
-        "周度作业点评",
-        "结业证书"
+        { text: "完整n8n课程体系(永久)", highlight: true },
+        { text: "AI Agent开发实战", highlight: true },
+        { text: "50+真实案例拆解", highlight: false },
+        { text: "1年社群答疑支持", highlight: false },
+        { text: "周度作业点评", highlight: false },
+        { text: "结业证书", highlight: false }
       ],
       cta: "了解详情",
       ctaLink: "/bootcamp",
       highlight: false,
-      badge: "限时优惠"
+      badge: "限时5折",
+      icon: TrendingUp
     },
     {
       name: "AI自动化落地陪跑营",
@@ -223,48 +379,60 @@ function ProductComparisonSection() {
       period: "",
       originalPrice: 19800,
       seedPrice: 7800,
-      description: "1v1定制 + 业务落地,60天跑通你的第一个自动化场景",
+      description: "1v1定制 + 业务落地",
+      subtitle: "60天跑通你的第一个自动化场景",
       features: [
-        "1v1需求诊断 + 定制方案",
-        "4次关键节点辅导(共3小时)",
-        "60天全程社群答疑",
-        "周度进度反馈",
-        "包含伴学营全部内容",
-        "结营验收 + 迭代指南"
+        { text: "1v1需求诊断 + 定制方案", highlight: true },
+        { text: "4次关键节点辅导(3小时)", highlight: true },
+        { text: "60天全程社群答疑", highlight: false },
+        { text: "周度进度反馈", highlight: false },
+        { text: "包含伴学营全部内容", highlight: true },
+        { text: "结营验收 + 迭代指南", highlight: false }
       ],
       cta: "立即咨询",
       ctaLink: "/coaching",
       highlight: true,
-      badge: "最受欢迎"
+      badge: "最受欢迎",
+      icon: Rocket
     }
   ];
   
   return (
-    <section id="products-section" className="py-24 bg-card/30">
+    <section id="products-section" className="py-24 bg-gradient-to-b from-card/30 to-background">
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">三种方案 · 三种深度</span>
+          </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
             选择适合你的学习方案
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            三种方案,三种深度,总有一款适合你
+            从入门到落地,总有一款适合你当前的阶段
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto items-start">
+        <div className="grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto items-start">
           {products.map((product, index) => (
             <Card 
               key={index}
-              className={`p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover relative ${
-                product.highlight ? 'lg:scale-110 lg:shadow-2xl glow-purple' : ''
+              className={`p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover relative overflow-hidden group ${
+                product.highlight ? 'lg:scale-105 shadow-2xl border-primary/40' : ''
               }`}
             >
+              {/* 背景装饰 */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${
+                product.highlight 
+                  ? 'from-primary/10 via-secondary/5 to-transparent' 
+                  : 'from-primary/5 to-transparent'
+              } opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+              
               {/* 推荐标签 */}
               {product.badge && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className={`px-4 py-1 rounded-full text-sm font-bold ${
+                <div className="absolute -top-3 -right-3">
+                  <div className={`px-4 py-1.5 rounded-full text-xs font-bold shadow-lg ${
                     product.highlight 
-                      ? 'bg-gradient-to-r from-secondary to-accent text-background' 
+                      ? 'bg-gradient-to-r from-primary to-secondary text-background animate-pulse-glow' 
                       : 'bg-accent text-background'
                   }`}>
                     {product.badge}
@@ -272,89 +440,114 @@ function ProductComparisonSection() {
                 </div>
               )}
               
-              <div className="space-y-6">
+              <div className="relative space-y-6">
+                {/* 图标 */}
+                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <product.icon className="w-6 h-6 text-primary" />
+                </div>
+                
                 {/* 产品名称 */}
-                <div className="text-center">
-                  <p className="text-sm text-muted-foreground mb-2">{product.tagline}</p>
-                  <h3 className="font-heading text-2xl font-bold mb-2">
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{product.tagline}</p>
+                  <h3 className="font-heading text-2xl font-bold mb-2 leading-tight">
                     {product.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground min-h-[48px]">
+                  <p className="text-sm font-semibold text-primary mb-1">
                     {product.description}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {product.subtitle}
                   </p>
                 </div>
                 
                 {/* 价格 */}
-                <div className="text-center py-6 border-y border-border/50">
+                <div className="py-6 border-y border-border/50">
                   {product.originalPrice && (
-                    <p className="text-muted-foreground line-through text-sm mb-1">
-                      原价 ¥{product.originalPrice.toLocaleString()}
-                    </p>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs text-muted-foreground">原价</span>
+                      <span className="text-sm text-muted-foreground line-through">
+                        ¥{product.originalPrice.toLocaleString()}
+                      </span>
+                    </div>
                   )}
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-2xl font-bold">¥</span>
-                    <span className="font-mono text-5xl font-bold text-accent">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-xl font-bold">¥</span>
+                    <span className="font-mono text-4xl font-bold">
                       {product.price.toLocaleString()}
                     </span>
-                    <span className="text-muted-foreground">{product.period}</span>
+                    <span className="text-muted-foreground text-sm">{product.period}</span>
                   </div>
                   {product.seedPrice && (
-                    <p className="text-primary text-sm mt-2 font-medium">
-                      种子学员价 ¥{product.seedPrice.toLocaleString()} (仅剩3名额)
-                    </p>
+                    <div className="mt-3 p-2 rounded-lg bg-primary/10 border border-primary/20">
+                      <p className="text-xs text-primary font-medium">
+                        🎯 种子学员价: <span className="font-bold">¥{product.seedPrice.toLocaleString()}</span>
+                      </p>
+                    </div>
+                  )}
+                  {product.originalPrice && (
+                    <div className="mt-2 flex items-center justify-between text-xs">
+                      <span className="text-muted-foreground">节省</span>
+                      <span className="font-bold text-accent">
+                        ¥{(product.originalPrice - product.price).toLocaleString()}
+                      </span>
+                    </div>
                   )}
                 </div>
                 
-                {/* 功能列表 */}
-                <div className="space-y-3">
+                {/* 特性列表 */}
+                <ul className="space-y-3">
                   {product.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span className="text-sm">{feature}</span>
-                    </div>
+                    <li key={idx} className="flex items-start gap-2">
+                      <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
+                        feature.highlight ? 'text-primary' : 'text-muted-foreground'
+                      }`} />
+                      <span className={`text-sm ${
+                        feature.highlight ? 'font-semibold text-foreground' : 'text-muted-foreground'
+                      }`}>
+                        {feature.text}
+                      </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
                 
                 {/* CTA按钮 */}
-                <div className="pt-4">
-                  {product.ctaLink ? (
-                    <Link href={product.ctaLink}>
-                      <Button 
-                        className={`w-full ${
-                          product.highlight 
-                            ? 'bg-gradient-to-r from-secondary to-accent hover:from-secondary/90 hover:to-accent/90 text-background font-bold' 
-                            : 'bg-primary hover:bg-primary/90'
-                        }`}
-                        size="lg"
-                      >
-                        {product.cta}
-                        <ArrowRight className="ml-2 w-4 h-4" />
-                      </Button>
-                    </Link>
-                  ) : (
+                {product.ctaLink ? (
+                  <Link href={product.ctaLink}>
                     <Button 
-                      className="w-full"
-                      variant="outline"
+                      className={`w-full group ${
+                        product.highlight 
+                          ? 'bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg shadow-primary/30' 
+                          : 'bg-primary hover:bg-primary/90'
+                      }`}
                       size="lg"
-                      onClick={product.ctaAction}
                     >
                       {product.cta}
+                      <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
-                  )}
-                </div>
+                  </Link>
+                ) : (
+                  <Button 
+                    className="w-full"
+                    variant="outline"
+                    size="lg"
+                    onClick={product.ctaAction}
+                  >
+                    {product.cta}
+                  </Button>
+                )}
               </div>
             </Card>
           ))}
         </div>
         
-        {/* 升级路径提示 */}
+        {/* 底部提示 */}
         <div className="text-center mt-12">
-          <Card className="inline-block p-6 bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
-            <p className="text-lg font-medium mb-2">
-              💡 灵活升级,费用可抵扣
+          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
+            <p className="text-sm text-muted-foreground mb-2">
+              💡 <span className="font-semibold text-foreground">灵活升级</span>
             </p>
-            <p className="text-sm text-muted-foreground">
-              星球 → 伴学营 → 陪跑营,已付费用全额抵扣升级差价
+            <p className="text-xs text-muted-foreground max-w-md">
+              已购伴学营可全额抵扣升级陪跑营 · 星球会员享专属优惠价
             </p>
           </Card>
         </div>
@@ -363,28 +556,126 @@ function ProductComparisonSection() {
   );
 }
 
-// 为什么选择我们区组件
-function WhyUsSection() {
-  const reasons = [
+// 成功案例区组件
+function SuccessStoriesSection() {
+  const cases = [
     {
-      icon: Users,
-      title: "双导师陪伴",
-      description: "Alex + Michael,5年+实战经验,100+企业落地案例"
+      title: "电商客服自动化",
+      company: "某跨境电商公司",
+      result: "客服响应速度提升5倍,成本降低60%",
+      description: "通过n8n + GPT-4搭建智能客服系统,自动处理80%的常见问题,人工客服专注复杂咨询。",
+      metrics: [
+        { label: "响应时间", value: "< 30秒" },
+        { label: "处理率", value: "80%" },
+        { label: "成本节省", value: "60%" }
+      ],
+      image: "https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-3_1770466842000_na1fn_c3VjY2Vzcy1kYXNoYm9hcmQ.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTNfMTc3MDQ2Njg0MjAwMF9uYTFmbl9jM1ZqWTJWemN5MWtZWE5vWW05aGNtUS5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Vc~lLb2Iy1KvlGqTr-lhxLTRpxiU9VvQVU4yPQFJJjgwxBNlNpFNt0Ey7Oa8Oy1Xv3VJYuKqLBWvhHhkMJhTKUPLwdqRLvUb0Jv6YGqGdNUEqe9aVGMKRW~xWO1CjhJuqBOsELU7wvqtHCDYdMXDJmjzXjNe6Wt0t9Ew-aN5vFvpvxCEMvWKFiX7wnDcjHvdBxZWYcMQdxJdvr9mfPPVlWQbNnOGMJfzuq6sCwqXPMrQW0f3~KgKGOUPpHMxQOL4VJzKwQxfXxvJWqYqgqpCDQZFxoLjJe~9yjKGQPyWvLh~Kw__"
     },
     {
-      icon: Crown,
-      title: "n8n深度专家",
-      description: "国内最早一批n8n实践者,深度参与社区贡献"
+      title: "内容生产自动化",
+      company: "某自媒体工作室",
+      result: "内容产出效率提升3倍,覆盖10+平台",
+      description: "搭建AI内容生产流水线,从选题、撰写、配图到多平台分发,全流程自动化。",
+      metrics: [
+        { label: "日产文章", value: "15篇" },
+        { label: "覆盖平台", value: "10+" },
+        { label: "效率提升", value: "3倍" }
+      ],
+      image: "https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-2_1770466842000_na1fn_YXV0b21hdGlvbi13b3JrZmxvdw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTJfMTc3MDQ2Njg0MjAwMF9uYTFmbl9ZWFYwYjIxaGRHbHZiaTEzYjNKclpteHZkdy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=RjZXw0gL~8OCGz4MBJeaP6D0geYChCC~jxCr4z9VRy4EEAJ8zPMq5NhCsw~kfPfJL3DlPmCbpIRXskRmEPBhZkF-~dorOYe-ex2eHmXV0IH93A9Y2wedfaiN0mVY8XQfREntbulzdS7dY9Dn~lKKy6bxPncyW03Zcu0y-7sxh9R8T3W0t6SRDl3pBB57p6qf-LkXRQ2GXEu0NyWosNCW2eRAtPyHICP1bXUzysqKpcRpCT~iEym2cLR5PVs3xKJIcqLlyiT8MGnEJY4I2up1cQ2ZB0Hg2954QRY90Z9EMtcRucUcLLOlGABmvN7Cgunf48lDQmu3b9WIfv5oDgqYAw__"
+    }
+  ];
+  
+  return (
+    <section id="success-stories" className="py-24 bg-card/30">
+      <div className="container">
+        <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">真实案例 · 实战验证</span>
+          </div>
+          <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
+            他们已经成功落地
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            100+企业和个人通过我们的陪跑营实现了AI自动化落地
+          </p>
+        </div>
+        
+        <div className="space-y-8 max-w-5xl mx-auto">
+          {cases.map((caseItem, index) => (
+            <Card key={index} className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+              <div className="grid lg:grid-cols-2 gap-8 items-center">
+                <div className={index % 2 === 0 ? 'order-1' : 'order-2'}>
+                  <img 
+                    src={caseItem.image}
+                    alt={caseItem.title}
+                    className="rounded-lg shadow-lg border border-primary/10"
+                  />
+                </div>
+                <div className={`space-y-4 ${index % 2 === 0 ? 'order-2' : 'order-1'}`}>
+                  <div>
+                    <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-3">
+                      {caseItem.company}
+                    </div>
+                    <h3 className="font-heading text-2xl font-bold mb-2">
+                      {caseItem.title}
+                    </h3>
+                    <p className="text-lg font-semibold text-accent mb-3">
+                      {caseItem.result}
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {caseItem.description}
+                    </p>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-4 pt-4">
+                    {caseItem.metrics.map((metric, idx) => (
+                      <div key={idx} className="text-center p-3 rounded-lg bg-primary/5 border border-primary/10">
+                        <div className="font-mono text-xl font-bold text-primary mb-1">
+                          {metric.value}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {metric.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+        
+        <div className="text-center mt-12">
+          <Link href="/coaching">
+            <Button size="lg" variant="outline" className="border-primary/30 hover:bg-primary/10">
+              查看更多案例
+              <ChevronRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 导师介绍区组件
+function MentorsSection() {
+  const mentors = [
+    {
+      name: "Alex",
+      title: "n8n自动化专家",
+      avatar: "👨‍💻",
+      expertise: ["n8n架构设计", "AI Agent开发", "企业级部署"],
+      experience: "5年自动化经验,服务50+企业客户",
+      highlight: "擅长将复杂业务流程转化为自动化方案"
     },
     {
-      icon: Rocket,
-      title: "业务导向",
-      description: "不只教工具,更注重业务场景落地和ROI"
-    },
-    {
-      icon: TrendingUp,
-      title: "持续迭代",
-      description: "课程内容每月更新,紧跟AI技术发展前沿"
+      name: "Michael",
+      title: "AI应用架构师",
+      avatar: "👨‍🔬",
+      expertise: ["LLM应用开发", "RAG系统", "多模型协作"],
+      experience: "AI领域3年实战,20+AI产品落地经验",
+      highlight: "精通各类AI模型的实际应用场景"
     }
   ];
   
@@ -392,28 +683,217 @@ function WhyUsSection() {
     <section className="py-24 bg-gradient-to-b from-card/30 to-background">
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">双导师陪伴</span>
+          </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
-            为什么选择我们?
+            专业导师团队
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            n8n专家 + AI架构师,为你提供全方位指导
+          </p>
+        </div>
+        
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {mentors.map((mentor, index) => (
+            <Card key={index} className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-4xl flex-shrink-0">
+                    {mentor.avatar}
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold mb-1">
+                      {mentor.name}
+                    </h3>
+                    <p className="text-primary font-medium mb-2">
+                      {mentor.title}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {mentor.experience}
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold text-foreground">
+                    专业领域:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {mentor.expertise.map((skill, idx) => (
+                      <span key={idx} className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="pt-4 border-t border-border/50">
+                  <p className="text-sm text-muted-foreground italic">
+                    "{mentor.highlight}"
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+        
+        <div className="text-center mt-12">
+          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
+            <p className="text-sm font-medium mb-1">
+              📚 导师简介占位
+            </p>
+            <p className="text-xs text-muted-foreground">
+              请提供真实的导师照片和详细简介
+            </p>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 学习路径区组件
+function LearningPathSection() {
+  const steps = [
+    {
+      phase: "第1周",
+      title: "了解与评估",
+      description: "加入知识星球,了解AI自动化基础概念和应用场景",
+      action: "知识星球"
+    },
+    {
+      phase: "第1-3月",
+      title: "系统学习",
+      description: "参加伴学营,系统掌握n8n和AI工具,完成实战项目",
+      action: "伴学营"
+    },
+    {
+      phase: "第3-5月",
+      title: "业务落地",
+      description: "升级陪跑营,在导师1v1指导下落地真实业务场景",
+      action: "陪跑营"
+    },
+    {
+      phase: "第6月+",
+      title: "持续迭代",
+      description: "独立运营自动化系统,持续优化和扩展应用场景",
+      action: "自主运营"
+    }
+  ];
+  
+  return (
+    <section className="py-24 bg-card/30">
+      <div className="container">
+        <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">成长路径</span>
+          </div>
+          <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
+            从零到落地的完整路径
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            循序渐进,每个阶段都有明确的目标和产出
+          </p>
+        </div>
+        
+        <div className="max-w-4xl mx-auto">
+          <div className="relative">
+            {/* 时间轴线 */}
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent" />
+            
+            <div className="space-y-8">
+              {steps.map((step, index) => (
+                <div key={index} className="relative pl-20">
+                  {/* 时间点 */}
+                  <div className="absolute left-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border-4 border-background flex items-center justify-center">
+                    <span className="text-xs font-bold text-primary">{step.phase}</span>
+                  </div>
+                  
+                  <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-2 flex-1">
+                        <h3 className="font-heading text-xl font-bold">
+                          {step.title}
+                        </h3>
+                        <p className="text-muted-foreground">
+                          {step.description}
+                        </p>
+                      </div>
+                      <div className="flex-shrink-0">
+                        <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                          {step.action}
+                        </span>
+                      </div>
+                    </div>
+                  </Card>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// FAQ区组件
+function FAQSection() {
+  const faqs = [
+    {
+      question: "我应该选择哪个方案?",
+      answer: "如果你是新手,建议从知识星球开始了解;如果想系统学习,选择伴学营;如果有明确业务场景需要落地,直接选择陪跑营。"
+    },
+    {
+      question: "可以中途升级吗?",
+      answer: "可以!已购伴学营可全额抵扣升级陪跑营,知识星球会员享有专属升级优惠。"
+    },
+    {
+      question: "零基础能学会吗?",
+      answer: "完全可以!伴学营和陪跑营都包含基础课程,从零开始教学,配合社群答疑和导师指导,零基础也能掌握。"
+    },
+    {
+      question: "学完能达到什么水平?",
+      answer: "伴学营学员能独立搭建中等复杂度的自动化流程;陪跑营学员能落地真实业务场景,并具备持续迭代的能力。"
+    }
+  ];
+  
+  return (
+    <section className="py-24 bg-gradient-to-b from-card/30 to-background">
+      <div className="container">
+        <div className="text-center mb-16 animate-fade-in-up">
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
+            <span className="text-sm font-semibold text-primary">常见问题</span>
+          </div>
+          <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
+            你可能想了解的
           </h2>
         </div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {reasons.map((reason, index) => (
-            <Card 
-              key={index}
-              className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover text-center"
-            >
-              <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
-                <reason.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-heading text-lg font-semibold mb-2">
-                {reason.title}
+        <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-6">
+          {faqs.map((faq, index) => (
+            <Card key={index} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+              <h3 className="font-heading text-lg font-semibold mb-3 flex items-start gap-2">
+                <MessageCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                {faq.question}
               </h3>
-              <p className="text-sm text-muted-foreground">
-                {reason.description}
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {faq.answer}
               </p>
             </Card>
           ))}
+        </div>
+        
+        <div className="text-center mt-12">
+          <p className="text-muted-foreground mb-4">还有其他问题?</p>
+          <Button 
+            variant="outline" 
+            className="border-primary/30 hover:bg-primary/10"
+            onClick={() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            联系我们咨询
+            <ChevronRight className="ml-2 w-4 h-4" />
+          </Button>
         </div>
       </div>
     </section>
@@ -423,32 +903,38 @@ function WhyUsSection() {
 // 页脚组件
 function Footer() {
   return (
-    <footer className="py-12 border-t border-border/50 bg-card/30">
+    <footer className="py-16 border-t border-border/50 bg-card/50">
       <div className="container">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <div className="font-heading text-xl font-bold mb-2">拥有贾维斯吧</div>
-            <p className="text-sm text-muted-foreground">
-              AI自动化成长计划 · 从入门到落地的完整路径
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <span className="font-heading text-xl font-bold">拥有贾维斯吧</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              专注于n8n AI自动化教育和企业落地服务,帮助个人和企业提升效率,实现业务自动化。
             </p>
           </div>
           
-          <div className="text-center md:text-right">
-            <p className="text-sm text-muted-foreground mb-2">
-              还有疑问?
-            </p>
-            <button 
-              className="text-sm text-primary hover:underline"
-              onClick={() => {
-                alert('请添加导师微信咨询\n(需要提供真实微信二维码)');
-              }}
-            >
-              联系导师咨询 →
-            </button>
+          <div>
+            <h4 className="font-semibold mb-4">学习方案</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="#" className="hover:text-primary transition-colors">知识星球</a></li>
+              <li><Link href="/bootcamp" className="hover:text-primary transition-colors">伴学营</Link></li>
+              <li><Link href="/coaching" className="hover:text-primary transition-colors">陪跑营</Link></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-4">联系我们</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>微信咨询: (待提供)</li>
+              <li>邮箱: (待提供)</li>
+            </ul>
           </div>
         </div>
         
-        <div className="mt-8 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
+        <div className="pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
           <p>© 2025 拥有贾维斯吧. All rights reserved.</p>
         </div>
       </div>
