@@ -856,9 +856,9 @@ function MentorsSection() {
   );
 }
 
-// 学习路径区组件 - 专业可展开卡片设计
+// 学习路径区组件 - 横向时间轴 + Tab式详情面板
 function LearningPathSection() {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const milestones = [
     {
@@ -868,11 +868,14 @@ function LearningPathSection() {
       subtitle: "工具能力 + AI认知启蒙",
       goal: "能独立搭建完整的自动化工作流",
       tag: "伴学营",
-      accentColor: "from-blue-500 to-cyan-400",
+      gradientBar: "bg-gradient-to-r from-blue-500 to-cyan-400",
+      dotColor: "bg-blue-500",
+      ringColor: "ring-blue-500/30",
       borderColor: "border-blue-500/30",
       bgGlow: "bg-blue-500/5",
       iconBg: "bg-blue-500/10",
       iconColor: "text-blue-400",
+      tagBg: "bg-blue-500/15",
       skills: [
         { icon: Zap, label: "n8n节点逻辑、触发器、数据流、错误处理" },
         { icon: Code2, label: "API对接：HTTP Request、Webhook、OAuth认证" },
@@ -889,11 +892,14 @@ function LearningPathSection() {
       subtitle: "从调用API到构建AI Agent",
       goal: "理解并能搭建具备自主决策能力的AI智能体",
       tag: "伴学营",
-      accentColor: "from-purple-500 to-violet-400",
+      gradientBar: "bg-gradient-to-r from-purple-500 to-violet-400",
+      dotColor: "bg-purple-500",
+      ringColor: "ring-purple-500/30",
       borderColor: "border-purple-500/30",
       bgGlow: "bg-purple-500/5",
       iconBg: "bg-purple-500/10",
       iconColor: "text-purple-400",
+      tagBg: "bg-purple-500/15",
       skills: [
         { icon: Sparkles, label: "主流模型选型（GPT/Claude/Gemini/Qwen）+ Function Calling" },
         { icon: Database, label: "RAG体系：向量数据库、文档切片、Embedding、检索优化" },
@@ -910,11 +916,14 @@ function LearningPathSection() {
       subtitle: "打通真实业务系统",
       goal: "能将AI自动化能力嵌入企业现有SaaS生态",
       tag: "伴学营",
-      accentColor: "from-emerald-500 to-teal-400",
+      gradientBar: "bg-gradient-to-r from-emerald-500 to-teal-400",
+      dotColor: "bg-emerald-500",
+      ringColor: "ring-emerald-500/30",
       borderColor: "border-emerald-500/30",
       bgGlow: "bg-emerald-500/5",
       iconBg: "bg-emerald-500/10",
       iconColor: "text-emerald-400",
+      tagBg: "bg-emerald-500/15",
       skills: [
         { icon: Globe, label: "国内外SaaS对接：飞书、企微、钉钉、Notion、Slack、HubSpot" },
         { icon: Database, label: "数据库直连：MySQL、PostgreSQL、Supabase" },
@@ -931,11 +940,14 @@ function LearningPathSection() {
       subtitle: "从技术能力到可交付的解决方案",
       goal: "能独立完成从需求分析到交付上线的完整项目",
       tag: "陪跑营",
-      accentColor: "from-amber-500 to-orange-400",
+      gradientBar: "bg-gradient-to-r from-amber-500 to-orange-400",
+      dotColor: "bg-amber-500",
+      ringColor: "ring-amber-500/30",
       borderColor: "border-amber-500/30",
       bgGlow: "bg-amber-500/5",
       iconBg: "bg-amber-500/10",
       iconColor: "text-amber-400",
+      tagBg: "bg-amber-500/15",
       skills: [
         { icon: Target, label: "需求分析：业务流程拆解、方案设计文档、ROI评估" },
         { icon: Rocket, label: "项目交付：POC→MVP→生产级部署、自托管运维" },
@@ -946,6 +958,9 @@ function LearningPathSection() {
       insight: "不只是技术能力，更是把技术转化为商业价值的完整方法论"
     }
   ];
+
+  const active = milestones[activeIndex];
+  const ActiveIcon = active.icon;
 
   return (
     <section className="py-24 bg-card/30">
@@ -962,124 +977,172 @@ function LearningPathSection() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-4">
-          {milestones.map((m, index) => {
-            const isExpanded = expandedIndex === index;
-            const IconComp = m.icon;
-            return (
+        <div className="max-w-5xl mx-auto">
+          {/* 横向时间轴导航 */}
+          <div className="relative mb-12">
+            {/* 连接线 - 桌面端 */}
+            <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-[2px]">
+              <div className="w-full h-full bg-border/40 rounded-full" />
+              {/* 进度条 */}
               <div
-                key={index}
-                className={`relative rounded-2xl border transition-all duration-500 cursor-pointer overflow-hidden ${
-                  isExpanded
-                    ? `${m.borderColor} ${m.bgGlow} shadow-lg`
-                    : "border-border/40 bg-card/40 hover:border-border/70 hover:bg-card/60"
-                }`}
-                onClick={() => setExpandedIndex(isExpanded ? null : index)}
-              >
-                {/* 顶部渐变条 */}
-                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${m.accentColor} transition-opacity duration-500 ${isExpanded ? 'opacity-100' : 'opacity-0'}`} />
+                className="absolute top-0 left-0 h-full rounded-full transition-all duration-700 ease-out"
+                style={{
+                  width: `${(activeIndex / 3) * 100}%`,
+                  background: `linear-gradient(90deg, #3b82f6, #a855f7, #10b981, #f59e0b)`,
+                  backgroundSize: '300% 100%',
+                }}
+              />
+            </div>
 
-                {/* 卡片头部 - 始终可见 */}
-                <div className="flex items-center gap-5 p-6">
-                  {/* 序号+图标 */}
-                  <div className="flex items-center gap-4 shrink-0">
-                    <span className={`font-mono text-3xl font-bold bg-gradient-to-b ${m.accentColor} bg-clip-text text-transparent`}>
-                      {m.number}
-                    </span>
-                    <div className={`w-12 h-12 rounded-xl ${m.iconBg} flex items-center justify-center`}>
-                      <IconComp className={`w-6 h-6 ${m.iconColor}`} />
-                    </div>
-                  </div>
-
-                  {/* 标题区 */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 mb-1">
-                      <h3 className="font-heading text-xl font-bold">{m.title}</h3>
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${m.iconBg} ${m.iconColor} border ${m.borderColor}`}>
-                        {m.tag}
+            {/* 节点 */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0">
+              {milestones.map((m, index) => {
+                const Icon = m.icon;
+                const isActive = activeIndex === index;
+                const isPast = index < activeIndex;
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-col items-center cursor-pointer group"
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    {/* 节点圆点 */}
+                    <div className={`relative w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 ${
+                      isActive
+                        ? `${m.iconBg} ring-2 ${m.ringColor} shadow-lg scale-110`
+                        : isPast
+                          ? `${m.iconBg} opacity-80`
+                          : "bg-muted/30 group-hover:bg-muted/50"
+                    }`}>
+                      <Icon className={`w-7 h-7 transition-colors duration-300 ${
+                        isActive || isPast ? m.iconColor : "text-muted-foreground/50 group-hover:text-muted-foreground"
+                      }`} />
+                      {/* 序号角标 */}
+                      <span className={`absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? `${m.dotColor} text-white shadow-md`
+                          : isPast
+                            ? `${m.dotColor} text-white opacity-70`
+                            : "bg-muted/60 text-muted-foreground"
+                      }`}>
+                        {m.number}
                       </span>
                     </div>
-                    <p className="text-muted-foreground text-sm">{m.subtitle}</p>
-                  </div>
 
-                  {/* 展开箭头 */}
-                  <div className={`shrink-0 w-8 h-8 rounded-full bg-muted/50 flex items-center justify-center transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}>
-                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                    {/* 标题 */}
+                    <h3 className={`mt-4 font-heading text-sm font-bold transition-colors duration-300 ${
+                      isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
+                    }`}>
+                      {m.title}
+                    </h3>
+
+                    {/* 标签 */}
+                    <span className={`mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium transition-all duration-300 ${
+                      isActive
+                        ? `${m.tagBg} ${m.iconColor}`
+                        : "bg-muted/20 text-muted-foreground/60"
+                    }`}>
+                      {m.tag}
+                    </span>
+
+                    {/* 活跃指示器 */}
+                    <div className={`mt-3 w-8 h-0.5 rounded-full transition-all duration-500 ${
+                      isActive ? m.dotColor : "bg-transparent"
+                    }`} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 详情面板 */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className={`rounded-2xl border ${active.borderColor} ${active.bgGlow} overflow-hidden`}
+            >
+              {/* 顶部渐变条 */}
+              <div className={`h-[3px] ${active.gradientBar}`} />
+
+              <div className="p-8">
+                {/* 面板头部 */}
+                <div className="flex items-start gap-5 mb-8">
+                  <div className={`w-14 h-14 rounded-2xl ${active.iconBg} flex items-center justify-center shrink-0`}>
+                    <ActiveIcon className={`w-7 h-7 ${active.iconColor}`} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-3 mb-1">
+                      <span className={`font-mono text-sm font-bold ${active.iconColor}`}>Milestone {active.number}</span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${active.tagBg} ${active.iconColor}`}>
+                        {active.tag}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-2xl font-bold mb-1">{active.title}</h3>
+                    <p className="text-muted-foreground">{active.subtitle}</p>
                   </div>
                 </div>
 
-                {/* 展开内容 */}
-                <AnimatePresence>
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 pt-0">
-                        {/* 分割线 */}
-                        <div className={`h-px bg-gradient-to-r ${m.accentColor} opacity-20 mb-6`} />
+                {/* 阶段目标 */}
+                <div className={`p-4 rounded-xl ${active.bgGlow} border ${active.borderColor} mb-6`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Target className={`w-4 h-4 ${active.iconColor}`} />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">阶段目标</span>
+                  </div>
+                  <p className="text-foreground font-medium text-lg pl-6">{active.goal}</p>
+                </div>
 
-                        {/* 目标 */}
-                        <div className="mb-6">
-                          <div className="flex items-center gap-2 mb-2">
-                            <Target className={`w-4 h-4 ${m.iconColor}`} />
-                            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">阶段目标</span>
+                {/* 核心技能 - 2x2网格 */}
+                <div className="mb-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Zap className={`w-4 h-4 ${active.iconColor}`} />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">核心技能</span>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {active.skills.map((skill, si) => {
+                      const SkillIcon = skill.icon;
+                      return (
+                        <div key={si} className="flex items-start gap-3 p-4 rounded-xl bg-background/40 border border-border/30 hover:border-border/50 transition-colors">
+                          <div className={`w-8 h-8 rounded-lg ${active.iconBg} flex items-center justify-center shrink-0`}>
+                            <SkillIcon className={`w-4 h-4 ${active.iconColor}`} />
                           </div>
-                          <p className="text-foreground font-medium pl-6">{m.goal}</p>
+                          <span className="text-sm text-muted-foreground leading-relaxed pt-1">{skill.label}</span>
                         </div>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                        {/* 核心技能 */}
-                        <div className="mb-6">
-                          <div className="flex items-center gap-2 mb-3">
-                            <Zap className={`w-4 h-4 ${m.iconColor}`} />
-                            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">核心技能</span>
-                          </div>
-                          <div className="grid sm:grid-cols-2 gap-3 pl-6">
-                            {m.skills.map((skill, si) => {
-                              const SkillIcon = skill.icon;
-                              return (
-                                <div key={si} className="flex items-start gap-2.5 p-3 rounded-lg bg-background/50 border border-border/30">
-                                  <SkillIcon className={`w-4 h-4 ${m.iconColor} mt-0.5 shrink-0`} />
-                                  <span className="text-sm text-muted-foreground leading-relaxed">{skill.label}</span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* 实战产出 */}
-                        <div className="mb-4">
-                          <div className="flex items-center gap-2 mb-2">
-                            <CircleCheck className={`w-4 h-4 ${m.iconColor}`} />
-                            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">实战产出</span>
-                          </div>
-                          <div className={`pl-6 p-3 rounded-lg border ${m.borderColor} ${m.bgGlow}`}>
-                            <p className="text-sm text-foreground font-medium">{m.output}</p>
-                          </div>
-                        </div>
-
-                        {/* 设计理念 */}
-                        <div className="pl-6 flex items-start gap-2 mt-4">
-                          <Sparkles className={`w-4 h-4 ${m.iconColor} mt-0.5 shrink-0`} />
-                          <p className="text-xs text-muted-foreground italic leading-relaxed">{m.insight}</p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* 底部：实战产出 + 设计理念 */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className={`p-4 rounded-xl border ${active.borderColor} ${active.bgGlow}`}>
+                    <div className="flex items-center gap-2 mb-2">
+                      <CircleCheck className={`w-4 h-4 ${active.iconColor}`} />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">实战产出</span>
+                    </div>
+                    <p className="text-sm text-foreground font-medium leading-relaxed">{active.output}</p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-background/30 border border-border/20">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Sparkles className={`w-4 h-4 ${active.iconColor}`} />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">设计理念</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground italic leading-relaxed">{active.insight}</p>
+                  </div>
+                </div>
               </div>
-            );
-          })}
-        </div>
+            </motion.div>
+          </AnimatePresence>
 
-        {/* 底部总结 */}
-        <div className="max-w-4xl mx-auto mt-12 text-center">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20">
-            <Rocket className="w-4 h-4 text-primary" />
-            <span className="text-sm text-primary font-medium">M1-M3 由伴学营系统覆盖 · M4 由陪跑营1v1深度陪跑</span>
+          {/* 底部总结 */}
+          <div className="mt-10 text-center">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20">
+              <Rocket className="w-4 h-4 text-primary" />
+              <span className="text-sm text-primary font-medium">M1-M3 由伴学营系统覆盖 · M4 由陪跑营1v1深度陪跑</span>
+            </div>
           </div>
         </div>
       </div>
