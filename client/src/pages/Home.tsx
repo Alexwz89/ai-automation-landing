@@ -234,25 +234,24 @@ function ToolsPlatformSection() {
   const topRowTools = [
     { name: "n8n", logo: "https://n8n.io/favicon.ico" },
     { name: "Docker", logo: "https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png" },
-    { name: "OpenAI", logo: "https://cdn.oaistatic.com/_next/static/media/apple-touch-icon.59f2e898.png" },
-    { name: "Claude", logo: "https://claude.ai/images/claude_app_icon.png" },
-    { name: "通义千问", logo: "https://img.alicdn.com/imgextra/i1/O1CN01SBti8V1aJZIwrNVSd_!!6000000003307-2-tps-512-512.png" },
-    { name: "DeepSeek", logo: "https://chat.deepseek.com/favicon.ico" },
-    { name: "智谱GLM", logo: "https://chatglm.cn/favicon.ico" },
-    { name: "Gemini", logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" },
+    { name: "OpenAI API", logo: "https://cdn.oaistatic.com/_next/static/media/apple-touch-icon.59f2e898.png" },
+    { name: "Claude API", logo: "https://claude.ai/images/claude_app_icon.png" },
+    { name: "通义千问 API", logo: "https://img.alicdn.com/imgextra/i1/O1CN01SBti8V1aJZIwrNVSd_!!6000000003307-2-tps-512-512.png" },
+    { name: "DeepSeek API", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/ECVGguryOtAXQQpv.jpg" },
+    { name: "Gemini API", logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" },
     { name: "Cursor", logo: "https://cursor.sh/favicon.ico" }
   ];
 
   // 下排工具(向左滚动)
   const bottomRowTools = [
-    { name: "飞书", logo: "https://sf1-cdn-tos.douyinstatic.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/feishu-icon.png" },
+    { name: "飞书", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/nZEZXwwJZtCedWYl.png" },
     { name: "钉钉", logo: "https://img.alicdn.com/imgextra/i4/O1CN01w8Mwu81f3HhqGCJSq_!!6000000003950-2-tps-200-200.png" },
     { name: "企业微信", logo: "https://work.weixin.qq.com/favicon.ico" },
     { name: "Webhook", logo: "https://cdn-icons-png.flaticon.com/512/2165/2165004.png" },
     { name: "维格表", logo: "https://vika.cn/favicon.ico" },
-    { name: "Qdrant", logo: "https://qdrant.tech/img/logo.svg" },
-    { name: "Milvus", logo: "https://milvus.io/favicon.ico" },
-    { name: "MCP", logo: "https://modelcontextprotocol.io/favicon.ico" }
+    { name: "Qdrant", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/sliENeIfaMiPUAXe.jpg" },
+    { name: "Supabase", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/CeHLdUPNoEozTrzm.jpg" },
+    { name: "Telegram", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/yMLCtqkoxOByGoHI.jpg" }
   ];
 
   return (
