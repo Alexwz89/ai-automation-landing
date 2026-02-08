@@ -903,116 +903,114 @@ function MentorsSection() {
   );
 }
 
-// 学习路径区组件 - 横向时间轴 + Tab式详情面板
+// 学习路径区组件 - 紧凑卡片式布局
 function LearningPathSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   const milestones = [
     {
       icon: Blocks,
       number: "01",
       title: "基础建设",
       subtitle: "工具能力 + AI认知启蒙",
-      goal: "能独立搭建完整的自动化工作流",
       tag: "知识星球",
-      gradientBar: "bg-gradient-to-r from-blue-500 to-cyan-400",
-      dotColor: "bg-blue-500",
-      ringColor: "ring-blue-500/30",
-      borderColor: "border-blue-500/30",
-      bgGlow: "bg-blue-500/5",
-      iconBg: "bg-blue-500/10",
-      iconColor: "text-blue-400",
-      tagBg: "bg-blue-500/15",
-      skills: [
-        { icon: Zap, label: "n8n节点逻辑、触发器、数据流、错误处理" },
-        { icon: Code2, label: "API对接：HTTP Request、Webhook、OAuth认证" },
-        { icon: Brain, label: "LLM核心概念：Token、Prompt、Temperature" },
-        { icon: Target, label: "Prompt Engineering：让AI输出稳定可控" },
+      color: "blue" as const,
+      gradient: "from-blue-500 to-cyan-400",
+      highlights: [
+        "n8n工作流搭建",
+        "API对接与调试",
+        "LLM核心概念",
+        "Prompt工程"
       ],
-      output: "搭建 3-5 个真实可用的自动化流程（内容分发、数据采集、通知提醒等）",
-      insight: "从Day 1就在工作流里调用AI，建立'AI是工作流里的一个能力模块'的心智模型"
+      output: "搭建3-5个自动化流程"
     },
     {
       icon: Brain,
       number: "02",
       title: "AI能力深化",
-      subtitle: "从调用API到构建AI Agent",
-      goal: "理解并能搭建具备自主决策能力的AI智能体",
+      subtitle: "从调用API到构建Agent",
       tag: "伴学营",
-      gradientBar: "bg-gradient-to-r from-purple-500 to-violet-400",
-      dotColor: "bg-purple-500",
-      ringColor: "ring-purple-500/30",
-      borderColor: "border-purple-500/30",
-      bgGlow: "bg-purple-500/5",
-      iconBg: "bg-purple-500/10",
-      iconColor: "text-purple-400",
-      tagBg: "bg-purple-500/15",
-      skills: [
-        { icon: Sparkles, label: "主流模型选型（GPT/Claude/Gemini/Qwen）+ Function Calling" },
-        { icon: Database, label: "RAG体系：向量数据库、文档切片、Embedding、检索优化" },
-        { icon: Network, label: "Agent架构：感知→规划→执行→反馈 + MCP协议" },
-        { icon: BookOpen, label: "记忆机制：短期记忆（对话上下文）+ 长期记忆（向量存储）" },
+      color: "purple" as const,
+      gradient: "from-purple-500 to-violet-400",
+      highlights: [
+        "主流模型选型",
+        "RAG知识库系统",
+        "Agent架构设计",
+        "MCP协议应用"
       ],
-      output: "搭建 1-2 个完整AI Agent（客服Agent、内容创作Agent），具备知识库检索+工具调用+多轮对话",
-      insight: "不只是会调API，而是理解Agent的底层逻辑，能设计复杂的多Agent协作系统"
+      output: "搭建1-2个完整AI Agent"
     },
     {
       icon: Network,
       number: "03",
       title: "生态集成",
       subtitle: "打通真实业务系统",
-      goal: "能将AI自动化能力嵌入企业现有SaaS生态",
-      tag: "社区陪伴",
-      gradientBar: "bg-gradient-to-r from-emerald-500 to-teal-400",
-      dotColor: "bg-emerald-500",
-      ringColor: "ring-emerald-500/30",
-      borderColor: "border-emerald-500/30",
-      bgGlow: "bg-emerald-500/5",
-      iconBg: "bg-emerald-500/10",
-      iconColor: "text-emerald-400",
-      tagBg: "bg-emerald-500/15",
-      skills: [
-        { icon: Globe, label: "国内外SaaS对接：飞书、企微、钉钉、Notion、Slack、HubSpot" },
-        { icon: Database, label: "数据库直连：MySQL、PostgreSQL、Supabase" },
-        { icon: Zap, label: "事件驱动架构：Webhook生态、错误处理、重试机制、日志监控" },
-        { icon: Blocks, label: "AI工具链：Cursor/Claude Code提效 + Dify/Coze协作" },
+      tag: "社群信息差",
+      color: "emerald" as const,
+      gradient: "from-emerald-500 to-teal-400",
+      highlights: [
+        "SaaS平台对接",
+        "数据库直连",
+        "事件驱动架构",
+        "生产级部署"
       ],
-      output: "完成 2-3 个跨系统集成项目，涉及至少3个以上外部SaaS平台的联动",
-      insight: "从'能跑'到'稳定跑'，掌握生产级自动化的架构设计能力"
+      output: "完成2-3个跨系统集成"
     },
     {
       icon: Briefcase,
       number: "04",
       title: "商业交付",
-      subtitle: "从技术能力到可交付的解决方案",
-      goal: "能独立完成从需求分析到交付上线的完整项目",
+      subtitle: "技术能力到商业方案",
       tag: "陪跑营",
-      gradientBar: "bg-gradient-to-r from-amber-500 to-orange-400",
-      dotColor: "bg-amber-500",
-      ringColor: "ring-amber-500/30",
-      borderColor: "border-amber-500/30",
-      bgGlow: "bg-amber-500/5",
-      iconBg: "bg-amber-500/10",
-      iconColor: "text-amber-400",
-      tagBg: "bg-amber-500/15",
-      skills: [
-        { icon: Target, label: "需求分析：业务流程拆解、方案设计文档、ROI评估" },
-        { icon: Rocket, label: "项目交付：POC→MVP→生产级部署、自托管运维" },
-        { icon: FileText, label: "文档交付：用户手册、运维文档、交接培训" },
-        { icon: TrendingUp, label: "商业模式：定价策略、交付边界、模板化复用" },
+      color: "amber" as const,
+      gradient: "from-amber-500 to-orange-400",
+      highlights: [
+        "需求分析拆解",
+        "项目全流程交付",
+        "文档与培训",
+        "商业模式设计"
       ],
-      output: "完成 1-2 个真实付费客户项目的全流程交付",
-      insight: "不只是技术能力，更是把技术转化为商业价值的完整方法论"
+      output: "完成1-2个付费项目"
     }
   ];
 
-  const active = milestones[activeIndex];
-  const ActiveIcon = active.icon;
+  const colorMap = {
+    blue: {
+      bg: "bg-blue-500/10",
+      border: "border-blue-500/30",
+      text: "text-blue-400",
+      dot: "bg-blue-500",
+      tagBg: "bg-blue-500/15",
+      hover: "hover:border-blue-500/50 hover:shadow-blue-500/20"
+    },
+    purple: {
+      bg: "bg-purple-500/10",
+      border: "border-purple-500/30",
+      text: "text-purple-400",
+      dot: "bg-purple-500",
+      tagBg: "bg-purple-500/15",
+      hover: "hover:border-purple-500/50 hover:shadow-purple-500/20"
+    },
+    emerald: {
+      bg: "bg-emerald-500/10",
+      border: "border-emerald-500/30",
+      text: "text-emerald-400",
+      dot: "bg-emerald-500",
+      tagBg: "bg-emerald-500/15",
+      hover: "hover:border-emerald-500/50 hover:shadow-emerald-500/20"
+    },
+    amber: {
+      bg: "bg-amber-500/10",
+      border: "border-amber-500/30",
+      text: "text-amber-400",
+      dot: "bg-amber-500",
+      tagBg: "bg-amber-500/15",
+      hover: "hover:border-amber-500/50 hover:shadow-amber-500/20"
+    }
+  };
 
   return (
     <section className="py-24 bg-card/30">
       <div className="container">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
             <span className="text-sm font-semibold text-primary">学习路径</span>
           </div>
@@ -1020,183 +1018,99 @@ function LearningPathSection() {
             四步进阶，从入门到商业交付
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            不是一口气灌给你所有知识，而是按照你的节奏，逐步升级。
+            按照你的节奏，逐步升级能力
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
-          {/* 横向时间轴导航 */}
-          <div className="relative mb-12">
-            {/* 连接线 - 桌面端 */}
-            <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-[3px]">
-              {/* 渐变连接线 */}
-              <div className="w-full h-full rounded-full bg-gradient-to-r from-blue-500/20 via-purple-500/20 via-emerald-500/20 to-amber-500/20" />
-              {/* 发光进度条 */}
-              <div
-                className="absolute top-0 left-0 h-full rounded-full transition-all duration-700 ease-out"
-                style={{
-                  width: `${(activeIndex / 3) * 100}%`,
-                  background: `linear-gradient(90deg, #3b82f6 0%, #a855f7 33%, #10b981 66%, #f59e0b 100%)`,
-                  boxShadow: '0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(168, 85, 247, 0.3)',
-                }}
-              />
-            </div>
+        {/* 紧凑卡片网格 */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
+          {milestones.map((m, index) => {
+            const Icon = m.icon;
+            const colors = colorMap[m.color];
+            return (
+              <Card
+                key={index}
+                className={`relative p-6 bg-card/50 backdrop-blur-sm border ${colors.border} ${colors.hover} transition-all duration-300 group overflow-hidden`}
+              >
+                {/* 背景渐变 */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${m.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
+                
+                {/* 序号角标 */}
+                <div className={`absolute -top-3 -right-3 w-12 h-12 rounded-full ${colors.dot} flex items-center justify-center shadow-lg`}>
+                  <span className="text-white font-bold text-sm">{m.number}</span>
+                </div>
 
-            {/* 节点 */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0">
-              {milestones.map((m, index) => {
-                const Icon = m.icon;
-                const isActive = activeIndex === index;
-                const isPast = index < activeIndex;
-                return (
-                  <div
-                    key={index}
-                    className="flex flex-col items-center cursor-pointer group"
-                    onMouseEnter={() => setActiveIndex(index)}
-                  >
-                    {/* 节点圆点 */}
-                    <div className={`relative w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 ${
-                      isActive
-                        ? `${m.iconBg} ring-2 ${m.ringColor} shadow-lg scale-110`
-                        : isPast
-                          ? `${m.iconBg} opacity-80`
-                          : "bg-muted/30 group-hover:bg-muted/50"
-                    }`}>
-                      <Icon className={`w-7 h-7 transition-colors duration-300 ${
-                        isActive || isPast ? m.iconColor : "text-muted-foreground/50 group-hover:text-muted-foreground"
-                      }`} />
-                      {/* 序号角标 */}
-                      <span className={`absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-all duration-300 ${
-                        isActive
-                          ? `${m.dotColor} text-white shadow-md`
-                          : isPast
-                            ? `${m.dotColor} text-white opacity-70`
-                            : "bg-muted/60 text-muted-foreground"
-                      }`}>
-                        {m.number}
-                      </span>
-                    </div>
+                <div className="relative space-y-4">
+                  {/* 图标 */}
+                  <div className={`w-12 h-12 rounded-xl ${colors.bg} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                    <Icon className={`w-6 h-6 ${colors.text}`} />
+                  </div>
 
-                    {/* 标题 */}
-                    <h3 className={`mt-4 font-heading text-sm font-bold transition-colors duration-300 ${
-                      isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
-                    }`}>
+                  {/* 标题 */}
+                  <div>
+                    <h3 className="font-heading text-xl font-bold mb-1">
                       {m.title}
                     </h3>
-
-                    {/* 标签 */}
-                    <span className={`mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium transition-all duration-300 ${
-                      isActive
-                        ? `${m.tagBg} ${m.iconColor}`
-                        : "bg-muted/20 text-muted-foreground/60"
-                    }`}>
-                      {m.tag}
-                    </span>
-
-                    {/* 活跃指示器 */}
-                    <div className={`mt-3 w-8 h-0.5 rounded-full transition-all duration-500 ${
-                      isActive ? m.dotColor : "bg-transparent"
-                    }`} />
+                    <p className="text-xs text-muted-foreground">
+                      {m.subtitle}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
-          </div>
 
-          {/* 详情面板 */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeIndex}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className={`rounded-2xl border ${active.borderColor} ${active.bgGlow} overflow-hidden`}
-            >
-              {/* 顶部渐变条 */}
-              <div className={`h-[3px] ${active.gradientBar}`} />
-
-              <div className="p-8">
-                {/* 面板头部 */}
-                <div className="flex items-start gap-5 mb-8">
-                  <div className={`w-14 h-14 rounded-2xl ${active.iconBg} flex items-center justify-center shrink-0`}>
-                    <ActiveIcon className={`w-7 h-7 ${active.iconColor}`} />
+                  {/* 标签 */}
+                  <div className={`inline-block px-3 py-1 rounded-full ${colors.tagBg} ${colors.text} text-xs font-medium`}>
+                    {m.tag}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-1">
-                      <span className={`font-mono text-sm font-bold ${active.iconColor}`}>Milestone {active.number}</span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${active.tagBg} ${active.iconColor}`}>
-                        {active.tag}
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-2xl font-bold mb-1">{active.title}</h3>
-                    <p className="text-muted-foreground">{active.subtitle}</p>
+
+                  {/* 核心能力 */}
+                  <ul className="space-y-2">
+                    {m.highlights.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <div className={`w-1 h-1 rounded-full ${colors.dot} mt-2 flex-shrink-0`} />
+                        <span className="text-sm text-muted-foreground">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* 产出 */}
+                  <div className={`pt-4 border-t ${colors.border}`}>
+                    <p className="text-xs font-medium text-foreground mb-1">
+                      实战产出
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {m.output}
+                    </p>
                   </div>
                 </div>
 
-                {/* 阶段目标 */}
-                <div className={`p-4 rounded-xl ${active.bgGlow} border ${active.borderColor} mb-6`}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Target className={`w-4 h-4 ${active.iconColor}`} />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">阶段目标</span>
+                {/* 连接箭头 - 仅在非最后一个卡片显示 */}
+                {index < milestones.length - 1 && (
+                  <div className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 z-10">
+                    <ArrowRight className={`w-4 h-4 ${colors.text}`} />
                   </div>
-                  <p className="text-foreground font-medium text-lg pl-6">{active.goal}</p>
-                </div>
+                )}
+              </Card>
+            );
+          })}
+        </div>
 
-                {/* 核心技能 - 2x2网格 */}
-                <div className="mb-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Zap className={`w-4 h-4 ${active.iconColor}`} />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">核心技能</span>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {active.skills.map((skill, si) => {
-                      const SkillIcon = skill.icon;
-                      return (
-                        <div key={si} className="flex items-start gap-3 p-4 rounded-xl bg-background/40 border border-border/30 hover:border-border/50 transition-colors">
-                          <div className={`w-8 h-8 rounded-lg ${active.iconBg} flex items-center justify-center shrink-0`}>
-                            <SkillIcon className={`w-4 h-4 ${active.iconColor}`} />
-                          </div>
-                          <span className="text-sm text-muted-foreground leading-relaxed pt-1">{skill.label}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 底部：实战产出 + 设计理念 */}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className={`p-4 rounded-xl border ${active.borderColor} ${active.bgGlow}`}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <CircleCheck className={`w-4 h-4 ${active.iconColor}`} />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">实战产出</span>
-                    </div>
-                    <p className="text-sm text-foreground font-medium leading-relaxed">{active.output}</p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-background/30 border border-border/20">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Sparkles className={`w-4 h-4 ${active.iconColor}`} />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">设计理念</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground italic leading-relaxed">{active.insight}</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* 底部总结 */}
-          <div className="mt-10 text-center">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20">
-              <Rocket className="w-4 h-4 text-primary" />
-              <span className="text-sm text-primary font-medium">M1 知识星球入门 · M2 伴学营系统学习 · M3 社群信息差 · M4 陪跑营1v1落地</span>
-            </div>
-          </div>
+        {/* 底部总结 */}
+        <div className="mt-12 text-center">
+          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
+            <p className="text-sm font-medium mb-2">
+              🎯 <span className="text-foreground">从Day 1就开始动手实践</span>
+            </p>
+            <p className="text-xs text-muted-foreground max-w-2xl">
+              M1基础建设→知识星球 · M2 AI能力深化→伴学营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
+            </p>
+          </Card>
         </div>
       </div>
     </section>
   );
 }
+
 
 // FAQ区组件
 function FAQSection() {
