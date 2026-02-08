@@ -222,53 +222,26 @@ function UserPersonaSection() {
   const personas = [
     {
       icon: BookOpen,
-      title: "AI自动化新手",
-      stage: "探索阶段",
-      description: "想学AI自动化,但担心门槛太高",
-      problems: [
-        "想学AI自动化,担心编程门槛太高",
-        "网上教程太零散,不知从何学起",
-        "怕投入时间后发现用不上"
-      ],
-      needs: [
-        "零代码入门,像搭积木一样学自动化",
-        "系统化路径,从入门到应用全覆盖",
-        "第一周就做出实用工作流,立即见效"
-      ],
+      title: "新手",
+      stage: "探索",
+      pain: "教程散，没人带，易放弃",
+      need: "清晰路径 + 有人答疑",
       color: "from-accent/20 to-accent/5"
     },
     {
       icon: TrendingUp,
-      title: "技能提升者",
-      stage: "学习阶段",
-      description: "想系统掌握AI Agent技术,抓住技术红利",
-      problems: [
-        "AI浪潮来袭,不懂LLM/RAG/Agent就会被淘汰",
-        "n8n更新太快,自学跟不上节奏,信息差严重",
-        "想做AI应用,不知道如何从0到1搭建"
-      ],
-      needs: [
-        "系统掌握AI Agent核心技术(LLM/RAG/Memory/MCP/Multi-Agent)",
-        "紧跟n8n最新特性,抓住技术红利和信息差",
-        "真实商业案例实战:知识库搭建+AI聊天机器人落地"
-      ],
+      title: "进阶",
+      stage: "学习",
+      pain: "n8n搭AI Agent没系统教程",
+      need: "完整的知识体系",
       color: "from-primary/20 to-primary/5"
     },
     {
       icon: Rocket,
-      title: "业务落地者",
-      stage: "落地阶段",
-      description: "有业务场景,需要专业指导快速落地",
-      problems: [
-        "有业务场景,但不知道技术选型和架构设计",
-        "担心方案不靠谱,浪费时间和预算走弯路",
-        "团队没有AI自动化经验,缺少落地把控能力"
-      ],
-      needs: [
-        "1v1需求诊断,定制技术方案和实施路线图",
-        "60天全程陪跑,关键节点review,确保不走弯路",
-        "交付可运行系统+完整文档,团队具备后续迭代能力"
-      ],
+      title: "落地",
+      stage: "实战",
+      pain: "有场景没经验，不想自己摸索",
+      need: "懂行的外脑陪跑",
       color: "from-secondary/20 to-secondary/5"
     }
   ];
@@ -307,43 +280,24 @@ function UserPersonaSection() {
                 </div>
                 
                 <div>
-                  <h3 className="font-heading text-xl font-bold mb-2">
+                  <h3 className="font-heading text-2xl font-bold">
                     {persona.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {persona.description}
-                  </p>
                 </div>
                 
-                <div className="pt-4 border-t border-border/50 space-y-4">
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-foreground flex items-center gap-2">
-                      <div className="w-4 h-4 rounded-full bg-destructive/20 flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-destructive" />
-                      </div>
-                      当前困扰
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">痛点</p>
+                    <p className="text-sm text-foreground leading-relaxed">
+                      {persona.pain}
                     </p>
-                    <ul className="space-y-1.5 pl-6">
-                      {persona.problems.map((problem, idx) => (
-                        <li key={idx} className="text-xs text-muted-foreground leading-relaxed">
-                          • {problem}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                   
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-foreground flex items-center gap-2">
-                      <Check className="w-4 h-4 text-primary" />
-                      解决思路
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">需要</p>
+                    <p className="text-sm text-primary leading-relaxed font-medium">
+                      {persona.need}
                     </p>
-                    <ul className="space-y-1.5 pl-6">
-                      {persona.needs.map((need, idx) => (
-                        <li key={idx} className="text-xs text-primary leading-relaxed font-medium">
-                          {need}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
               </div>
