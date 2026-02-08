@@ -271,16 +271,17 @@ function ToolsPlatformSection() {
             {[...topRowTools, ...topRowTools, ...topRowTools].map((tool, index) => (
               <div 
                 key={index}
-                className="flex-shrink-0 w-16 h-16 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex items-center justify-center hover:scale-110 hover:border-primary/50 transition-all duration-300"
+                className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
               >
                 <img 
                   src={tool.logo} 
                   alt={tool.name}
-                  className="w-10 h-10 object-contain"
+                  className="w-8 h-8 object-contain"
                   onError={(e) => {
-                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%236366f1" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
+                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%236366f1" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
                   }}
                 />
+                <span className="text-xs text-muted-foreground font-medium whitespace-nowrap">{tool.name}</span>
               </div>
             ))}
           </div>
@@ -292,16 +293,17 @@ function ToolsPlatformSection() {
             {[...bottomRowTools, ...bottomRowTools, ...bottomRowTools].map((tool, index) => (
               <div 
                 key={index}
-                className="flex-shrink-0 w-16 h-16 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex items-center justify-center hover:scale-110 hover:border-primary/50 transition-all duration-300"
+                className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
               >
                 <img 
                   src={tool.logo} 
                   alt={tool.name}
-                  className="w-10 h-10 object-contain"
+                  className="w-8 h-8 object-contain"
                   onError={(e) => {
-                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%2310b981" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
+                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%2310b981" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
                   }}
                 />
+                <span className="text-xs text-muted-foreground font-medium whitespace-nowrap">{tool.name}</span>
               </div>
             ))}
           </div>
