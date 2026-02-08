@@ -981,15 +981,16 @@ function LearningPathSection() {
           {/* 横向时间轴导航 */}
           <div className="relative mb-12">
             {/* 连接线 - 桌面端 */}
-            <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-[2px]">
-              <div className="w-full h-full bg-border/40 rounded-full" />
-              {/* 进度条 */}
+            <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-[3px]">
+              {/* 渐变连接线 */}
+              <div className="w-full h-full rounded-full bg-gradient-to-r from-blue-500/20 via-purple-500/20 via-emerald-500/20 to-amber-500/20" />
+              {/* 发光进度条 */}
               <div
                 className="absolute top-0 left-0 h-full rounded-full transition-all duration-700 ease-out"
                 style={{
                   width: `${(activeIndex / 3) * 100}%`,
-                  background: `linear-gradient(90deg, #3b82f6, #a855f7, #10b981, #f59e0b)`,
-                  backgroundSize: '300% 100%',
+                  background: `linear-gradient(90deg, #3b82f6 0%, #a855f7 33%, #10b981 66%, #f59e0b 100%)`,
+                  boxShadow: '0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(168, 85, 247, 0.3)',
                 }}
               />
             </div>
@@ -1004,7 +1005,7 @@ function LearningPathSection() {
                   <div
                     key={index}
                     className="flex flex-col items-center cursor-pointer group"
-                    onClick={() => setActiveIndex(index)}
+                    onMouseEnter={() => setActiveIndex(index)}
                   >
                     {/* 节点圆点 */}
                     <div className={`relative w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 ${
