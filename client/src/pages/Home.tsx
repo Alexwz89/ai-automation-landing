@@ -255,7 +255,7 @@ function ToolsPlatformSection() {
   return (
     <section className="py-16 bg-background overflow-hidden">
       <div className="container">
-        <h2 className="text-center text-sm font-semibold text-muted-foreground mb-12 tracking-wide">
+        <h2 className="text-center text-base md:text-lg font-semibold text-foreground mb-12 tracking-wide">
           你将掌握把AI编排到自己生产系统的能力
         </h2>
       </div>
