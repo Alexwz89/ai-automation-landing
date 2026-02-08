@@ -867,7 +867,7 @@ function LearningPathSection() {
       title: "基础建设",
       subtitle: "工具能力 + AI认知启蒙",
       goal: "能独立搭建完整的自动化工作流",
-      tag: "伴学营",
+      tag: "知识星球",
       gradientBar: "bg-gradient-to-r from-blue-500 to-cyan-400",
       dotColor: "bg-blue-500",
       ringColor: "ring-blue-500/30",
@@ -915,7 +915,7 @@ function LearningPathSection() {
       title: "生态集成",
       subtitle: "打通真实业务系统",
       goal: "能将AI自动化能力嵌入企业现有SaaS生态",
-      tag: "伴学营",
+      tag: "社区陪伴",
       gradientBar: "bg-gradient-to-r from-emerald-500 to-teal-400",
       dotColor: "bg-emerald-500",
       ringColor: "ring-emerald-500/30",
@@ -1141,7 +1141,7 @@ function LearningPathSection() {
           <div className="mt-10 text-center">
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20">
               <Rocket className="w-4 h-4 text-primary" />
-              <span className="text-sm text-primary font-medium">M1-M3 由伴学营系统覆盖 · M4 由陪跑营1v1深度陪跑</span>
+              <span className="text-sm text-primary font-medium">M1 知识星球入门 · M2 伴学营系统学习 · M3 社群信息差 · M4 陪跑营1v1落地</span>
             </div>
           </div>
         </div>
