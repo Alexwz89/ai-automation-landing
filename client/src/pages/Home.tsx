@@ -228,35 +228,83 @@ function StatsSection() {
   );
 }
 
-// 工具平台展示区组件
+// 工具平台展示区组件 - 双排走马灯动画
 function ToolsPlatformSection() {
-  const tools = [
-    { name: "n8n", icon: "⚙️" },
-    { name: "OpenAI / GPT", icon: "🤖" },
-    { name: "Claude API", icon: "🟣" },
-    { name: "Webhook", icon: "🔗" },
-    { name: "飞书/钉钉", icon: "📱" },
-    { name: "企业微信", icon: "💬" },
-    { name: "向量数据库", icon: "📊" },
-    { name: "Docker", icon: "🐳" }
+  // 上排工具(向右滚动)
+  const topRowTools = [
+    { name: "n8n", logo: "https://n8n.io/favicon.ico" },
+    { name: "Docker", logo: "https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png" },
+    { name: "OpenAI", logo: "https://cdn.oaistatic.com/_next/static/media/apple-touch-icon.59f2e898.png" },
+    { name: "Claude", logo: "https://claude.ai/images/claude_app_icon.png" },
+    { name: "通义千问", logo: "https://img.alicdn.com/imgextra/i1/O1CN01SBti8V1aJZIwrNVSd_!!6000000003307-2-tps-512-512.png" },
+    { name: "DeepSeek", logo: "https://chat.deepseek.com/favicon.ico" },
+    { name: "智谱GLM", logo: "https://chatglm.cn/favicon.ico" },
+    { name: "Gemini", logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" },
+    { name: "Cursor", logo: "https://cursor.sh/favicon.ico" }
+  ];
+
+  // 下排工具(向左滚动)
+  const bottomRowTools = [
+    { name: "飞书", logo: "https://sf1-cdn-tos.douyinstatic.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/feishu-icon.png" },
+    { name: "钉钉", logo: "https://img.alicdn.com/imgextra/i4/O1CN01w8Mwu81f3HhqGCJSq_!!6000000003950-2-tps-200-200.png" },
+    { name: "企业微信", logo: "https://work.weixin.qq.com/favicon.ico" },
+    { name: "Webhook", logo: "https://cdn-icons-png.flaticon.com/512/2165/2165004.png" },
+    { name: "维格表", logo: "https://vika.cn/favicon.ico" },
+    { name: "Qdrant", logo: "https://qdrant.tech/img/logo.svg" },
+    { name: "Milvus", logo: "https://milvus.io/favicon.ico" },
+    { name: "MCP", logo: "https://modelcontextprotocol.io/favicon.ico" }
   ];
 
   return (
-    <section className="py-16 bg-background">
+    <section className="py-16 bg-background overflow-hidden">
       <div className="container">
-        <h2 className="text-center text-sm font-semibold text-muted-foreground mb-8 tracking-wide">
+        <h2 className="text-center text-sm font-semibold text-muted-foreground mb-12 tracking-wide">
           你将掌握这些工具与平台
         </h2>
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-          {tools.map((tool, index) => (
-            <div 
-              key={index} 
-              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <span className="text-2xl">{tool.icon}</span>
-              <span className="text-sm font-medium">{tool.name}</span>
-            </div>
-          ))}
+      </div>
+      
+      {/* 双排走马灯 */}
+      <div className="space-y-6">
+        {/* 上排 - 向右滚动 */}
+        <div className="relative">
+          <div className="flex gap-6 animate-scroll-right">
+            {[...topRowTools, ...topRowTools, ...topRowTools].map((tool, index) => (
+              <div 
+                key={index}
+                className="flex-shrink-0 w-16 h-16 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex items-center justify-center hover:scale-110 hover:border-primary/50 transition-all duration-300"
+              >
+                <img 
+                  src={tool.logo} 
+                  alt={tool.name}
+                  className="w-10 h-10 object-contain"
+                  onError={(e) => {
+                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%236366f1" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 下排 - 向左滚动 */}
+        <div className="relative">
+          <div className="flex gap-6 animate-scroll-left">
+            {[...bottomRowTools, ...bottomRowTools, ...bottomRowTools].map((tool, index) => (
+              <div 
+                key={index}
+                className="flex-shrink-0 w-16 h-16 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex items-center justify-center hover:scale-110 hover:border-primary/50 transition-all duration-300"
+              >
+                <img 
+                  src={tool.logo} 
+                  alt={tool.name}
+                  className="w-10 h-10 object-contain"
+                  onError={(e) => {
+                    e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%2310b981" stroke-width="2"%3E%3Crect x="3" y="3" width="18" height="18" rx="2"/%3E%3Cpath d="M9 9h6v6H9z"/%3E%3C/svg%3E';
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
