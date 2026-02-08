@@ -20,7 +20,7 @@ import { Link } from "wouter";
 
 export default function BootcampPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pt-16">
       {/* Hero区 */}
       <HeroSection />
       

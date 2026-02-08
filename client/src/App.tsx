@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CoachingPage from "./pages/CoachingPage";
 import BootcampPage from "./pages/BootcampPage";
+import Navbar from "./components/Navbar";
 
 function Router() {
   return (
@@ -26,6 +27,7 @@ function App() {
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
+          <Navbar />
           <Router />
         </TooltipProvider>
       </ThemeProvider>
