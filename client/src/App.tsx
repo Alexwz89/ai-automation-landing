@@ -7,12 +7,14 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CoachingPage from "./pages/CoachingPage";
 import BootcampPage from "./pages/BootcampPage";
+import Xingqiu from "./pages/Xingqiu";
 import Navbar from "./components/Navbar";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/xingqiu"} component={Xingqiu} />
       <Route path={"/coaching"} component={CoachingPage} />
       <Route path={"/bootcamp"} component={BootcampPage} />
       <Route path={"/404"} component={NotFound} />

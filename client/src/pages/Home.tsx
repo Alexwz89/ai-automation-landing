@@ -491,21 +491,22 @@ function ProductComparisonSection() {
       tagline: "入门体验",
       price: 388,
       period: "/年",
-      description: "日常资讯 + 轻量问答",
-      subtitle: "了解AI自动化的第一站",
+      originalPrice: 588,
+      description: "全网最体系的n8n中文课程",
+      subtitle: "搭建n8n自动化 与 AI Agent",
       features: [
-        { text: "每日AI自动化资讯", highlight: false },
-        { text: "n8n工作流案例分享", highlight: false },
-        { text: "社群轻量问答", highlight: false },
-        { text: "工具使用技巧", highlight: false },
-        { text: "行业动态追踪", highlight: false }
+        { text: "4大模块25节精品课(4.5小时)", highlight: true },
+        { text: "官方认证课程 Level 1/2", highlight: true },
+        { text: "明星博主油管精选(中英双语)", highlight: false },
+        { text: "n8n内参&生产秘籍", highlight: false },
+        { text: "国内生态n8n实践分享", highlight: false },
+        { text: "贾维斯播客业务实战经验", highlight: false },
+        { text: "每人1次免费1v1咨询", highlight: false }
       ],
-      cta: "加入星球",
-      ctaAction: () => {
-        alert('请扫描二维码加入知识星球\n(需要提供真实二维码)');
-      },
+      cta: "查看详情",
+      ctaLink: "/xingqiu",
       highlight: false,
-      badge: null,
+      badge: "早鸟价",
       icon: BookOpen
     },
     {
@@ -683,12 +684,21 @@ function ProductComparisonSection() {
                       <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
+                ) : ('ctaAction' in product && typeof product.ctaAction === 'function') ? (
+                  <Button 
+                    className="w-full"
+                    variant="outline"
+                    size="lg"
+                    onClick={product.ctaAction as () => void}
+                  >
+                    {product.cta}
+                  </Button>
                 ) : (
                   <Button 
                     className="w-full"
                     variant="outline"
                     size="lg"
-                    onClick={product.ctaAction}
+                    disabled
                   >
                     {product.cta}
                   </Button>
