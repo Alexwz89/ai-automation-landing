@@ -244,7 +244,7 @@ function ToolsPlatformSection() {
   // 下排工具(向左滚动)
   const bottomRowTools = [
     { name: "飞书", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/nZEZXwwJZtCedWYl.png" },
-    { name: "钉钉", logo: "https://img.alicdn.com/imgextra/i4/O1CN01w8Mwu81f3HhqGCJSq_!!6000000003950-2-tps-200-200.png" },
+    { name: "Gmail", logo: "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" },
     { name: "企业微信", logo: "https://work.weixin.qq.com/favicon.ico" },
     { name: "Webhook", logo: "https://cdn-icons-png.flaticon.com/512/2165/2165004.png" },
     { name: "维格表", logo: "https://vika.cn/favicon.ico" },
@@ -256,7 +256,7 @@ function ToolsPlatformSection() {
     <section className="py-16 bg-background overflow-hidden">
       <div className="container">
         <h2 className="text-center text-sm font-semibold text-muted-foreground mb-12 tracking-wide">
-          你将掌握这些工具与平台
+          你将掌握把AI编排到自己生产系统的能力
         </h2>
       </div>
       
