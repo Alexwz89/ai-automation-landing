@@ -849,28 +849,32 @@ function MentorsSection() {
 function LearningPathSection() {
   const steps = [
     {
-      phase: "第1周",
-      title: "了解与评估",
-      description: "加入知识星球,了解AI自动化基础概念和应用场景",
-      action: "知识星球"
+      icon: "🌱",
+      title: "了解探索",
+      description: "加入知识域,阅读案例、熟悉AI自动化的可能性",
+      tag: "知识星球",
+      tagColor: "text-blue-400"
     },
     {
-      phase: "第1-3月",
+      icon: "📚",
       title: "系统学习",
-      description: "参加伴学营,系统掌握n8n和AI工具,完成实战项目",
-      action: "伴学营"
+      description: "L1→L4 系统课程，从基础到AI Agent开发",
+      tag: "伴学营",
+      tagColor: "text-purple-400"
     },
     {
-      phase: "第3-5月",
+      icon: "🔨",
+      title: "实战打卡",
+      description: "每周作业 + 直播答疑，动手搭建真实工作流",
+      tag: "伴学营",
+      tagColor: "text-purple-400"
+    },
+    {
+      icon: "🚀",
       title: "业务落地",
-      description: "升级陪跑营,在导师1v1指导下落地真实业务场景",
-      action: "陪跑营"
-    },
-    {
-      phase: "第6月+",
-      title: "持续迭代",
-      description: "独立运营自动化系统,持续优化和扩展应用场景",
-      action: "自主运营"
+      description: "1v1定制方案，60天跟通你的业务自动化场景",
+      tag: "陪跑营",
+      tagColor: "text-green-400"
     }
   ];
   
@@ -879,46 +883,46 @@ function LearningPathSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
-            <span className="text-sm font-semibold text-primary">成长路径</span>
+            <span className="text-sm font-semibold text-primary">学习路径</span>
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
-            从零到落地的完整路径
+            四步进阶，从了解到落地
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            循序渐进,每个阶段都有明确的目标和产出
+            不是一口气灌给你所有知识，而是按照你的节奏，逐步升级。
           </p>
         </div>
         
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
+          {/* 水平时间轴设计 */}
           <div className="relative">
-            {/* 时间轴线 */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent" />
+            {/* 连接线 */}
+            <div className="hidden md:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500/30 via-purple-500/30 to-green-500/30" />
             
-            <div className="space-y-8">
+            <div className="grid md:grid-cols-4 gap-8">
               {steps.map((step, index) => (
-                <div key={index} className="relative pl-20">
-                  {/* 时间点 */}
-                  <div className="absolute left-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border-4 border-background flex items-center justify-center">
-                    <span className="text-xs font-bold text-primary">{step.phase}</span>
+                <div key={index} className="relative">
+                  {/* 图标卡片 */}
+                  <div className="mb-6 flex justify-center">
+                    <div className="w-20 h-20 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 flex items-center justify-center text-4xl shadow-lg hover:scale-110 transition-transform">
+                      {step.icon}
+                    </div>
                   </div>
                   
-                  <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="space-y-2 flex-1">
-                        <h3 className="font-heading text-xl font-bold">
-                          {step.title}
-                        </h3>
-                        <p className="text-muted-foreground">
-                          {step.description}
-                        </p>
-                      </div>
-                      <div className="flex-shrink-0">
-                        <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                          {step.action}
-                        </span>
-                      </div>
+                  {/* 内容 */}
+                  <div className="text-center space-y-3">
+                    <h3 className="font-heading text-xl font-bold">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed min-h-[3rem]">
+                      {step.description}
+                    </p>
+                    <div className="pt-2">
+                      <span className={`inline-block px-3 py-1 rounded-full bg-card/50 border border-border/50 text-xs font-medium ${step.tagColor}`}>
+                        {step.tag}
+                      </span>
                     </div>
-                  </Card>
+                  </div>
                 </div>
               ))}
             </div>
