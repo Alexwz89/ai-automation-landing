@@ -32,11 +32,11 @@ export default function Home() {
       {/* Hero区 */}
       <HeroSection />
       
-      {/* 数据展示区 */}
-      <StatsSection />
+      {/* 工具平台展示区 */}
+      <ToolsPlatformSection />
       
-      {/* 用户画像区 */}
-      <UserPersonaSection />
+      {/* 痛点诊断区 */}
+      <PainPointsDiagnosisSection />
       
       {/* 三档产品对比区 */}
       <ProductComparisonSection />
@@ -211,6 +211,114 @@ function StatsSection() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 工具平台展示区组件
+function ToolsPlatformSection() {
+  const tools = [
+    { name: "n8n", icon: "⚙️" },
+    { name: "OpenAI / GPT", icon: "🤖" },
+    { name: "Claude API", icon: "🟣" },
+    { name: "Webhook", icon: "🔗" },
+    { name: "飞书/钉钉", icon: "📱" },
+    { name: "企业微信", icon: "💬" },
+    { name: "向量数据库", icon: "📊" },
+    { name: "Docker", icon: "🐳" }
+  ];
+
+  return (
+    <section className="py-16 bg-background">
+      <div className="container">
+        <h2 className="text-center text-sm font-semibold text-muted-foreground mb-8 tracking-wide">
+          你将掌握这些工具与平台
+        </h2>
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+          {tools.map((tool, index) => (
+            <div 
+              key={index} 
+              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <span className="text-2xl">{tool.icon}</span>
+              <span className="text-sm font-medium">{tool.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 痛点诊断区组件
+function PainPointsDiagnosisSection() {
+  const painPoints = [
+    {
+      number: "01",
+      title: "看了100个教程，还是搭不出自己的流程",
+      description: "碎片化学习只能让你模仿Demo，无法应对真实业务中的边界条件、异常处理和多系统集成。"
+    },
+    {
+      number: "02",
+      title: "AI工具一堆，不知道怎么串起来",
+      description: "ChatGPT、Midjourney、各种API……单个工具你会用，但如何让它们协同工作、形成自动化链条？这才是关键。"
+    },
+    {
+      number: "03",
+      title: "想自动化，但不会写代码",
+      description: "传统自动化需要Python / JavaScript，但你是业务人员不是程序员。你需要的是可视化的、拖拽式的解决方案。"
+    },
+    {
+      number: "04",
+      title: "团队需要降本增效，老板在催你落地",
+      description: "领导要看到结果，但你需要一个被验证过的方法论，而不是自己从零摸索索赔半年。60天太长了，你需要捷径。"
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-card/30">
+      <div className="container">
+        <div className="max-w-4xl mx-auto space-y-8">
+          {/* 标题 */}
+          <div className="space-y-4">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+              <span className="text-xs font-semibold text-primary tracking-wide">痛点诊断</span>
+            </div>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold">
+              你可能正在经历这些
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              如果你对号入座了2条以上，说明你需要一个系统的学习路径，而不是再看一个教程。
+            </p>
+          </div>
+
+          {/* 痛点卡片网格 */}
+          <div className="grid md:grid-cols-2 gap-6 mt-12">
+            {painPoints.map((point, index) => (
+              <Card 
+                key={index}
+                className="p-6 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all duration-300 group"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <div className="text-5xl font-bold text-primary/20 font-mono group-hover:text-primary/40 transition-colors">
+                      {point.number}
+                    </div>
+                    <div className="flex-1 space-y-3">
+                      <h3 className="font-heading text-xl font-bold leading-tight">
+                        {point.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {point.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     </section>
