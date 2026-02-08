@@ -38,6 +38,9 @@ export default function Home() {
       {/* 痛点诊断区 */}
       <PainPointsDiagnosisSection />
       
+      {/* 学习路径区 */}
+      <LearningPathSection />
+      
       {/* 三档产品对比区 */}
       <ProductComparisonSection />
       
@@ -46,9 +49,6 @@ export default function Home() {
       
       {/* 导师介绍区 */}
       <MentorsSection />
-      
-      {/* 学习路径区 */}
-      <LearningPathSection />
       
       {/* FAQ区 */}
       <FAQSection />
@@ -850,29 +850,29 @@ function LearningPathSection() {
   const steps = [
     {
       icon: "🌱",
-      title: "了解探索",
-      description: "加入知识域,阅读案例、熟悉AI自动化的可能性",
-      tag: "知识星球",
-      tagColor: "text-blue-400"
-    },
-    {
-      icon: "📚",
-      title: "系统学习",
-      description: "L1→L4 系统课程，从基础到AI Agent开发",
+      title: "M1 基础建设",
+      description: "n8n工具能力 + AI认知启蒙，搭建3-5个自动化流程，会调用大模型API",
       tag: "伴学营",
       tagColor: "text-purple-400"
     },
     {
-      icon: "🔨",
-      title: "实战打卡",
-      description: "每周作业 + 直播答疑，动手搭建真实工作流",
+      icon: "🤖",
+      title: "M2 AI能力深化",
+      description: "从LLM API到AI Agent，掌握RAG/Function Calling/MCP，搭建完整Agent",
+      tag: "伴学营",
+      tagColor: "text-purple-400"
+    },
+    {
+      icon: "🔗",
+      title: "M3 生态集成",
+      description: "打通飞书/企微/钉钉等SaaS生态，完成2-3个跨平台集成项目",
       tag: "伴学营",
       tagColor: "text-purple-400"
     },
     {
       icon: "🚀",
-      title: "业务落地",
-      description: "1v1定制方案，60天跟通你的业务自动化场景",
+      title: "M4 商业交付",
+      description: "从需求分析到交付上线，完成1-2个真实付费客户项目",
       tag: "陪跑营",
       tagColor: "text-green-400"
     }
