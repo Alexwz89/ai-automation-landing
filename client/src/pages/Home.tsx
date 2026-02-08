@@ -265,7 +265,7 @@ function ToolsPlatformSection() {
         {/* 上排 - 向右滚动 */}
         <div className="relative">
           <div className="flex gap-6 animate-scroll-right">
-            {[...topRowTools, ...topRowTools].map((tool, index) => (
+            {[...topRowTools, ...topRowTools, ...topRowTools, ...topRowTools].map((tool, index) => (
               <div 
                 key={index}
                 className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
@@ -287,7 +287,7 @@ function ToolsPlatformSection() {
         {/* 下排 - 向左滚动 */}
         <div className="relative">
           <div className="flex gap-6 animate-scroll-left">
-            {[...bottomRowTools, ...bottomRowTools].map((tool, index) => (
+            {[...bottomRowTools, ...bottomRowTools, ...bottomRowTools, ...bottomRowTools].map((tool, index) => (
               <div 
                 key={index}
                 className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
