@@ -236,10 +236,9 @@ function ToolsPlatformSection() {
     { name: "Docker", logo: "https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png" },
     { name: "OpenAI API", logo: "https://cdn.oaistatic.com/_next/static/media/apple-touch-icon.59f2e898.png" },
     { name: "Claude API", logo: "https://claude.ai/images/claude_app_icon.png" },
-    { name: "通义千问 API", logo: "https://img.alicdn.com/imgextra/i1/O1CN01SBti8V1aJZIwrNVSd_!!6000000003307-2-tps-512-512.png" },
+    { name: "通义千问 API", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/SzxQdTWmzVlpCkGE.jpg" },
     { name: "DeepSeek API", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/ECVGguryOtAXQQpv.jpg" },
-    { name: "Gemini API", logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" },
-    { name: "Cursor", logo: "https://cursor.sh/favicon.ico" }
+    { name: "Gemini API", logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" }
   ];
 
   // 下排工具(向左滚动)
@@ -250,8 +249,7 @@ function ToolsPlatformSection() {
     { name: "Webhook", logo: "https://cdn-icons-png.flaticon.com/512/2165/2165004.png" },
     { name: "维格表", logo: "https://vika.cn/favicon.ico" },
     { name: "Qdrant", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/sliENeIfaMiPUAXe.jpg" },
-    { name: "Supabase", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/CeHLdUPNoEozTrzm.jpg" },
-    { name: "Telegram", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/yMLCtqkoxOByGoHI.jpg" }
+    { name: "Supabase", logo: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/CeHLdUPNoEozTrzm.jpg" }
   ];
 
   return (
@@ -267,7 +265,7 @@ function ToolsPlatformSection() {
         {/* 上排 - 向右滚动 */}
         <div className="relative">
           <div className="flex gap-6 animate-scroll-right">
-            {[...topRowTools, ...topRowTools, ...topRowTools].map((tool, index) => (
+            {[...topRowTools, ...topRowTools].map((tool, index) => (
               <div 
                 key={index}
                 className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
@@ -289,7 +287,7 @@ function ToolsPlatformSection() {
         {/* 下排 - 向左滚动 */}
         <div className="relative">
           <div className="flex gap-6 animate-scroll-left">
-            {[...bottomRowTools, ...bottomRowTools, ...bottomRowTools].map((tool, index) => (
+            {[...bottomRowTools, ...bottomRowTools].map((tool, index) => (
               <div 
                 key={index}
                 className="flex-shrink-0 w-28 px-4 py-3 rounded-xl bg-card/50 border border-border/50 backdrop-blur-sm flex flex-col items-center justify-center gap-2 hover:scale-105 hover:border-primary/50 transition-all duration-300"
