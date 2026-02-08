@@ -109,7 +109,7 @@ function HeroSection() {
             <div className="px-6 py-4 rounded-xl bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 border border-primary/20 backdrop-blur-sm">
               <p className="text-lg lg:text-xl font-medium text-foreground leading-relaxed">
                 <span className="text-primary font-semibold">我们的使命：</span>
-                赋能每一位非程序员，在AI时代构建自己的自动化工作流与智能体
+                赋能每一位非程序员，构建属于自己的AI工作流与智能体
               </p>
             </div>
             
