@@ -30,14 +30,14 @@ export default function BootcampPage() {
       <section className="container py-16 md:py-24">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           <div className="inline-block px-4 py-2 bg-orange-500/10 border border-orange-500/30 rounded-full">
-            <span className="text-orange-400 text-sm font-medium">国内首个「自动化 × AI Agent」深度融合课程</span>
+            <span className="text-orange-400 text-sm font-medium">国内首个「n8n自动化 × AI Agent」深度融合课程</span>
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-            <span className="text-white">别再用代码硬写 AI Agent 了</span>
+            <span className="text-white">不用代码实现业务流程自动化</span>
             <br />
             <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
-              用 n8n 拖拽搭建,让你的 AI 智能体真正跑起来
+              用 n8n 可视化搭建方式，搭建起你自己的 “AI 自动化与智能体”资产
             </span>
           </h1>
 
