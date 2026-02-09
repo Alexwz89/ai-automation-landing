@@ -378,7 +378,7 @@ function ExclusiveResourcesSection() {
 // 实践分享区
 function PracticeSection() {
   return (
-    <section className="py-20 bg-[#110B22]">
+    <section className="pt-20 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
@@ -401,7 +401,7 @@ function PracticeSection() {
 // 社群服务区
 function CommunitySection() {
   return (
-    <section className="py-20 bg-[#110B22]">
+    <section className="pt-5 pb-20 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto space-y-6">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
@@ -424,7 +424,7 @@ function CommunitySection() {
 // CTA区
 function CTASection() {
   return (
-    <section id="cta-section" className="py-24 bg-[#110B22]">
+    <section id="cta-section" className="pb-24 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto">
           <div className="p-8 rounded-2xl bg-[#1E123A] border-2 border-[#F75B7D]/30">
