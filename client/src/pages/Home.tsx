@@ -264,7 +264,7 @@ function ToolsPlatformSection() {
     <section className="py-16 bg-background overflow-hidden">
       <div className="container">
         <h2 className="text-center text-base md:text-lg font-semibold text-foreground mb-12 tracking-wide">
-          你将系统掌握把AI编排到自己生产系统的自动化构建能力
+          系统掌握把AI编排到生产系统的自动化构建能力
         </h2>
       </div>
       
