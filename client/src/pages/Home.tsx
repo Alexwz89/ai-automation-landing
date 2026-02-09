@@ -115,10 +115,10 @@ function HeroSection() {
             {/* 核心价值主张 - 紧凑2x2网格 */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Users, text: "双导师陪伴", desc: "技术+商业" },
-                { icon: Target, text: "100+落地案例", desc: "真实场景" },
-                { icon: Zap, text: "n8n专家团队", desc: "官方认证" },
-                { icon: Award, text: "结业认证", desc: "能力背书" }
+                { icon: BookOpen, text: "独家体系课程", desc: "8章60+课时，从入门到AI Agent全覆盖" },
+                { icon: Users, text: "全年社群陪跑", desc: "知识星球+专属社群，52周持续更新不掉队" },
+                { icon: Target, text: "直通商业落地", desc: "不止学会，更能交付──100+真实场景案例库" },
+                { icon: Award, text: "双导师护航", desc: "技术+商业双线指导，少走弯路直达结果" }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] hover:border-primary/30 hover:bg-white/[0.07] transition-all duration-300 group">
                   <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/25 transition-colors">
