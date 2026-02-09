@@ -90,7 +90,7 @@ function HeroSection() {
               别再花时间"学 AI"了——
             </span>
             <span className="block bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent mt-2">
-              花 60 天，让 AI 在你的
+              花 60 天，让 AI 在您的
             </span>
             <span className="block bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
               业务里跑起来
@@ -99,7 +99,7 @@ function HeroSection() {
 
           {/* 副标题 */}
           <p className="text-xl lg:text-2xl text-muted-foreground max-w-3xl leading-relaxed">
-            双导师 1v1 陪跑 ｜ 为你的业务定制 AI 自动化方案 ｜ 60 天交付可运行的落地流程
+            双导师 1v1 陪跑 ｜ 为您的业务定制 AI 自动化方案 ｜ 60 天交付可运行的落地流程
           </p>
 
           {/* 三重保障信任锚点 */}
@@ -178,19 +178,19 @@ function PainPointsSection() {
       emoji: "🤷",
       title: "想做 AI 自动化，但团队里没人能搞",
       description:
-        "你知道 AI 能帮你省人力、提效率，但招一个懂 AI + 自动化的人太贵，外包又怕被坑。你需要的是有人手把手带你跑通第一个流程。",
+        "您知道 AI 能帮您省人力、提效率，但招一个懂 AI + 自动化的人太贵，外包又怕被坑。您需要的是有人手把手带您跑通第一个流程。",
     },
     {
       emoji: "🔌",
       title: '试了几个工具，但都"跑不通"',
       description:
-        "装了 n8n、试了 Dify、玩了 Coze，每个都搞了一半就卡住了。缺的不是工具，是一个从你的业务出发、帮你选型 + 设计 + 调通的人。",
+        "装了 n8n、试了 Dify、玩了 Coze，每个都搞了一半就卡住了。缺的不是工具，是一个从您的业务出发、帮您选型 + 设计 + 调通的人。",
     },
     {
       emoji: "📦",
       title: "花了大钱请外包，交付物自己看不懂也改不了",
       description:
-        "外包做完就走了，出了问题你不知道怎么调，业务变了你不知道怎么改。你需要的不只是一个流程，还有理解它、维护它的能力。",
+        "外包做完就走了，出了问题您不知道怎么调，业务变了您不知道怎么改。您需要的不只是一个流程，还有理解它、维护它的能力。",
     },
   ];
 
@@ -199,10 +199,10 @@ function PainPointsSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            你可能正在经历这些
+            您可能正在经历这些
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            如果以下任何一条击中了你，陪跑营就是为你设计的
+            如果以下任何一条击中了您，陪跑营就是为您设计的
           </p>
         </div>
 
@@ -234,11 +234,11 @@ function PainPointsSection() {
               这就是陪跑营存在的意义——
               <br />
               <span className="text-purple-400 font-bold">
-                不是教你"学 AI"，而是陪你"用 AI 把业务跑通"。
+                不是教您"学 AI"，而是陪您"用 AI 把业务跑通"。
               </span>
               <br />
               <span className="text-fuchsia-400">
-                而且我们敢给你三重确定性保障。
+                此外我们为您提供三重确定性保障
               </span>
             </p>
           </div>
@@ -249,7 +249,7 @@ function PainPointsSection() {
 }
 
 /* ============================================ */
-/* 价值主张区：60天你会得到什么 */
+/* 价值主张区：60天您会得到什么 */
 /* ============================================ */
 function ValuePropositionSection() {
   const deliverables = [
@@ -257,21 +257,21 @@ function ValuePropositionSection() {
       icon: Target,
       title: "一份量身定制的 AI 自动化落地方案",
       description:
-        "不是通用模板，是基于你的业务场景、现有工具、团队能力，由双导师联合诊断后为你定制的方案。",
+        "不是通用模板，是基于您的业务场景、现有工具、团队能力，由双导师联合诊断后为您定制的方案。",
       highlight: false,
     },
     {
       icon: Rocket,
       title: "一条最短学习路径",
       description:
-        "8 章 60+ 节课里，哪些必看、哪些跳过、先看哪个——我们根据你的落地目标帮你规划，不浪费一分钟。",
+        "8 章 60+ 节课里，哪些必看、哪些跳过、先看哪个——我们根据您的落地目标帮您规划，不浪费一分钟。",
       highlight: false,
     },
     {
       icon: Wrench,
       title: "一套跑通的 AI 自动化工作流",
       description:
-        "60 天结束时，你将拥有至少一套在你的真实业务中运行的 AI 自动化流程。不是 Demo，是真正在干活的东西。",
+        "60 天结束时，您将拥有至少一套在您的真实业务中运行的 AI 自动化流程。不是 Demo，是真正在干活的东西。",
       tag: "入营即确认验收标准，跑不通免费延期",
       highlight: true,
     },
@@ -279,7 +279,7 @@ function ValuePropositionSection() {
       icon: Users,
       title: "双导师 4 次关键节点 1v1 辅导（共约 3 小时）",
       description:
-        '不是"有问题随时问"的敷衍承诺。是在 4 个关键节点上，由两位导师分别从技术和商业两个维度给你把关。',
+        '不是"有问题随时问"的敷衍承诺。是在 4 个关键节点上，由两位导师分别从技术和商业两个维度给您把关。',
       tag: "里程碑不通过不往前走",
       highlight: false,
     },
@@ -287,14 +287,14 @@ function ValuePropositionSection() {
       icon: MessageCircle,
       title: "60 天专属社群 + 周度反馈 + 48h 卡点响应",
       description:
-        "专属小群，每周反馈你的进度、解答卡点、调整方向。遇到技术卡点 48 小时内给你可执行的解决方向。",
+        "专属小群，每周反馈您的进度、解答卡点、调整方向。遇到技术卡点 48 小时内给您可执行的解决方向。",
       highlight: false,
     },
     {
       icon: FileText,
       title: "结营验收 + 迭代指南 + 独立维护能力确认",
       description:
-        "结营不是终点。我们不只帮你验收成果，还确保你自己能理解、能维护、能迭代这套流程。你不会依赖任何人。",
+        "结营不是终点。我们不只帮您验收成果，还确保您自己能理解、能维护、能迭代这套流程。您不会依赖任何人。",
       highlight: false,
     },
   ];
@@ -304,10 +304,10 @@ function ValuePropositionSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            60 天，你会得到什么
+            60 天，您会得到什么
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            你带着业务场景来，60 天后带着一套跑通的 AI 自动化流程走
+            您带着业务场景来，60 天后带着一套跑通的 AI 自动化流程走
           </p>
         </div>
 
@@ -359,7 +359,7 @@ function TripleGuaranteeSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            三重保障，让你的投资明明白白
+            三重保障，让您的投资明明白白
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             市面上的高价课程和训练营，收了钱就结束了。我们不一样——我们卖的是确定性，所以我们敢把保障写在前面。
@@ -385,7 +385,7 @@ function TripleGuaranteeSection() {
               </div>
 
               <p className="text-muted-foreground text-sm leading-relaxed">
-                "你不会孤军奋战，每一步都有人盯、有人推、有人接。"
+                "您不会孤军奋战，每一步都有人盯、有人推、有人接。"
               </p>
 
               <div className="space-y-3">
@@ -449,7 +449,7 @@ function TripleGuaranteeSection() {
 
               <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-500/20">
                 <p className="text-xs text-purple-300 leading-relaxed">
-                  入营第一周就和你确认：做什么、做到什么程度算跑通、怎么验证。不做模糊承诺。
+                  入营第一周就和您确认：做什么、做到什么程度算跑通、怎么验证。不做模糊承诺。
                 </p>
               </div>
 
@@ -471,18 +471,18 @@ function TripleGuaranteeSection() {
                     可持续保障
                   </div>
                   <h3 className="font-heading text-xl font-bold">
-                    结营后你自己能接着跑
+                    结营后您自己能接着跑
                   </h3>
                 </div>
               </div>
 
               <p className="text-muted-foreground text-sm leading-relaxed">
-                "你带走的不只是一套工作流，而是独立维护和迭代它的能力。"
+                "您带走的不只是一套工作流，而是独立维护和迭代它的能力。"
               </p>
 
               <div className="space-y-3">
                 {[
-                  "验收确保你能独立维护",
+                  "验收确保您能独立维护",
                   "结营输出《迭代指南》路线图",
                   "课程永久访问 + 持续更新",
                   "40+ 工作流模板永久复用",
@@ -496,7 +496,7 @@ function TripleGuaranteeSection() {
 
               <div className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
                 <p className="text-xs text-emerald-300 leading-relaxed">
-                  教学原则："我做你看 → 我带你做 → 你做我看 → 你独立做"。你不会变成"离了导师就不行"。
+                  教学原则："我做您看 → 我带您做 → 您做我看 → 您独立做"。您不会变成"离了导师就不行"。
                 </p>
               </div>
             </div>
@@ -506,7 +506,7 @@ function TripleGuaranteeSection() {
         {/* 底部引导 */}
         <div className="text-center mt-12">
           <p className="text-muted-foreground text-lg">
-            我们不怕你比较，只怕你不了解。
+            我们不怕您比较，只怕您不了解。
             <button
               className="text-purple-400 hover:underline ml-1 font-medium"
               onClick={() =>
@@ -533,7 +533,7 @@ function MentorsSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            两位导师，从"技术"和"商业"两条线帮你落地
+            两位导师，从"技术"和"商业"两条线帮您落地
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             市面上很少有训练营同时覆盖技术和商业两条线
@@ -569,7 +569,7 @@ function MentorsSection() {
                 {[
                   "1v1 需求诊断：理解业务场景，明确自动化切入点",
                   "定制最短学习路径：从 60+ 节课中量身规划",
-                  "技术选型：帮你选择最适合的模型、工具和架构",
+                  "技术选型：帮您选择最适合的模型、工具和架构",
                   "工作流搭建指导：关键节点排障、优化、调通",
                   "过程保障执行人：里程碑检查、48h 卡点响应",
                 ].map((item, i) => (
@@ -611,7 +611,7 @@ function MentorsSection() {
                   "商业场景诊断：识别业务中 ROI 最高的自动化切入点",
                   "方案可行性把关：从成本、维护、扩展性等维度评估",
                   "落地策略设计：制定从 MVP 到规模化的落地节奏",
-                  "价值验证：帮你量化 AI 自动化带来的实际业务提升",
+                  "价值验证：帮您量化 AI 自动化带来的实际业务提升",
                   "结果保障共同责任人：验收标准制定、商业价值确认",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-2">
@@ -632,7 +632,7 @@ function MentorsSection() {
             </h4>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
               {[
-                { label: "你的业务场景", color: "text-white" },
+                { label: "您的业务场景", color: "text-white" },
                 { label: "→", color: "text-purple-500" },
                 { label: "Alex 诊断技术可行性", color: "text-blue-400" },
                 { label: "+", color: "text-purple-500" },
@@ -673,7 +673,7 @@ function MilestoneFlowSection() {
         "1v1 诊断会（第 1 次）：Alex + Michaell 联合诊断，约 45-60 分钟",
         "输出：《AI 自动化落地方案》+《最短学习路径》+ 技术选型 + 商业价值评估",
       ],
-      deliverable: "你清楚地知道——要自动化什么、用什么方案、先学什么、什么算'跑通'",
+      deliverable: "您清楚地知道——要自动化什么、用什么方案、先学什么、什么算'跑通'",
       guarantee: "🛡️ 方案不满意可反复调整 ｜ 🎯 场景不可行全额退款",
     },
     {
@@ -687,7 +687,7 @@ function MilestoneFlowSection() {
         "完成 n8n 平台部署，打通关键外部连接",
         "1v1 检查点（第 2 次）：Alex 检查环境 + 基础能力",
       ],
-      deliverable: "你的 n8n 平台跑起来了，基础自动化能力到位，随时可进入 AI 模块",
+      deliverable: "您的 n8n 平台跑起来了，基础自动化能力到位，随时可进入 AI 模块",
       guarantee: "🛡️ 检查不通过则加开补课辅导，地基不牢不往前走",
     },
     {
@@ -698,10 +698,10 @@ function MilestoneFlowSection() {
       color: "fuchsia",
       items: [
         "按场景需求学习 LLM 接入 / RAG / MCP / Multi-Agent 等模块",
-        "在导师指导下搭建你的业务核心 AI 自动化工作流",
+        "在导师指导下搭建您的业务核心 AI 自动化工作流",
         "1v1 辅导（第 3 次）：Alex 技术调优 + Michaell 商业验证，约 45 分钟",
       ],
-      deliverable: "你的核心 AI 自动化工作流搭建完成，进入测试和优化阶段",
+      deliverable: "您的核心 AI 自动化工作流搭建完成，进入测试和优化阶段",
       guarantee: "🛡️ 进度落后协商延长 1-2 周并增加辅导密度",
     },
     {
@@ -715,7 +715,7 @@ function MilestoneFlowSection() {
         "根据实测数据调优 Prompt、流程逻辑、异常处理",
         "结营 1v1（第 4 次）：成果验收 + 能力验收 + 迭代指南输出，约 45 分钟",
       ],
-      deliverable: "流程验收 ✅ + 能力验收 ✅ = 你真正独立了",
+      deliverable: "流程验收 ✅ + 能力验收 ✅ = 您真正独立了",
       guarantee: "🎯 未达标免费延长 30 天 ｜ 🔄 输出《迭代指南》后续路线图",
     },
   ];
@@ -758,7 +758,7 @@ function MilestoneFlowSection() {
             60 天，四个里程碑，步步落地
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            每一步都有保障兜底——你想掉队都难
+            每一步都有保障兜底——您想掉队都难
           </p>
         </div>
 
@@ -891,7 +891,7 @@ function CaseScenariosSection() {
             这些场景，都可以在 60 天内跑通
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            以下仅为参考。入营第一周的 1v1 诊断会根据你的具体业务确定最适合的落地方向
+            以下仅为参考。入营第一周的 1v1 诊断会根据您的具体业务确定最适合的落地方向
           </p>
         </div>
 
@@ -983,7 +983,7 @@ function PricingSection() {
             ¥9,800 里装了什么？
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            我们为你拆解每一项服务的真实价值
+            我们为您拆解每一项服务的真实价值
           </p>
         </div>
 
@@ -1051,7 +1051,7 @@ function PricingSection() {
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-lg font-bold">你省下了</span>
+                <span className="text-lg font-bold">您省下了</span>
                 <span className="font-mono text-2xl font-bold text-purple-400">
                   ¥{(totalValue - 9800).toLocaleString()}
                 </span>
@@ -1118,19 +1118,19 @@ function WhoIsItForSection() {
               emoji: "✅",
               title: "有明确业务场景，想用 AI 降本提效的企业主 / 团队负责人",
               description:
-                "你不需要成为技术专家，但你需要一套属于自己的 AI 自动化系统。我们帮你从 0 到 1 跑通它——跑不通我们兜底。",
+                "您不需要成为技术专家，但您需要一套属于自己的 AI 自动化系统。我们帮您从 0 到 1 跑通它——跑不通我们兜底。",
             },
             {
               emoji: "✅",
               title: '试过各种 AI 工具但始终"跑不通最后一公里"的人',
               description:
-                "你不缺学习能力，缺的是一个能根据你的具体场景帮你选型、设计、调通的人。我们就是那个人，而且 48 小时内响应你的任何卡点。",
+                "您不缺学习能力，缺的是一个能根据您的具体场景帮您选型、设计、调通的人。我们就是那个人，而且 48 小时内响应您的任何卡点。",
             },
             {
               emoji: "✅",
               title: "想把 AI 自动化作为服务能力对外交付的个人 / 小团队",
               description:
-                "你想接 AI 自动化的单子，但需要一个成功案例来证明自己。陪跑营就是你的第一个完整交付——不只帮你做出来，还确保你有能力独立复制。",
+                "您想接 AI 自动化的单子，但需要一个成功案例来证明自己。陪跑营就是您的第一个完整交付——不只帮您做出来，还确保您有能力独立复制。",
             },
           ].map((item, index) => (
             <Card
@@ -1167,7 +1167,7 @@ function WhoIsItForSection() {
                   >
                     伴学营（¥1,999）
                   </button>{" "}
-                  开始。陪跑营有结果承诺，所以我们也需要你有明确的落地方向。以后如果想升级陪跑营，伴学营费用全额抵扣。
+                  开始。陪跑营有结果承诺，所以我们也需要您有明确的落地方向。以后如果想升级陪跑营，伴学营费用全额抵扣。
                 </p>
               </div>
             </div>
@@ -1188,27 +1188,27 @@ function FAQSection() {
     {
       question: "我没有技术背景，能参加陪跑营吗？",
       answer:
-        "可以。课程本身零编程门槛，导师会根据你的技术水平定制学习路径。陪跑营卖的不是技术培训，是落地结果。过程保障确保你每一步都不会卡住。",
+        "可以。课程本身零编程门槛，导师会根据您的技术水平定制学习路径。陪跑营卖的不是技术培训，是落地结果。过程保障确保您每一步都不会卡住。",
     },
     {
       question: "60 天内一定能跑通吗？",
       answer:
-        "我们的目标是确保你在 60 天内跑通至少一个核心业务流程。入营第一周就会和你确认验收标准，白纸黑字写清楚。如果 60 天内未达标，我们免费延长最多 30 天继续辅导直到跑通。如果第一周诊断后发现场景不可行，我们会坦诚沟通，调整方案或全额退款。",
+        "我们的目标是确保您在 60 天内跑通至少一个核心业务流程。入营第一周就会和您确认验收标准，白纸黑字写清楚。如果 60 天内未达标，我们免费延长最多 30 天继续辅导直到跑通。如果第一周诊断后发现场景不可行，我们会坦诚沟通，调整方案或全额退款。",
     },
     {
       question: "和直接请外包做有什么区别？",
       answer:
-        "外包给你一个黑盒，出了问题你改不了，业务变了你扩展不了。陪跑营给你的是三样东西：一套跑通的流程（结果保障）、自己能维护迭代的能力（可持续性保障）、以及一份清晰的后续路线图（《迭代指南》）。授人以鱼不如授人以渔，但我们连鱼也一起给你。",
+        "外包给您一个黑盒，出了问题您改不了，业务变了您扩展不了。陪跑营给您的是三样东西：一套跑通的流程（结果保障）、自己能维护迭代的能力（可持续性保障）、以及一份清晰的后续路线图（《迭代指南》）。授人以鱼不如授人以渔，但我们连鱼也一起给您。",
     },
     {
       question: "中途太忙了跟不上怎么办？",
       answer:
-        "可以申请最多 2 周的弹性冻结期，暂停计时，忙完后继续。这就是过程保障的弹性设计，不怕你临时有事。",
+        "可以申请最多 2 周的弹性冻结期，暂停计时，忙完后继续。这就是过程保障的弹性设计，不怕您临时有事。",
     },
     {
       question: "我已经是伴学营学员了，可以升级吗？",
       answer:
-        "可以，伴学营费用全额抵扣。你只需补差价 ¥7,801 即可升级到陪跑营，享受全部三重保障。",
+        "可以，伴学营费用全额抵扣。您只需补差价 ¥7,801 即可升级到陪跑营，享受全部三重保障。",
     },
     {
       question: "4 次 1v1 辅导怎么安排的？",
@@ -1218,12 +1218,12 @@ function FAQSection() {
     {
       question: "结营之后还有支持吗？",
       answer:
-        "结营时会做双重验收（流程 + 能力），确保你自己能独立维护。同时输出《迭代指南》，给你 1-6 个月的优化路线图。课程永久访问，新模块自动解锁。你不会变成'离了导师就不行'的状态。",
+        "结营时会做双重验收（流程 + 能力），确保您自己能独立维护。同时输出《迭代指南》，给您 1-6 个月的优化路线图。课程永久访问，新模块自动解锁。您不会变成'离了导师就不行'的状态。",
     },
     {
       question: "和其他 AI 训练营有什么区别？",
       answer:
-        "最大的区别就是我们敢做结果承诺。很多训练营是'教完就走'，你学没学会、能不能用是你的事。我们是入营第一天就确认验收标准，跑不通免费延期，不适合全额退款。另外我们是双导师——Alex 负责技术选型和搭建，Michaell 负责商业价值和落地策略。",
+        "最大的区别就是我们敢做结果承诺。很多训练营是'教完就走'，您学没学会、能不能用是您的事。我们是入营第一天就确认验收标准，跑不通免费延期，不适合全额退款。另外我们是双导师——Alex 负责技术选型和搭建，Michaell 负责商业价值和落地策略。",
     },
   ];
 
@@ -1279,7 +1279,7 @@ function CTASection() {
       <div className="container">
         <div className="max-w-3xl mx-auto text-center space-y-8">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold">
-            60 天后，你的业务里会多一个
+            60 天后，您的业务里会多一个
             <br />
             <span className="bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
               7×24 小时的 AI 员工
@@ -1331,10 +1331,10 @@ function CTASection() {
 
           <div className="pt-4">
             <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              预约后将有导师与你简要沟通业务场景，确认是否匹配后再决定是否入营。
+              预约后将有导师与您简要沟通业务场景，确认是否匹配后再决定是否入营。
               <br />
               <span className="text-purple-400">
-                不做硬推销，不合适我们会直接告诉你。
+                不做硬推销，不合适我们会直接告诉您。
               </span>
             </p>
           </div>
@@ -1357,7 +1357,7 @@ function Footer() {
               拥有贾维斯吧
             </div>
             <p className="text-sm text-muted-foreground">
-              AI 自动化落地陪跑营 · 60 天，让 AI 在你的业务里跑起来
+              AI 自动化落地陪跑营 · 60 天，让 AI 在您的业务里跑起来
             </p>
           </div>
 

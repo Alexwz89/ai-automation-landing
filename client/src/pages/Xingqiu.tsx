@@ -264,7 +264,7 @@ function CourseContentSection() {
             🎉 全网独家n8n中文精品课程
           </h3>
           <p className="text-center text-[#B0A8C7] mb-12">
-            打磨数月，面向零基础，带你从"了解"n8n到"掌握"自动化技能<br />
+            打磨数月，面向零基础，带您从"了解"n8n到"掌握"自动化技能<br />
             <span className="text-[#F75B7D] font-bold">4</span>大模块，<span className="text-[#F75B7D] font-bold">25</span>节精品课，总计<span className="text-[#F75B7D] font-bold">4.5小时</span>纯干货教程
           </p>
           
@@ -381,7 +381,7 @@ function PracticeSection() {
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
             <h4 className="text-xl font-bold text-white mb-4">✅ 使用国内生态的n8n实践分享(持续刷新...)</h4>
-            <p className="text-[#B0A8C7] mb-4">官方文档没有的"骚操作"，帮你用灵巧的方式解决复杂问题。</p>
+            <p className="text-[#B0A8C7] mb-4">官方文档没有的"骚操作"，帮您用灵巧的方式解决复杂问题。</p>
             <ul className="space-y-2 text-[#B0A8C7] list-decimal list-inside">
               <li>n8n部署环境、生产环境都该用什么方案？</li>
               <li>Sora2生成多段UGC广告，如何保证人物形象一致？</li>
