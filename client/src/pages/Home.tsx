@@ -74,7 +74,7 @@ export default function Home() {
 function HeroSection() {
   return (
     <section 
-      className="relative min-h-[90vh] flex items-center overflow-hidden -mt-16"
+      className="relative min-h-[92vh] flex items-center overflow-hidden -mt-16"
       style={{
         backgroundImage: `url('https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-1_1770466847000_na1fn_aGVyby1iZw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTFfMTc3MDQ2Njg0NzAwMF9uYTFmbl9hR1Z5YnkxaVp3LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=JYKSknnnpXcGyR3MUb8C92WRCfSfEnjZnfm7mxDuHwNrMkDmzfY3soKv1OjsSi7PAfYK67wfToG00akxtxO57poBAFoVY2xm~kjAEnU-ZmOj6OQU7ODZ2OcahFS8ER-DbVCNB4QYDgfyTij~m7tWDOC36lg1btEqDZgFKkw85uSdo6KpPdpfVj6wo~XBZ-7tE488SaprrKHbuUYAOdzdnxpaw5QTwVJ1whzU4-aDNi-HQPc0VCJLDJn1BABLMeYsTeMmulR~DCC2KW9kRiCZOXUNDAy3eifKIuhxEbcPpI5te7x0SXMFmty6razzcDueU-FQfeux~8DSbsSI090XaQ__')`,
         backgroundSize: 'cover',
@@ -82,57 +82,61 @@ function HeroSection() {
       }}
     >
       {/* 多层渐变遮罩 */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-primary/10" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/90 to-primary/10" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
       
-      <div className="container relative z-10 py-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* 左侧内容 */}
-          <div className="space-y-8 animate-fade-in-up">
+      {/* 装饰性网格线 */}
+      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+      
+      <div className="container relative z-10 py-12">
+        <div className="grid lg:grid-cols-12 gap-8 items-center">
+          {/* 左侧内容 - 占7列 */}
+          <div className="lg:col-span-7 space-y-6 animate-fade-in-up">
+            
+            {/* 顶部标签 */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+              <span className="text-sm font-medium text-primary">2025 全新升级 · 已有 500+ 学员加入</span>
+            </div>
             
             {/* 主标题 */}
-            <div className="space-y-4">
-              <h1 className="font-heading text-6xl lg:text-7xl font-bold leading-[1.1]">
-                <span className="block pt-12">AI自动化</span>
+            <div className="space-y-3">
+              <h1 className="font-heading text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
+                <span className="block">AI自动化</span>
                 <span className="block gradient-text">成长计划</span>
               </h1>
               <div className="h-1 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
             </div>
             
             {/* 使命宣言 */}
-            <div className="px-6 py-4 rounded-xl bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 border border-primary/20 backdrop-blur-sm">
-              <p className="text-lg lg:text-xl font-medium text-foreground leading-relaxed">
-                <span className="text-primary font-semibold">我们的使命：</span>
-                赋能每一位非程序员，构建属于自己的AI工作流与智能体
-              </p>
-            </div>
-            
-            {/* 副标题 */}
-            <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed">
-              从<span className="text-foreground font-semibold">零基础入门</span>到<span className="text-foreground font-semibold">业务落地</span>,
-              <br />
-              我们为不同阶段的你准备了<span className="text-primary font-semibold">三种学习方案</span>
+            <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl">
+              赋能每一位<span className="text-foreground font-semibold">非程序员</span>，
+              从<span className="text-foreground font-semibold">零基础入门</span>到<span className="text-foreground font-semibold">业务落地</span>，
+              构建属于自己的AI工作流与智能体
             </p>
             
-            {/* 核心价值主张 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            {/* 核心价值主张 - 紧凑2x2网格 */}
+            <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Users, text: "双导师陪伴" },
-                { icon: Target, text: "100+落地案例" },
-                { icon: Zap, text: "n8n专家团队" },
-                { icon: Award, text: "结业认证" }
+                { icon: Users, text: "双导师陪伴", desc: "技术+商业" },
+                { icon: Target, text: "100+落地案例", desc: "真实场景" },
+                { icon: Zap, text: "n8n专家团队", desc: "官方认证" },
+                { icon: Award, text: "结业认证", desc: "能力背书" }
               ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-card/50 backdrop-blur-sm border border-primary/10 hover:border-primary/30 transition-colors">
-                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-                    <item.icon className="w-5 h-5 text-primary" />
+                <div key={idx} className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] hover:border-primary/30 hover:bg-white/[0.07] transition-all duration-300 group">
+                  <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/25 transition-colors">
+                    <item.icon className="w-4 h-4 text-primary" />
                   </div>
-                  <span className="font-medium">{item.text}</span>
+                  <div>
+                    <span className="font-semibold text-sm block">{item.text}</span>
+                    <span className="text-xs text-muted-foreground">{item.desc}</span>
+                  </div>
                 </div>
               ))}
             </div>
             
             {/* CTA按钮组 */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-6">
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Button 
                 size="lg" 
                 className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/50 group"
@@ -153,19 +157,43 @@ function HeroSection() {
             </div>
           </div>
           
-          {/* 右侧视觉元素 */}
-          <div className="hidden lg:block animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-2xl blur-3xl" />
+          {/* 右侧视觉元素 - 占5列，上下填满 */}
+          <div className="hidden lg:flex lg:col-span-5 animate-fade-in-up items-center justify-center" style={{ animationDelay: '0.2s' }}>
+            <div className="relative w-full">
+              {/* 发光背景 */}
+              <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-secondary/15 to-primary/10 rounded-3xl blur-2xl" />
+              
+              {/* 主图片 */}
               <img 
                 src="https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-2_1770466842000_na1fn_YXV0b21hdGlvbi13b3JrZmxvdw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTJfMTc3MDQ2Njg0MjAwMF9uYTFmbl9ZWFYwYjIxaGRHbHZiaTEzYjNKclpteHZkdy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=RjZXw0gL~8OCGz4MBJeaP6D0geYChCC~jxCr4z9VRy4EEAJ8zPMq5NhCsw~kfPfJL3DlPmCbpIRXskRmEPBhZkF-~dorOYe-ex2eHmXV0IH93A9Y2wedfaiN0mVY8XQfREntbulzdS7dY9Dn~lKKy6bxPncyW03Zcu0y-7sxh9R8T3W0t6SRDl3pBB57p6qf-LkXRQ2GXEu0NyWosNCW2eRAtPyHICP1bXUzysqKpcRpCT~iEym2cLR5PVs3xKJIcqLlyiT8MGnEJY4I2up1cQ2ZB0Hg2954QRY90Z9EMtcRucUcLLOlGABmvN7Cgunf48lDQmu3b9WIfv5oDgqYAw__"
                 alt="n8n Workflow"
-                className="relative rounded-2xl shadow-2xl border border-primary/20"
+                className="relative w-full rounded-2xl shadow-2xl border border-primary/20"
               />
+              
+              {/* 浮动装饰卡片 - 右上角 */}
+              <div className="absolute -top-3 -right-3 px-4 py-2 rounded-xl bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 backdrop-blur-md shadow-lg">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <span className="text-sm font-bold text-green-400">500+</span>
+                  <span className="text-xs text-green-300/80">学员在线</span>
+                </div>
+              </div>
+              
+              {/* 浮动装饰卡片 - 左下角 */}
+              <div className="absolute -bottom-3 -left-3 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 backdrop-blur-md shadow-lg">
+                <div className="flex items-center gap-2">
+                  <Rocket className="w-4 h-4 text-orange-400" />
+                  <span className="text-sm font-bold text-orange-400">100+</span>
+                  <span className="text-xs text-orange-300/80">落地案例</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      
+      {/* 底部渐变过渡 */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }
