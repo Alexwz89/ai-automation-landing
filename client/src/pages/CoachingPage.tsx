@@ -628,8 +628,8 @@ function MentorsSection() {
 
         {/* 双导师协作流程 */}
         <div className="max-w-4xl mx-auto mt-12">
-          <Card className="p-8 bg-gradient-to-r from-blue-500/5 via-purple-500/10 to-fuchsia-500/5 border-purple-500/20">
-            <h4 className="text-center font-heading text-lg font-bold mb-6">
+          <Card className="py-5 px-8 bg-gradient-to-r from-blue-500/5 via-purple-500/10 to-fuchsia-500/5 border-purple-500/20">
+            <h4 className="text-center font-heading text-lg font-bold -mb-2">
               双导师协作模式
             </h4>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
