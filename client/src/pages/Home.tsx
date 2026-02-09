@@ -717,13 +717,7 @@ function ProductComparisonSection() {
                     </span>
                     {product.period && <span className="text-muted-foreground text-sm">{product.period}</span>}
                   </div>
-                  {product.seedPrice && (
-                    <div className="mt-2 p-2 rounded-lg bg-primary/10 border border-primary/20">
-                      <p className="text-xs text-primary font-medium">
-                        🎯 种子学员价: <span className="font-bold">¥{product.seedPrice.toLocaleString()}</span>
-                      </p>
-                    </div>
-                  )}
+
                   <div className="mt-1 flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">节省</span>
                     <span className={`font-bold ${colors.accentText}`}>
