@@ -340,22 +340,22 @@ function PainPointsDiagnosisSection() {
     {
       number: "01",
       title: "看了100个教程，还是搭不出自己的流程",
-      description: "碎片化学习只能让你模仿Demo，无法应对真实业务中的边界条件、异常处理和多系统集成。"
+      description: "碎片化学习只能让您模仿Demo，无法应对真实业务中的边界条件、异常处理和多系统集成。"
     },
     {
       number: "02",
       title: "AI工具一堆，不知道怎么串起来",
-      description: "ChatGPT、Midjourney、各种API……单个工具你会用，但如何让它们协同工作、形成自动化链条？这才是关键。"
+      description: "ChatGPT、Midjourney、各种API……单个工具您会用，但如何让它们协同工作、形成自动化链条？这才是关键。"
     },
     {
       number: "03",
       title: "想自动化，但不会写代码",
-      description: "传统自动化需要Python / JavaScript，但你是业务人员不是程序员。你需要的是可视化的、拖拽式的解决方案。"
+      description: "传统自动化需要Python / JavaScript，但您是业务人员不是程序员。您需要的是可视化的、拖拽式的解决方案。"
     },
     {
       number: "04",
-      title: "团队需要降本增效，老板在催你落地",
-      description: "领导要看到结果，但你需要一个被验证过的方法论，而不是自己从零摸索索赔半年。60天太长了，你需要捷径。"
+      title: "团队需要降本增效，老板在催您落地",
+      description: "领导要看到结果，但您需要一个被验证过的方法论，而不是自己从零摸索索赔半年。60天太长了，您需要捷径。"
     }
   ];
 
@@ -369,10 +369,10 @@ function PainPointsDiagnosisSection() {
               <span className="text-xs font-semibold text-primary tracking-wide">痛点诊断</span>
             </div>
             <h2 className="font-heading text-4xl md:text-5xl font-bold">
-              你可能正在经历这些
+              您可能正在经历这些
             </h2>
             <p className="text-lg text-muted-foreground">
-              如果你对号入座了2条以上，说明你需要一个系统的学习路径，而不是再看一个教程。
+              如果您对号入座了2条以上，说明您需要一个系统的学习路径，而不是再看一个教程。
             </p>
           </div>
 
@@ -441,13 +441,13 @@ function UserPersonaSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
-            <span className="text-sm font-semibold text-primary">找到你的位置</span>
+            <span className="text-sm font-semibold text-primary">找到您的位置</span>
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
-            你处于哪个阶段?
+            您处于哪个阶段?
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            不同阶段有不同的学习路径,我们帮你找到最适合的方案
+            不同阶段有不同的学习路径,我们帮您找到最适合的方案
           </p>
         </div>
         
@@ -556,7 +556,7 @@ function ProductComparisonSection() {
       originalPrice: 19800,
       seedPrice: 7800,
       description: "1v1定制 + 业务落地",
-      subtitle: "60天跑通你的第一个自动化场景",
+      subtitle: "60天跑通您的第一个自动化场景",
       features: [
         { text: "需求诊断 + 定制落地方案", highlight: true },
         { text: "定制学习路径 + 方案技术选型", highlight: false },
@@ -643,10 +643,10 @@ function ProductComparisonSection() {
             <span className="text-sm font-semibold text-primary">三种方案 · 三种深度</span>
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
-            选择适合你的学习方案
+            选择适合您的学习方案
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            从入门到落地,总有一款适合你当前的阶段
+            从入门到落地,总有一款适合您当前的阶段
           </p>
         </div>
         
@@ -909,7 +909,7 @@ function MentorsSection() {
             专业导师团队
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            两位导师，从“技术”和“商业”两条线帮你落地
+            两位导师，从“技术”和“商业”两条线帮您落地
           </p>
         </div>
         
@@ -1080,7 +1080,7 @@ function LearningPathSection() {
             四步进阶，从入门到商业交付
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            按照你的节奏，逐步升级能力
+            按照您的节奏，逐步升级能力
           </p>
         </div>
 
@@ -1179,7 +1179,7 @@ function FAQSection() {
   const faqs = [
     {
       question: "我应该选择哪个方案?",
-      answer: "如果你是新手,建议从知识星球开始了解;如果想系统学习,选择n8n AI自动化与智能体训练营;如果有明确业务场景需要落地,直接选择陪跑营。"
+      answer: "如果您是新手,建议从知识星球开始了解;如果想系统学习,选择n8n AI自动化与智能体训练营;如果有明确业务场景需要落地,直接选择陪跑营。"
     },
     {
       question: "可以中途升级吗?",
@@ -1203,7 +1203,7 @@ function FAQSection() {
             <span className="text-sm font-semibold text-primary">常见问题</span>
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
-            你可能想了解的
+            您可能想了解的
           </h2>
         </div>
         
