@@ -778,7 +778,7 @@ function ProductComparisonSection() {
               💡 <span className="font-semibold text-foreground">灵活升级</span>
             </p>
             <p className="text-xs text-muted-foreground max-w-md">
-              已购n8n AI自动化与智能体训练营可全额抵扣升级陪跑营 · 星球会员享专属优惠价
+              购买伴学营30天内，已付金额可抵扣升级陪跑营 · 星球会员享专属升级优惠
             </p>
           </Card>
         </div>
