@@ -144,7 +144,7 @@ function HeroSection() {
           {/* 价格预告 */}
           <div className="flex items-baseline gap-3 pt-2">
             <span className="text-muted-foreground line-through text-lg">
-              原价 ¥20,388
+              原价 ¥21,488
             </span>
             <span className="text-fuchsia-400 font-mono text-3xl font-bold">
               活动价 ¥9,800
@@ -939,6 +939,10 @@ function PricingSection() {
       value: 588,
     },
     {
+      label: "贾维斯 API 1000 点",
+      value: 1100,
+    },
+    {
       label: "4 次关键节点 1v1 辅导（共约 3 小时）",
       value: 4500,
     },
@@ -1238,7 +1242,7 @@ function CTASection() {
             <br />
             当前活动价{" "}
             <span className="text-fuchsia-400 font-bold">¥9,800</span>（原价
-            ¥20,388）
+            ¥21,488）
           </p>
 
           {/* 三重保障提醒 */}
