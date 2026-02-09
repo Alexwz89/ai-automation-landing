@@ -171,7 +171,7 @@ function PainPointsSection() {
   ];
   
   return (
-    <section className="py-20 bg-[#110B22]">
+    <section className="pb-10 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto">
           <h3 className="text-3xl font-bold text-center text-white mb-12">
@@ -200,7 +200,7 @@ function PainPointsSection() {
 // 核心理念区
 function CoreBeliefSection() {
   return (
-    <section className="py-12 bg-[#110B22]">
+    <section className="bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto">
           <div className="p-8 rounded-xl bg-[#1E123A] border-2 border-[#F75B7D]/30 text-center">
@@ -319,7 +319,7 @@ function CourseContentSection() {
 // 信息差资源区
 function ExclusiveResourcesSection() {
   return (
-    <section className="py-20 bg-[#110B22]">
+    <section className="pb-20 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto">
           <h3 className="text-3xl font-bold text-center text-white mb-4">
@@ -332,7 +332,7 @@ function ExclusiveResourcesSection() {
               <img 
                 src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/RyxVtoHVLEVzMoSI.png" 
                 alt="n8n官方认证 Level 1" 
-                className="w-24 h-24 mx-auto mb-2"
+                className="w-24 h-24 mx-auto mb-2 object-contain"
               />
               <p className="text-sm text-[#B0A8C7]">官方认证 L1</p>
             </div>
@@ -340,7 +340,7 @@ function ExclusiveResourcesSection() {
               <img 
                 src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/xVXWQzsbjKWItUEd.png" 
                 alt="n8n官方认证 Level 2" 
-                className="w-24 h-24 mx-auto mb-2"
+                className="w-24 h-24 mx-auto mb-2 object-contain"
               />
               <p className="text-sm text-[#B0A8C7]">官方认证 L2</p>
             </div>
@@ -378,7 +378,7 @@ function ExclusiveResourcesSection() {
 // 实践分享区
 function PracticeSection() {
   return (
-    <section className="pt-20 bg-[#110B22]">
+    <section className="bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
@@ -456,10 +456,10 @@ function CTASection() {
                   ⚠️ 早鸟票，还剩30张！！
                 </p>
                 <p className="font-bold text-[#F75B7D] animate-pulse">
-                  ⚠️ 达到200成员，少优惠 50 元！
+                  ⚠️ 每达成100成员，少优惠 50 元！
                 </p>
                 <p className="font-bold text-[#F75B7D] animate-pulse">
-                  ⚠️ 目前已经有170+人加入「拥有贾维斯吧」n8n中国区知识星球！！
+                  ⚠️ 目前已经有220+人加入「拥有贾维斯吧」n8n中国区知识星球！！
                 </p>
               </div>
             </div>
