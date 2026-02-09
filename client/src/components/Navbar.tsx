@@ -9,7 +9,7 @@ export default function Navbar() {
   const navLinks = [
     { href: "/", label: "首页" },
     { href: "/xingqiu", label: "知识星球" },
-    { href: "/bootcamp", label: "n8n AI自动化 | 智能体训练营" },
+    { href: "/bootcamp", label: "n8n AI自动化与智能体训练营" },
     { href: "/coaching", label: "陪跑营" },
   ];
 
