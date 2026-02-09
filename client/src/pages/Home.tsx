@@ -96,14 +96,13 @@ function HeroSection() {
             {/* 顶部标签 */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-sm font-medium text-primary">2025 全新升级 · 已有 500+ 学员加入</span>
+              <span className="text-sm font-medium text-primary">2026 全新升级 · 已有 500+ 学员加入</span>
             </div>
             
             {/* 主标题 */}
             <div className="space-y-3">
-              <h1 className="font-heading text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
-                <span className="block">AI自动化</span>
-                <span className="block gradient-text">成长计划</span>
+              <h1 className="font-heading text-4xl lg:text-6xl font-bold leading-[1.05] tracking-tight whitespace-nowrap">
+                <span>AI自动化</span><span className="gradient-text">成长计划</span>
               </h1>
               <div className="h-1 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
             </div>
