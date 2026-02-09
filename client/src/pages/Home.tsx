@@ -511,7 +511,7 @@ function ProductComparisonSection() {
       themeColor: "blue" // 知识星球 - 蓝色系
     },
     {
-      name: "n8n AI自动化n8n AI自动化 | 智能体训练营",
+      name: "n8n AI自动化 | 智能体训练营",
       tagline: "性价比之选",
       price: 1999,
       period: "",

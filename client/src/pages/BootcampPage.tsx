@@ -4,7 +4,7 @@
  */
 /**
  * 设计风格:科技精英主义 (Tech Elitism)
- * n8n AI自动化n8n AI自动化 | 智能体训练营详情页
+ * n8n AI自动化 | 智能体训练营详情页
  */
 
 import { Button } from "@/components/ui/button";

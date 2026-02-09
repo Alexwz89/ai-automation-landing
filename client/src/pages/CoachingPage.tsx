@@ -493,7 +493,7 @@ function PricingSection() {
   const valueItems = [
     { label: "1v1需求诊断 + 定制落地方案", value: 5000 },
     { label: "定制最短学习路径 + 技术选型方案", value: 3000 },
-    { label: "n8n AI自动化n8n AI自动化 | 智能体训练营完整课程(永久)", value: 3999 },
+    { label: "n8n AI自动化 | 智能体训练营完整课程(永久)", value: 3999 },
     { label: "4次关键节点1v1辅导(共约3小时)", value: 4500 },
     { label: "60天社群答疑 + 周度反馈", value: 2000 },
     { label: "结营验收 + 迭代指南", value: 1301 }
@@ -794,7 +794,7 @@ function Footer() {
             <button 
               className="text-sm text-purple-400 hover:underline"
               onClick={() => {
-                alert('了解其他学习方式:\n\n1. n8n AI自动化n8n AI自动化 | 智能体训练营 - ¥1,999\n   系统课程+1年社群答疑\n\n2. 知识星球 - ¥388/年\n   日常资讯+轻量问答\n\n请添加导师微信了解详情');
+                alert('了解其他学习方式:\n\n1. n8n AI自动化 | 智能体训练营 - ¥1,999\n   系统课程+1年社群答疑\n\n2. 知识星球 - ¥388/年\n   日常资讯+轻量问答\n\n请添加导师微信了解详情');
               }}
             >
               了解其他学习方式 →
