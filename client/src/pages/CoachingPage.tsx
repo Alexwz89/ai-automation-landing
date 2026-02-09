@@ -144,7 +144,7 @@ function HeroSection() {
           {/* 价格预告 */}
           <div className="flex items-baseline gap-3 pt-2">
             <span className="text-muted-foreground line-through text-lg">
-              原价 ¥21,488
+              原价 ¥19,987
             </span>
             <span className="text-fuchsia-400 font-mono text-3xl font-bold">
               活动价 ¥9,800
@@ -924,37 +924,44 @@ function CaseScenariosSection() {
 /* 价值拆解区 */
 /* ============================================ */
 function PricingSection() {
-  const valueItems = [
+  // 核心产品价值（1v1陪跑相关）
+  const coreValueItems = [
     {
-      label: "1v1 需求诊断 + 定制落地方案 + 验收标准确认",
+      label: "1v1 需求诊断 + 定制落地方案",
       value: 5000,
     },
-    { label: "定制最短学习路径 + 技术选型方案", value: 3000 },
+    { label: "定制学习路径 + 技术选型", value: 3000 },
     {
-      label: "n8n AI 自动化完整课程（永久访问 + 持续更新）",
-      value: 3999,
+      label: "4 次 1v1 辅导（共约 3 小时）",
+      value: 4500,
     },
     {
-      label: "1 年知识星球会员（52 期周刊 + 工作流广场）",
+      label: "60 天专属 1v1 社群 + 周度反馈 + 48h 响应",
+      value: 2000,
+    },
+    {
+      label: "结营后 1 年运维咨询支持（工作流优化、问题排查、新场景指导）",
+      value: 1800,
+    },
+  ];
+
+  // 增值服务（赠送资源）
+  const bonusValueItems = [
+    {
+      label: "n8n AI 自动化完整课程",
+      value: 1999,
+    },
+    {
+      label: "知识星球 1 年会员",
       value: 588,
     },
     {
       label: "贾维斯 API 1000 点",
       value: 1100,
     },
-    {
-      label: "4 次关键节点 1v1 辅导（共约 3 小时）",
-      value: 4500,
-    },
-    {
-      label: "60 天专属社群 + 周度反馈 + 48h 响应",
-      value: 2000,
-    },
-    {
-      label: "结营双重验收 + 《迭代指南》路线图",
-      value: 1301,
-    },
   ];
+
+  const valueItems = [...coreValueItems, ...bonusValueItems];
 
   const totalValue = valueItems.reduce((sum, item) => sum + item.value, 0);
 
@@ -972,20 +979,52 @@ function PricingSection() {
 
         <div className="max-w-3xl mx-auto">
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20">
-            <div className="space-y-3 mb-8">
-              {valueItems.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex justify-between items-center py-3 border-b border-border/30 last:border-0"
-                >
-                  <span className="text-sm text-foreground pr-4">
-                    {item.label}
-                  </span>
-                  <span className="font-mono text-lg font-semibold text-muted-foreground flex-shrink-0">
-                    ¥{item.value.toLocaleString()}
-                  </span>
-                </div>
-              ))}
+            {/* 核心产品价值 */}
+            <div className="mb-8">
+              <h4 className="text-lg font-bold text-fuchsia-400 mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 bg-fuchsia-400 rounded-full"></span>
+                核心产品价值（¥{coreValueItems.reduce((sum, item) => sum + item.value, 0).toLocaleString()}）
+              </h4>
+              <p className="text-sm text-muted-foreground mb-4">全部是 1v1 陪跑相关服务</p>
+              <div className="space-y-3">
+                {coreValueItems.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center py-3 border-b border-border/30 last:border-0"
+                  >
+                    <span className="text-sm text-foreground pr-4">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-lg font-semibold text-muted-foreground flex-shrink-0">
+                      ¥{item.value.toLocaleString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 增值服务 */}
+            <div className="mb-8">
+              <h4 className="text-lg font-bold text-amber-400 mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 bg-amber-400 rounded-full"></span>
+                增值服务（¥{bonusValueItems.reduce((sum, item) => sum + item.value, 0).toLocaleString()}）
+              </h4>
+              <p className="text-sm text-muted-foreground mb-4">赠送的资源</p>
+              <div className="space-y-3">
+                {bonusValueItems.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center py-3 border-b border-border/30 last:border-0"
+                  >
+                    <span className="text-sm text-foreground pr-4">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-lg font-semibold text-amber-400 flex-shrink-0">
+                      ¥{item.value.toLocaleString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="border-t-2 border-purple-500/30 pt-6 space-y-4">
@@ -1242,7 +1281,7 @@ function CTASection() {
             <br />
             当前活动价{" "}
             <span className="text-fuchsia-400 font-bold">¥9,800</span>（原价
-            ¥21,488）
+            ¥19,987）
           </p>
 
           {/* 三重保障提醒 */}
