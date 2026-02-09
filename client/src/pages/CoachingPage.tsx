@@ -1232,7 +1232,7 @@ function FAQSection() {
           {faqs.map((faq, index) => (
             <Card
               key={index}
-              className="bg-card/50 backdrop-blur-sm border-purple-500/10 overflow-hidden cursor-pointer transition-all duration-300 hover:border-purple-500/30"
+              className="bg-card/50 backdrop-blur-sm border-purple-500/10 overflow-hidden cursor-pointer transition-all duration-300 hover:border-purple-500/30 py-0"
               onClick={() =>
                 setOpenIndex(openIndex === index ? null : index)
               }
