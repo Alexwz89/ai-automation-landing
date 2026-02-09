@@ -771,17 +771,7 @@ function ProductComparisonSection() {
           })}
         </div>
         
-        {/* 底部提示 */}
-        <div className="text-center mt-12">
-          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
-            <p className="text-sm text-muted-foreground mb-2">
-              💡 <span className="font-semibold text-foreground">灵活升级</span>
-            </p>
-            <p className="text-xs text-muted-foreground max-w-md">
-              购买伴学营30天内，已付金额可抵扣升级陪跑营 · 星球会员享专属升级优惠
-            </p>
-          </Card>
-        </div>
+
       </div>
     </section>
   );
