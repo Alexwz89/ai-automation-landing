@@ -1,14 +1,15 @@
 /**
  * n8n AI自动化与智能体训练营 - Landing Page
  * 设计风格:橙色主题,专业技术感,强调实战交付
- * 基于完整的Landing Page内容设计方案
+ * 核心价值线:4周 → 可视化搭建 → 可独立部署运行的AI智能体 → 非编程者的AI钥匙
+ * 全网唯一体系化n8n+AI Agent课程
  */
 
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowLeft, Check, X, ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, Check, X, ChevronDown, ChevronUp, ArrowRight, Zap, Eye, Server, Workflow, Bot, Shield, Globe, Rocket, Clock, Code2, Layers, Target, Users, BookOpen, MessageCircle, Star } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
 export default function BootcampPage() {
   const [expandedStage, setExpandedStage] = useState<number | null>(null);
@@ -26,695 +27,1031 @@ export default function BootcampPage() {
         </Link>
       </div>
 
-      {/* Hero区 */}
+      {/* ============================================ */}
+      {/* Hero区 - 核心价值主张 */}
+      {/* ============================================ */}
       <section className="container py-16 md:py-24">
         <div className="max-w-5xl mx-auto text-center space-y-8">
+          {/* 定位标签 */}
           <div className="inline-block px-4 py-2 bg-orange-500/10 border border-orange-500/30 rounded-full">
-            <span className="text-orange-400 text-sm font-medium">国内首个「n8n自动化 × AI Agent」深度融合课程</span>
+            <span className="text-orange-400 text-sm font-medium">全网唯一 · 体系化 n8n × AI Agent 实战课程</span>
           </div>
           
+          {/* 主标题 - 核心价值一句话 */}
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-            <span className="text-white">不用代码实现业务流程自动化</span>
+            <span className="text-white">4 周，从零搭建</span>
             <br />
             <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
-              用 n8n 可视化搭建方式，搭建起你自己的 “AI 自动化与智能体”资产
+              可独立部署运行的 AI 智能体
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-300 max-w-4xl mx-auto">
-            8 章 70+ 课时 ｜ 40+ 即用工作流模板 ｜ 零编程门槛 ｜ 覆盖 DeepSeek / Qwen / GPT / Gemini / Claude 五大模型生态
+          {/* 副标题 - 强化差异 */}
+          <p className="text-lg md:text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+            不写一行代码，用 n8n 可视化工作流，搭建出<span className="text-orange-400 font-semibold">真正跑在服务器上的</span> AI 自动化系统
+            <br />
+            <span className="text-slate-400">—— 不是躺在本机上的 Demo，是 7×24 小时替你干活的生产力资产</span>
           </p>
 
-          {/* 三个核心价值标签 */}
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
+          {/* 四个核心差异标签 */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
             {[
               {
-                icon: "🧩",
-                title: "零代码门槛",
-                desc: "不需要 Python,不需要 LangChain。在可视化画布上拖拽节点,即可搭建完整 AI Agent"
+                icon: <Eye className="w-6 h-6" />,
+                title: "可视化搭建",
+                desc: "拖拽节点，所见即所得",
+                color: "from-blue-500/20 to-blue-600/20",
+                border: "border-blue-500/30",
+                text: "text-blue-400"
               },
               {
-                icon: "🔗",
-                title: "自动化 × Agent 一体化",
-                desc: "市面唯一将工作流自动化与 AI 智能体深度绑定的课程。学完不只是懂 AI,而是能让 AI 自己干活"
+                icon: <Server className="w-6 h-6" />,
+                title: "可独立部署",
+                desc: "部署到你自己的服务器",
+                color: "from-green-500/20 to-green-600/20",
+                border: "border-green-500/30",
+                text: "text-green-400"
               },
               {
-                icon: "💰",
-                title: "学完即可商业交付",
-                desc: "WhatsApp 销售机器人、智能获客、网站客服。每个商业场景都有完整工作流,直接复用"
+                icon: <Zap className="w-6 h-6" />,
+                title: "可持续运行",
+                desc: "7×24小时自动执行",
+                color: "from-orange-500/20 to-orange-600/20",
+                border: "border-orange-500/30",
+                text: "text-orange-400"
+              },
+              {
+                icon: <Shield className="w-6 h-6" />,
+                title: "过程可控",
+                desc: "每个节点清晰可调试",
+                color: "from-purple-500/20 to-purple-600/20",
+                border: "border-purple-500/30",
+                text: "text-purple-400"
               }
             ].map((item, idx) => (
-              <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700 hover:border-orange-500/50 transition-all">
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-              </Card>
+              <div key={idx} className={`p-5 rounded-xl bg-gradient-to-br ${item.color} border ${item.border} text-center space-y-2 hover:scale-105 transition-transform`}>
+                <div className={`${item.text} flex justify-center`}>{item.icon}</div>
+                <h3 className="text-white font-bold">{item.title}</h3>
+                <p className="text-slate-400 text-xs">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 数据标签条 */}
+          <div className="flex flex-wrap justify-center gap-3 text-sm">
+            {[
+              "8 章 70+ 课时",
+              "40+ 即用工作流模板",
+              "零编程门槛",
+              "5 大模型生态全覆盖"
+            ].map((tag, idx) => (
+              <span key={idx} className="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-full text-slate-300">
+                {tag}
+              </span>
             ))}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-8">
+            <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-8 text-lg">
               立即报名 →
             </Button>
-            <Button size="lg" variant="outline" className="border-orange-500/50 text-orange-400 hover:bg-orange-500/10">
+            <Button size="lg" variant="outline" className="border-orange-500/50 text-orange-400 hover:bg-orange-500/10"
+              onClick={() => document.getElementById('curriculum-section')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               查看课程大纲
             </Button>
           </div>
         </div>
       </section>
 
-      {/* 痛点共鸣区 */}
-      <section className="container py-16 bg-slate-900/50">
+      {/* ============================================ */}
+      {/* 核心理念区 - "这门课到底在教什么" */}
+      {/* ============================================ */}
+      <section className="container py-20">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            <span className="text-white">你可能也踩过这些坑</span>
-          </h2>
-          <p className="text-slate-400 text-center mb-12">为什么你需要这门课</p>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                title: "学了一堆 AI 概念,还是搭不出一个能用的东西",
-                desc: "看了无数篇 RAG 教程、Agent 框架解读,但打开电脑完全不知道怎么落地。LangChain 代码看不懂,AutoGPT 跑不起来,最后只剩下一堆收藏夹里的文章。"
-              },
-              {
-                title: "AI 教程全是代码,劝退非程序员",
-                desc: "市面上 90% 的 AI Agent 教学都建立在 Python + LangChain / CrewAI 之上。你需要先学编程、再学框架、再学部署——光是环境配置就足够消耗所有热情。"
-              },
-              {
-                title: "自动化和 AI 是割裂的",
-                desc: "学了 AI,不会自动化;学了自动化,不会接 AI。两者之间始终缺一座桥。你想让 AI 自动读邮件、写报告、回客户消息,但没人教你怎么把这条链路跑通。"
-              },
-              {
-                title: "没有真实商业场景,学完不知道能干什么",
-                desc: "大部分课程止步于 Demo,一个简单的聊天机器人就算结课。但真实的商业需求是7×24小时的客服、是自动获客、是多 Agent 协作处理复杂任务。"
-              }
-            ].map((item, idx) => (
-              <Card key={idx} className="p-6 bg-slate-800/30 border-slate-700">
-                <h3 className="text-lg font-bold text-orange-400 mb-3">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-              </Card>
-            ))}
-          </div>
-
-          <div className="mt-12 p-8 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/30 rounded-lg">
-            <p className="text-lg text-white text-center leading-relaxed">
-              <span className="font-bold text-orange-400">这门课,就是为了解决以上所有问题而设计的。</span>
-              <br />
-              我们把 AI Agent 的核心知识体系,完整地搬到了 n8n 可视化自动化平台上——
-              <br />
-              你不需要写代码,但你学到的每一个概念,都有一个可以立刻运行的工作流与之对应。
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              这门课到底在教什么？
+            </h2>
+            <p className="text-slate-400 text-lg max-w-3xl mx-auto">
+              一句话：<span className="text-orange-400 font-semibold">教你用可视化的方式，搭建出可以独立运行的 AI 智能体系统</span>
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* 课程定位差异化 */}
-      <section className="container py-16">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            <span className="text-white">国内仅有:一套将「自动化」与「AI Agent」深度融合的体系课程</span>
-          </h2>
-          <p className="text-slate-400 text-center mb-12">这门课到底有什么不同</p>
+          {/* 核心理念三角 */}
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="p-8 bg-slate-800/40 border-slate-700 relative overflow-hidden group hover:border-orange-500/50 transition-all">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6">
+                  <Workflow className="w-7 h-7 text-orange-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">n8n = 你的 AI 编排引擎</h3>
+                <p className="text-slate-400 leading-relaxed text-sm">
+                  n8n 是一个开源的可视化自动化平台，全球 50 万+ 用户。你不需要写代码——在画布上拖拽节点、连接数据流，就能搭建出完整的 AI 工作流。
+                  <span className="block mt-2 text-orange-400/80 font-medium">它是非编程者进入 AI 自动化世界的那把钥匙。</span>
+                </p>
+              </div>
+            </Card>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-slate-700">
-                  <th className="p-4 text-left text-slate-400 font-medium">维度</th>
-                  <th className="p-4 text-left text-slate-400 font-medium">市面主流 AI Agent 课程</th>
-                  <th className="p-4 text-left text-orange-400 font-medium">本训练营</th>
-                </tr>
-              </thead>
-              <tbody className="text-sm">
+            <Card className="p-8 bg-slate-800/40 border-slate-700 relative overflow-hidden group hover:border-orange-500/50 transition-all">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6">
+                  <Bot className="w-7 h-7 text-orange-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">搭建的是"系统"，不是"玩具"</h3>
+                <p className="text-slate-400 leading-relaxed text-sm">
+                  市面上大多数 AI 课程的终点是一个本地跑的聊天 Demo。我们的终点完全不同——你搭建的每一个工作流，都可以<span className="text-white font-medium">部署到服务器、7×24 小时运行、通过 API 对外提供服务</span>。
+                  <span className="block mt-2 text-orange-400/80 font-medium">这是真正的生产级 AI 资产。</span>
+                </p>
+              </div>
+            </Card>
+
+            <Card className="p-8 bg-slate-800/40 border-slate-700 relative overflow-hidden group hover:border-orange-500/50 transition-all">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6">
+                  <Layers className="w-7 h-7 text-orange-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">自动化 + AI = 完整闭环</h3>
+                <p className="text-slate-400 leading-relaxed text-sm">
+                  只懂 AI 不会自动化，你的 Agent 无法连接真实世界；只会自动化不懂 AI，你的流程缺少智能决策。这门课把两者深度融合——
+                  <span className="block mt-2 text-orange-400/80 font-medium">让 AI 不只是"能聊天"，而是"能自己干活"。</span>
+                </p>
+              </div>
+            </Card>
+          </div>
+
+          {/* 关键差异强调 */}
+          <div className="mt-12 p-8 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/20 rounded-2xl">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-1 text-center md:text-left">
+                <h3 className="text-2xl font-bold text-white mb-3">
+                  为什么选 n8n，而不是 LangChain、Dify、Coze？
+                </h3>
+                <p className="text-slate-300 leading-relaxed">
+                  LangChain 需要编程基础，Dify/Coze 只能在平台内运行——你搭建的东西不属于你。
+                  <span className="text-orange-400 font-semibold"> n8n 是开源的</span>，你可以部署在自己的服务器上，数据完全自主可控。
+                  你搭建的每一个工作流，都是<span className="text-white font-semibold">你自己的数字资产</span>，不依赖任何第三方平台。
+                </p>
+              </div>
+              <div className="flex-shrink-0 grid grid-cols-2 gap-3 text-sm">
                 {[
-                  ["门槛", "需要 Python 基础 + 框架学习", "零编程,可视化拖拽搭建"],
-                  ["工具", "LangChain / CrewAI / AutoGen 等代码框架", "n8n 可视化自动化平台(开源、全球50万+用户)"],
-                  ["教学方式", "概念讲解 + 代码演示", "概念拆解 + 同步搭建对应的工作流"],
-                  ["交付物", "代码片段、Notebook", "40+ 可直接导入运行的工作流模板"],
-                  ["AI 覆盖", "通常只用 OpenAI", "DeepSeek、Qwen、GPT、Gemini、Claude 五大生态全覆盖"],
-                  ["商业落地", "止步于 Demo", "WhatsApp 客服、网站机器人、自动获客等完整商业方案"],
-                  ["自动化能力", "几乎不涉及", "从数据采集、流程控制到 API 对接,系统掌握自动化底层能力"]
-                ].map((row, idx) => (
-                  <tr key={idx} className="border-b border-slate-800 hover:bg-slate-800/30">
-                    <td className="p-4 text-slate-300 font-medium">{row[0]}</td>
-                    <td className="p-4 text-slate-500">{row[1]}</td>
-                    <td className="p-4 text-orange-300">{row[2]}</td>
-                  </tr>
+                  { label: "开源免费", icon: "✅" },
+                  { label: "私有部署", icon: "✅" },
+                  { label: "数据自主", icon: "✅" },
+                  { label: "零代码", icon: "✅" },
+                  { label: "500+ 集成", icon: "✅" },
+                  { label: "全球 50 万+用户", icon: "✅" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2 px-3 py-2 bg-slate-800/50 rounded-lg">
+                    <span>{item.icon}</span>
+                    <span className="text-slate-300">{item.label}</span>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-8 text-center">
-            <p className="text-xl text-white">
-              <span className="font-bold text-orange-400">一句话概括:</span> 别人教你"理解"AI Agent,我们教你"拥有"AI Agent。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 三阶段课程体系 */}
-      <section className="container py-16 bg-slate-900/50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            <span className="text-white">三个阶段,从入门到商业落地</span>
-          </h2>
-          <p className="text-slate-400 text-center mb-12 max-w-3xl mx-auto">
-            每个阶段都采用「双轨制」教学——左侧是你需要掌握的课程知识,右侧是与之对应的实战工作流。
-            学一个概念,就搭一个工作流;学完一个阶段,就拥有一批可复用的自动化能力。
-          </p>
-
-          <div className="space-y-6">
-            {/* 阶段一 */}
-            <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
-              <div 
-                className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
-                onClick={() => setExpandedStage(expandedStage === 1 ? null : 1)}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
-                      <span className="text-2xl">🟢</span>
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">阶段一:打基础 —— 从零搭建你的自动化底盘</h3>
-                      <p className="text-slate-400 mt-1">涵盖章节:第一章 ~ 第三章 ｜ 约 25 课时 ｜ 7 个工作流模板</p>
-                    </div>
-                  </div>
-                  {expandedStage === 1 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
-                </div>
-              </div>
-              
-              {expandedStage === 1 && (
-                <div className="p-6 pt-0 space-y-6">
-                  <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
-                    <p className="text-slate-300 leading-relaxed">
-                      <span className="font-bold text-blue-400">阶段目标:</span> 掌握 n8n 平台部署与核心操作,理解自动化工作流的底层逻辑,
-                      打通数据流转、外部连接、流程控制三大能力。完成这个阶段,你将拥有独立搭建任意自动化流程的基础能力。
-                    </p>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-lg font-bold text-blue-400 mb-4">📚 课程知识线</h4>
-                      <div className="space-y-4">
-                        {[
-                          {
-                            chapter: "第一章 · AI智能体认知课",
-                            points: ["从大语言模型到 AI Agent 的行业演进全景", "为什么 n8n 是 AI 自动化时代最值得押注的平台", "上手即搭:第一个具备对话能力 + 新闻查询 + 天气查询的 AI Agent"]
-                          },
-                          {
-                            chapter: "第二章 · 部署你自己的 n8n 平台",
-                            points: ["5 种部署方式全覆盖:本地 Node.js、本地 Docker、云服务商一键部署、阿里云国际版、国内阿里云", "每种方式标注难度等级(🌟 ~ 🌟🌟🌟🌟),按需选择", "特别解决:国内环境下 n8n 镜像拉取的落地方案"]
-                          },
-                          {
-                            chapter: "第三章 · 打通自动化任督二脉",
-                            points: ["n8n 六大类节点体系:你手中的自动化积木", "数据流转机制:节点间数据结构 + 9 大数据操作节点", "流程控制:If 逻辑判断 + 循环 + Filter 过滤", "外部连接:HTTP 请求节点 + Webhook 节点", "本地文件操作:下载 / 读写 / 格式转换", "工作流监控:运行状态追踪与错误排查"]
-                          }
-                        ].map((item, idx) => (
-                          <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
-                            <h5 className="font-bold text-white mb-2">{item.chapter}</h5>
-                            <ul className="space-y-1">
-                              {item.points.map((point, pidx) => (
-                                <li key={pidx} className="text-sm text-slate-400 flex items-start gap-2">
-                                  <Check className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-                                  <span>{point}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-lg font-bold text-blue-400 mb-4">🔧 实战工作流线</h4>
-                      <div className="space-y-3">
-                        {[
-                          { name: "AI Agent 对话工作流", skill: "对接 DeepSeek,搭建你的第一个能对话、查新闻、查天气的 AI Agent" },
-                          { name: "自动订单采集工作流", skill: "打通 Google Sheet,实现表单数据自动入库" },
-                          { name: "9 种数据操作演练工作流", skill: "一次掌握 n8n 全部数据处理套路" },
-                          { name: "智能订单处理工作流", skill: "If 判断 + Gmail 发送,自动化订单确认与通知" },
-                          { name: "本地文件操作工作流", skill: "Webhook + 文件读写,打通本地与云端的数据通道" },
-                          { name: "错误追踪监控工作流", skill: "工作流异常自动告警与问题定位" }
-                        ].map((wf, idx) => (
-                          <div key={idx} className="p-3 bg-slate-800/50 rounded border-l-4 border-blue-500">
-                            <p className="font-medium text-white text-sm">{wf.name}</p>
-                            <p className="text-xs text-slate-400 mt-1">{wf.skill}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-6 p-4 bg-blue-500/10 rounded-lg">
-                        <h5 className="font-bold text-blue-400 mb-2">✅ 阶段交付清单</h5>
-                        <ul className="space-y-1 text-sm text-slate-300">
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />拥有自己的 n8n 平台(本地或云端均可)</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />掌握 26 个核心节点的使用方法</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />能独立搭建包含数据采集、逻辑判断、API 调用、文件处理的自动化流程</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />获得 7 个可复用的基础工作流模板</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </Card>
-
-            {/* 阶段二 */}
-            <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
-              <div 
-                className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
-                onClick={() => setExpandedStage(expandedStage === 2 ? null : 2)}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center">
-                      <span className="text-2xl">🔵</span>
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">阶段二:AI 进阶 —— 从自动化到智能化,掌握 Agent 全栈能力</h3>
-                      <p className="text-slate-400 mt-1">涵盖章节:第四章 ~ 第七章 ｜ 约 35 课时 ｜ 22 个工作流模板</p>
-                    </div>
-                  </div>
-                  {expandedStage === 2 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
-                </div>
-              </div>
-              
-              {expandedStage === 2 && (
-                <div className="p-6 pt-0 space-y-6">
-                  <div className="p-4 bg-orange-500/10 border border-orange-500/30 rounded-lg">
-                    <p className="text-slate-300 leading-relaxed">
-                      <span className="font-bold text-orange-400">阶段目标:</span> 系统掌握 AI Agent 的四大核心技术栈——大语言模型接入、RAG 知识增强、MCP 协议工具调用、Multi-Agent 多智能体协作。
-                      每个技术模块都有对应的工作流实战,让你在 n8n 中完整复刻业界最前沿的 Agent 架构。
-                    </p>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-lg font-bold text-orange-400 mb-4">📚 课程知识线</h4>
-                      <div className="space-y-4 text-sm">
-                        {[
-                          {
-                            chapter: "第四章 · 把 LLM 大模型融入工作流",
-                            points: ["AI 自动化工作流 vs AI 智能体工作流的本质区别", "大语言模型接入实战:Basic LLM Chain、结构化输出、HTML 卡片生成", "API 成本意识建立:DeepSeek 的费用构成与优化策略", "海外模型选型指南:OpenAI / Anthropic / Gemini / Groq 四大家族对比", "多模态实战三连:PDF 文本提取 → Gemini 多模态解析 → 国产 Qwen-VL 图片识别"]
-                          },
-                          {
-                            chapter: "第五章 · AI Agent 关键技术:RAG + 向量数据库 + 长期记忆",
-                            points: ["Agent 能力分层与推理范式深入:ReAct、ReWOO、Anthropic 搭建原则", "向量数据库从零入门:语义搜索原理、向量嵌入、距离计算、Qdrant 实操", "RAG 全流程双场景实战:电影推荐机器人 + 法律知识库 Chatbot", "RAG 工程化:构建 Evaluation 评测体系,用数据量化 Agent 回答质量", "国产平替方案:Qwen3 Embedding 模型——完全免费的国产 RAG 解法", "Agent 记忆系统:CoALA 架构四种记忆模式 + 基于 Supabase 的永久记忆实现"]
-                          },
-                          {
-                            chapter: "第六章 · MCP 协议 —— 让 Agent 拥有无限工具",
-                            points: ["MCP 核心架构全解:两种模式、三种能力、n8n 两大 MCP 预置节点", "三种 MCP 服务配置方式:SSE / Streamable HTTP / Stdio 全覆盖", "搭建旅游助手 Agent + Claude Desktop MCP 集成实操", "进阶:在 n8n 上搭建自己的 MCP Server,构建可复用工具库", "综合大作业:搭建一个全能 Gmail Agent(读取 / 解析附件 / 回复 / 发送 / 联系人管理)"]
-                          },
-                          {
-                            chapter: "第七章 · Multi-Agent 多智能体协作",
-                            points: ["Multi-Agent 协作模式与行业最佳实践深度解读", "n8n vs LangGraph:为什么可视化编排更适合 Multi-Agent 场景", "搭建 Research Agent:集成顶级搜索引擎的话题自动研究智能体", "终极项目:AI 首席资讯官——能读文件、抓邮件、浏览新闻、深度研究的多 Agent 系统"]
-                          }
-                        ].map((item, idx) => (
-                          <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
-                            <h5 className="font-bold text-white mb-2">{item.chapter}</h5>
-                            <ul className="space-y-1">
-                              {item.points.map((point, pidx) => (
-                                <li key={pidx} className="text-slate-400 flex items-start gap-2">
-                                  <Check className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                                  <span>{point}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-lg font-bold text-orange-400 mb-4">🤖 实战工作流线</h4>
-                      <div className="space-y-2 text-sm max-h-[600px] overflow-y-auto pr-2">
-                        {[
-                          "AI 节点分类演示工作流",
-                          "每日 AI 新闻卡片生成器",
-                          "PDF 文本信息提取工作流",
-                          "Gemini 多模态解析工作流",
-                          "Qwen-VL 图片识别工作流",
-                          "电影推荐 RAG 工作流",
-                          "法律知识库 RAG 工作流",
-                          "RAG 评测 Evaluation 工作流",
-                          "Qwen Embedding RAG 工作流",
-                          "Metadata 增强 RAG 工作流",
-                          "永久记忆 Chatbot 工作流",
-                          "MCP 旅游助手 Agent",
-                          "全能 Gmail Agent(含 3 个子工作流)",
-                          "轻量级 Research Agent",
-                          "AI 首席资讯官系统(含 4 个子 Agent 工作流)"
-                        ].map((wf, idx) => (
-                          <div key={idx} className="p-2 bg-slate-800/50 rounded border-l-4 border-orange-500">
-                            <p className="text-white">{idx + 1}. {wf}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-6 p-4 bg-orange-500/10 rounded-lg">
-                        <h5 className="font-bold text-orange-400 mb-2">✅ 阶段交付清单</h5>
-                        <ul className="space-y-1 text-sm text-slate-300">
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />掌握五大模型家族的接入方法与成本优化策略</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />能独立搭建 RAG 知识库系统并进行工程化质量评测</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />理解并实操 MCP 协议,让 Agent 能调用任意外部工具</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />具备 Multi-Agent 多智能体架构设计与搭建能力</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />获得 22 个 AI Agent 工作流模板(含多个子工作流)</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </Card>
-
-            {/* 阶段三 */}
-            <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
-              <div 
-                className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
-                onClick={() => setExpandedStage(expandedStage === 3 ? null : 3)}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-                      <span className="text-2xl">🟠</span>
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">阶段三:商业落地 —— 让 AI Agent 在真实业务中创造收入</h3>
-                      <p className="text-slate-400 mt-1">涵盖章节:第八章 ｜ 约 10 课时 ｜ 7 个商业级工作流模板</p>
-                    </div>
-                  </div>
-                  {expandedStage === 3 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
-                </div>
-              </div>
-              
-              {expandedStage === 3 && (
-                <div className="p-6 pt-0 space-y-6">
-                  <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-                    <p className="text-slate-300 leading-relaxed">
-                      <span className="font-bold text-amber-400">阶段目标:</span> 将前两个阶段的全部技术能力,转化为可直接交付的商业产品。
-                      聚焦即时通讯生态对接(WhatsApp)、网站智能客服嵌入、AI 驱动的主动获客三大高价值商业场景。
-                      完成这个阶段,你将拥有可以直接向客户报价交付的 AI 自动化解决方案。
-                    </p>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-lg font-bold text-amber-400 mb-4">📚 课程知识线</h4>
-                      <div className="space-y-4">
-                        {[
-                          {
-                            title: "场景一:即时通讯 × AI Agent —— WhatsApp 生态",
-                            points: ["WhatsApp 与 n8n 基础对接全流程:Meta 开发者配置、触发与发送节点", "实用技巧:获取测试号码永久 Token(省去反复申请的麻烦)", "商业级案例:7×24 小时蛋糕店销售 Agent——FAQ 回答、售前咨询、订单查询、商品卡片推送", "多模态升级:接入语音理解能力,让机器人能听懂用户的语音消息"]
-                          },
-                          {
-                            title: "场景二:网站智能客服",
-                            points: ["为任意网站 / Landing Page 嵌入 AI Chatbot", "从搭建到部署上线的完整交付流程"]
-                          },
-                          {
-                            title: "场景三:AI 驱动的主动获客",
-                            points: ["使用 Apify 从 Google Map 等平台批量抓取潜在客户线索信息", "AI 自动分析线索特征,生成个性化破冰话术", "从线索采集 → AI 分析 → 个性化触达的完整获客闭环"]
-                          }
-                        ].map((item, idx) => (
-                          <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
-                            <h5 className="font-bold text-white mb-2">{item.title}</h5>
-                            <ul className="space-y-1">
-                              {item.points.map((point, pidx) => (
-                                <li key={pidx} className="text-sm text-slate-400 flex items-start gap-2">
-                                  <Check className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
-                                  <span>{point}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-lg font-bold text-amber-400 mb-4">💼 商业工作流线</h4>
-                      <div className="space-y-3">
-                        {[
-                          { name: "WhatsApp 蛋糕店售前 Agent(含 3 个子工作流)", desc: "7×24 小时 C 端销售机器人——可迁移至任何零售 / 服务行业" },
-                          { name: "网站嵌入式 AI Chatbot", desc: "官网 / 落地页智能客服——适用于任意有网站的企业" },
-                          { name: "Google Map 线索抓取 + AI 个性化破冰", desc: "主动获客自动化——适用于 B2B 销售、本地服务等获客场景" }
-                        ].map((wf, idx) => (
-                          <div key={idx} className="p-4 bg-slate-800/50 rounded border-l-4 border-amber-500">
-                            <p className="font-medium text-white">{wf.name}</p>
-                            <p className="text-sm text-slate-400 mt-2">{wf.desc}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-6 p-4 bg-amber-500/10 rounded-lg">
-                        <h5 className="font-bold text-amber-400 mb-2">✅ 阶段交付清单</h5>
-                        <ul className="space-y-1 text-sm text-slate-300">
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />掌握 WhatsApp Business API 与 n8n 的完整对接能力(含语音多模态)</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />具备为任意网站快速部署 AI 智能客服的能力</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />拥有一套从线索抓取到 AI 破冰的自动获客系统</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />获得 3 套完整商业级工作流方案(含子工作流共 7+ 个)</li>
-                          <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />具备直接向客户交付 AI 自动化方案的能力</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* 数据亮点总览 */}
-      <section className="container py-16">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            <span className="text-white">你将带走的,不只是知识</span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { number: "8", unit: "章体系课程", desc: "从认知到商业落地的完整路径" },
-              { number: "70+", unit: "节课时", desc: "每节 15-30 分钟,碎片时间可学" },
-              { number: "40+", unit: "工作流模板", desc: "全部可导入 n8n、可运行、可商业复用" },
-              { number: "5", unit: "大模型生态", desc: "DeepSeek / Qwen / GPT / Gemini / Claude" },
-              { number: "3", unit: "大商业场景", desc: "WhatsApp 客服 · 网站机器人 · 自动获客" },
-              { number: "26+", unit: "核心节点精讲", desc: "覆盖自动化 + AI 全部核心操作" }
-            ].map((item, idx) => (
-              <Card key={idx} className="p-6 bg-gradient-to-br from-slate-800/50 to-slate-800/30 border-slate-700 text-center hover:border-orange-500/50 transition-all">
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent mb-2">
-                  {item.number}
-                </div>
-                <div className="text-lg font-bold text-white mb-2">{item.unit}</div>
-                <div className="text-sm text-slate-400">{item.desc}</div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 技术栈全景图 */}
-      <section className="container py-16 bg-slate-900/50">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            <span className="text-white">一门课,覆盖 AI Agent 完整技术栈</span>
-          </h2>
-          <p className="text-slate-400 text-center mb-12">从平台部署到商业落地的全链路技术能力</p>
-
-          <div className="space-y-6">
-            {[
-              { title: "核心平台", items: ["n8n 部署", "节点体系", "数据流", "工作流管理", "错误监控"], color: "blue" },
-              { title: "大语言模型", items: ["DeepSeek", "Qwen", "OpenAI GPT", "Anthropic Claude", "Google Gemini", "Groq"], color: "orange" },
-              { title: "多模态能力", items: ["PDF 文本提取", "Gemini 视觉理解", "Qwen-VL 图片识别", "语音转文字", "双语字幕生成"], color: "purple" },
-              { title: "RAG 知识增强", items: ["向量嵌入", "Qdrant 向量数据库", "文档分块 Chunking", "Metadata 元数据优化", "Evaluation 评测", "Qwen3 Embedding"], color: "green" },
-              { title: "Agent 记忆", items: ["CoALA 四类记忆架构", "Supabase 永久记忆存储"], color: "cyan" },
-              { title: "工具调用 MCP", items: ["MCP 协议", "SSE / Streamable HTTP / Stdio", "MCP Server 搭建", "MCP Client 配置"], color: "pink" },
-              { title: "多智能体 Multi-Agent", items: ["Agent 协作模式", "Research Agent", "AI 首席资讯官系统"], color: "indigo" },
-              { title: "商业生态对接", items: ["WhatsApp Business API", "网站 Chatbot 嵌入", "Apify 数据采集", "Google Sheet", "Gmail", "高德 API"], color: "amber" }
-            ].map((category, idx) => (
-              <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700">
-                <h3 className="text-lg font-bold text-orange-400 mb-4">{category.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.items.map((item, iidx) => (
-                    <span key={iidx} className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 适合谁学 */}
-      <section className="container py-16">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            <span className="text-white">这门课适合你吗?</span>
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                icon: <Check className="w-6 h-6 text-green-400" />,
-                title: "想入局 AI 但被代码劝退的人",
-                desc: "你对 AI 充满兴趣,但不是程序员。你需要的是一条不依赖编程就能真正上手 AI Agent 的路径。"
-              },
-              {
-                icon: <Check className="w-6 h-6 text-green-400" />,
-                title: "已有业务场景,想用 AI 提效的创业者 / 运营者",
-                desc: "你有客户、有产品、有流程,缺的是一个能 7×24 小时干活的 AI 助手。这门课直接给你拿来就用的方案。"
-              },
-              {
-                icon: <Check className="w-6 h-6 text-green-400" />,
-                title: "想转型 AI 自动化赛道的自由职业者 / 技术人",
-                desc: "「AI + 自动化」的组合能力在市场上极度稀缺。学完这门课,你可以为企业客户提供 AI 自动化方案的搭建与交付服务。"
-              },
-              {
-                icon: <Check className="w-6 h-6 text-green-400" />,
-                title: "已经在用 n8n 但想深入 AI 方向的老用户",
-                desc: "从基础自动化进阶到 RAG、MCP、Multi-Agent,这门课帮你把 n8n 的 AI 能力完全吃透。"
-              }
-            ].map((item, idx) => (
-              <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700 hover:border-green-500/50 transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 mt-1">{item.icon}</div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-
-          <Card className="mt-6 p-6 bg-red-500/10 border-red-500/30">
-            <div className="flex items-start gap-4">
-              <X className="w-6 h-6 text-red-400 flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="text-lg font-bold text-red-400 mb-2">不适合:</h3>
-                <p className="text-slate-300 text-sm">只想了解概念但不打算动手的人。这是一门实战课,每章都需要你跟着搭建工作流。</p>
               </div>
             </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* 学习方式与交付 */}
-      <section className="container py-16 bg-slate-900/50">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            <span className="text-white">你会怎样学这门课</span>
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                icon: "📹",
-                title: "录播视频 + 工作流模板同步交付",
-                desc: "每节课 15-30 分钟,搭配可直接导入 n8n 的工作流 JSON 文件。边看视频边搭建,当场出成果。"
-              },
-              {
-                icon: "📋",
-                title: "阶段打卡作业驱动学习",
-                desc: "关键节点设有打卡作业:搭建第一个 Agent → 部署迁移到自己的平台 → 调用高德 API 实战 → 搭建 Gmail 全能 Agent。确保每学一段就能动手产出。"
-              },
-              {
-                icon: "💬",
-                title: "社群答疑与交流",
-                desc: "遇到问题不卡住,训练营社群内随时提问、讨论、分享。"
-              },
-              {
-                icon: "🔄",
-                title: "课程持续更新",
-                desc: "内容随 n8n 平台迭代和 AI 技术发展持续更新,一次购买、长期受益。"
-              }
-            ].map((item, idx) => (
-              <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700">
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-              </Card>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="container py-16">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            <span className="text-white">常见问题 FAQ</span>
-          </h2>
+      {/* ============================================ */}
+      {/* 痛点共鸣区 - 聚焦核心痛点 */}
+      {/* ============================================ */}
+      <section className="py-20 bg-slate-900/50">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              <span className="text-white">你是不是也卡在这里？</span>
+            </h2>
+            <p className="text-slate-400 text-center mb-12 text-lg">
+              学了很多 AI，但始终<span className="text-orange-400 font-semibold">搭不出一个能用的东西</span>
+            </p>
 
-          <div className="space-y-4">
-            {[
-              {
-                q: "完全没有编程基础,能学会吗?",
-                a: "可以。这正是这门课最核心的价值——我们使用 n8n 可视化平台,所有操作都在画布上通过拖拽节点完成。你需要的是逻辑思维,而不是编程能力。"
-              },
-              {
-                q: "n8n 平台是免费的吗?",
-                a: "n8n 是开源项目,自部署完全免费。课程第二章会详细教你 5 种部署方式,包括最低成本的云端方案和完全免费的本地方案。官方也提供 14 天免费体验,方便零成本起步。"
-              },
-              {
-                q: "课程覆盖国产模型吗?在国内环境能用吗?",
-                a: "全面覆盖。课程专门讲解了 DeepSeek 和 Qwen(通义千问)系列模型的接入,包括 Qwen-VL 多模态和 Qwen3 Embedding 向量模型。部署章节也专门解决了国内阿里云环境下的适配难题。"
-              },
-              {
-                q: "工作流模板可以用于商业项目吗?",
-                a: "可以。全部 40+ 工作流模板都可以直接导入你的 n8n 平台,根据业务需求修改后用于商业交付。"
-              },
-              {
-                q: "和基于 LangChain 的 AI Agent 课程有什么区别?",
-                a: "两个核心区别——第一,零代码门槛,不需要编程基础;第二,我们不仅教 Agent,而是将自动化和 Agent 深度融合。你学完后具备的是「端到端 AI 自动化方案搭建」的能力,而不只是「搭一个聊天机器人」。"
-              }
-            ].map((item, idx) => (
-              <Card key={idx} className="bg-slate-800/50 border-slate-700 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  emoji: "😩",
+                  title: "收藏了 100 篇 AI 教程，打开电脑还是不知道怎么开始",
+                  desc: "RAG、Agent、MCP……概念都懂了，但从来没有一个完整的东西跑起来过。你缺的不是知识，是一条从零到完整系统的路径。",
+                  highlight: "你需要的是一条完整的搭建路径"
+                },
+                {
+                  emoji: "🚫",
+                  title: "AI 教程全是 Python 代码，非程序员直接劝退",
+                  desc: "LangChain、CrewAI、AutoGen……光是环境配置就能消耗所有热情。你不想成为程序员，你只想让 AI 帮你干活。",
+                  highlight: "你需要的是不写代码也能搭建 AI 的方式"
+                },
+                {
+                  emoji: "🧩",
+                  title: "学了 AI 不会自动化，学了自动化不会接 AI",
+                  desc: "你想让 AI 自动读邮件、写报告、回客户消息——但没人教你怎么把 AI 和业务流程串起来，跑成一个完整的自动化链路。",
+                  highlight: "你需要的是自动化 × AI 的深度融合"
+                },
+                {
+                  emoji: "💀",
+                  title: "搭出来的东西只能在本机跑，关掉电脑就没了",
+                  desc: "好不容易跟着教程搭了个 Demo，结果只能在自己电脑上演示。不能部署、不能持续运行、不能对外服务——这不是资产，这是作业。",
+                  highlight: "你需要的是可部署、可运行的生产级系统"
+                }
+              ].map((item, idx) => (
+                <Card key={idx} className="p-6 bg-slate-800/30 border-slate-700 hover:border-orange-500/30 transition-all group">
+                  <div className="text-3xl mb-3">{item.emoji}</div>
+                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-orange-400 transition-colors">{item.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{item.desc}</p>
+                  <div className="px-3 py-2 bg-orange-500/10 rounded-lg">
+                    <p className="text-orange-400 text-sm font-medium">→ {item.highlight}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            <div className="mt-12 p-8 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/30 rounded-2xl text-center">
+              <p className="text-xl text-white leading-relaxed max-w-3xl mx-auto">
+                <span className="font-bold text-orange-400 text-2xl">这门课，就是为了解决以上所有问题而设计的。</span>
+                <br /><br />
+                我们把 AI Agent 的完整知识体系，搬到了 n8n 可视化平台上——
+                <br />
+                <span className="text-slate-300">你不需要写代码，但你搭建的每一个工作流，都能<span className="text-white font-semibold">独立部署、持续运行、对外服务</span>。</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* "你将搭建出什么" - 成果展示区（新增核心区域） */}
+      {/* ============================================ */}
+      <section className="py-20">
+        <div className="container">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                4 周后，你将拥有这些<span className="text-orange-400">可运行的 AI 系统</span>
+              </h2>
+              <p className="text-slate-400 text-lg max-w-3xl mx-auto">
+                不是概念，不是笔记，不是 Demo——是真正部署在服务器上、7×24 小时运行的 AI 智能体
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  icon: <Bot className="w-8 h-8" />,
+                  title: "AI 首席资讯官",
+                  desc: "能读文件、抓邮件、浏览新闻、深度研究的多 Agent 协作系统",
+                  tags: ["Multi-Agent", "自动研究", "邮件集成"],
+                  level: "高级",
+                  levelColor: "text-red-400 bg-red-500/10"
+                },
+                {
+                  icon: <MessageCircle className="w-8 h-8" />,
+                  title: "WhatsApp 智能销售 Agent",
+                  desc: "7×24 小时自动回复客户咨询、推荐商品、处理订单的销售机器人",
+                  tags: ["即时通讯", "商业落地", "多模态"],
+                  level: "商业级",
+                  levelColor: "text-amber-400 bg-amber-500/10"
+                },
+                {
+                  icon: <Globe className="w-8 h-8" />,
+                  title: "网站 AI 智能客服",
+                  desc: "嵌入任意网站的 AI Chatbot，基于你的知识库回答用户问题",
+                  tags: ["RAG", "网站嵌入", "知识库"],
+                  level: "商业级",
+                  levelColor: "text-amber-400 bg-amber-500/10"
+                },
+                {
+                  icon: <Target className="w-8 h-8" />,
+                  title: "AI 自动获客系统",
+                  desc: "从 Google Map 抓取线索 → AI 分析特征 → 生成个性化破冰话术",
+                  tags: ["数据采集", "AI 分析", "自动触达"],
+                  level: "商业级",
+                  levelColor: "text-amber-400 bg-amber-500/10"
+                },
+                {
+                  icon: <BookOpen className="w-8 h-8" />,
+                  title: "RAG 知识库 Chatbot",
+                  desc: "基于向量数据库的智能问答系统，支持法律、医疗、教育等任意领域",
+                  tags: ["向量数据库", "语义搜索", "Qdrant"],
+                  level: "中级",
+                  levelColor: "text-blue-400 bg-blue-500/10"
+                },
+                {
+                  icon: <Zap className="w-8 h-8" />,
+                  title: "全能 Gmail Agent",
+                  desc: "自动读取、解析附件、智能回复、管理联系人的邮件处理系统",
+                  tags: ["MCP 协议", "工具调用", "邮件自动化"],
+                  level: "中级",
+                  levelColor: "text-blue-400 bg-blue-500/10"
+                }
+              ].map((item, idx) => (
+                <Card key={idx} className="p-6 bg-slate-800/40 border-slate-700 hover:border-orange-500/40 transition-all group">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="text-orange-400 group-hover:scale-110 transition-transform">{item.icon}</div>
+                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${item.levelColor}`}>{item.level}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{item.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {item.tags.map((tag, tidx) => (
+                      <span key={tidx} className="text-xs px-2 py-1 bg-slate-700/50 text-slate-400 rounded">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            <div className="mt-10 text-center">
+              <p className="text-slate-400">
+                以上只是课程中的<span className="text-orange-400 font-semibold"> 6 个代表性系统</span>，
+                完整课程包含 <span className="text-white font-bold">40+ 个可直接导入运行的工作流模板</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* 课程定位差异化对比 */}
+      {/* ============================================ */}
+      <section className="py-20 bg-slate-900/50">
+        <div className="container">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              <span className="text-white">和市面上的 AI 课程有什么不同？</span>
+            </h2>
+            <p className="text-slate-400 text-center mb-12 text-lg">
+              全网唯一：一套将「工作流自动化」与「AI Agent」深度融合的体系课程
+            </p>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-700">
+                    <th className="p-4 text-left text-slate-400 font-medium w-[15%]">维度</th>
+                    <th className="p-4 text-left text-slate-500 font-medium w-[35%]">市面主流 AI 课程</th>
+                    <th className="p-4 text-left text-orange-400 font-medium w-[50%]">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 rounded-full bg-orange-400" />
+                        本训练营
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="text-sm">
+                  {[
+                    ["技术门槛", "需要 Python + 框架学习（LangChain / CrewAI）", "零编程，n8n 可视化拖拽搭建"],
+                    ["搭建方式", "在 IDE 里写代码、调 API", "在画布上拖拽节点、连接数据流——所见即所得"],
+                    ["交付物", "代码片段、Jupyter Notebook", "40+ 可直接导入 n8n 运行的工作流模板"],
+                    ["能否部署", "大多只能本地运行", "全部可部署到服务器，7×24 小时持续运行"],
+                    ["过程可控性", "代码黑箱，出错难排查", "每个节点可视化，数据流向一目了然，逐步调试"],
+                    ["AI 覆盖", "通常只用 OpenAI", "DeepSeek / Qwen / GPT / Gemini / Claude 五大生态"],
+                    ["自动化能力", "几乎不涉及", "从数据采集、流程控制到 API 对接，系统掌握自动化底层能力"],
+                    ["商业落地", "止步于 Demo", "WhatsApp 客服、网站机器人、自动获客——完整商业方案"]
+                  ].map((row, idx) => (
+                    <tr key={idx} className="border-b border-slate-800 hover:bg-slate-800/30">
+                      <td className="p-4 text-slate-300 font-medium">{row[0]}</td>
+                      <td className="p-4 text-slate-500">{row[1]}</td>
+                      <td className="p-4 text-orange-300 font-medium">{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-10 p-6 bg-slate-800/50 border border-orange-500/20 rounded-xl text-center">
+              <p className="text-xl text-white">
+                <span className="font-bold text-orange-400">一句话概括：</span>
+                别人教你"理解" AI Agent，我们教你<span className="font-bold text-orange-400">"拥有"</span> AI Agent。
+              </p>
+              <p className="text-slate-400 mt-2">
+                学完这门课，你拥有的不是一堆笔记，而是一批可以持续运行、创造价值的 AI 自动化系统。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* 三阶段课程体系 */}
+      {/* ============================================ */}
+      <section id="curriculum-section" className="py-20">
+        <div className="container">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                三个阶段，从入门到独立部署
+              </h2>
+              <p className="text-slate-400 text-lg max-w-3xl mx-auto">
+                每个阶段都采用「双轨制」教学——左侧是知识体系，右侧是与之对应的实战工作流。
+                <br />
+                <span className="text-orange-400 font-medium">学一个概念，就搭一个可运行的工作流。</span>
+              </p>
+            </div>
+
+            {/* 阶段进度条 */}
+            <div className="flex items-center justify-center gap-2 mb-12">
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 rounded-full bg-blue-500" />
+                <span className="text-sm text-blue-400 font-medium">打基础</span>
+              </div>
+              <div className="w-12 h-0.5 bg-slate-700" />
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 rounded-full bg-orange-500" />
+                <span className="text-sm text-orange-400 font-medium">AI 进阶</span>
+              </div>
+              <div className="w-12 h-0.5 bg-slate-700" />
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 rounded-full bg-amber-500" />
+                <span className="text-sm text-amber-400 font-medium">商业落地</span>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {/* 阶段一 */}
+              <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
                 <div 
                   className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
-                  onClick={() => setExpandedFaq(expandedFaq === idx ? null : idx)}
+                  onClick={() => setExpandedStage(expandedStage === 1 ? null : 1)}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-white pr-4">{item.q}</h3>
-                    {expandedFaq === idx ? <ChevronUp className="text-slate-400 flex-shrink-0" /> : <ChevronDown className="text-slate-400 flex-shrink-0" />}
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
+                        <span className="text-xl font-bold text-blue-400">01</span>
+                      </div>
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white">打基础 —— 部署你自己的 n8n，掌握自动化底盘</h3>
+                        <p className="text-slate-400 mt-1 text-sm">第一 ~ 三章 ｜ 约 25 课时 ｜ 7 个工作流模板 ｜ <span className="text-blue-400">完成后：你拥有了自己的自动化平台</span></p>
+                      </div>
+                    </div>
+                    {expandedStage === 1 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
                   </div>
                 </div>
-                {expandedFaq === idx && (
-                  <div className="px-6 pb-6">
-                    <p className="text-slate-300 leading-relaxed">{item.a}</p>
+                
+                {expandedStage === 1 && (
+                  <div className="p-6 pt-0 space-y-6">
+                    <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+                      <p className="text-slate-300 leading-relaxed">
+                        <span className="font-bold text-blue-400">阶段目标：</span> 在你自己的服务器上部署 n8n 平台，掌握自动化工作流的底层逻辑——数据流转、外部连接、流程控制。
+                        <span className="text-white font-medium"> 完成这个阶段，你将拥有独立搭建任意自动化流程的基础能力，并且已经搭建出你的第一个 AI Agent。</span>
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="text-lg font-bold text-blue-400 mb-4">📚 课程知识线</h4>
+                        <div className="space-y-4">
+                          {[
+                            {
+                              chapter: "第一章 · AI 智能体认知课",
+                              points: ["从大语言模型到 AI Agent 的行业演进全景", "为什么 n8n 是非编程者进入 AI 自动化的最佳选择", "上手即搭：第一个具备对话 + 新闻查询 + 天气查询的 AI Agent"]
+                            },
+                            {
+                              chapter: "第二章 · 部署你自己的 n8n 平台",
+                              points: ["5 种部署方式全覆盖（本地 / Docker / 云服务商 / 阿里云）", "每种方式标注难度等级，按需选择", "特别解决：国内环境下 n8n 镜像拉取的落地方案"]
+                            },
+                            {
+                              chapter: "第三章 · 打通自动化任督二脉",
+                              points: ["26 个核心节点精讲：数据操作、逻辑判断、API 调用", "9 种数据处理套路一次掌握", "Webhook + 文件操作 + 错误监控，打通本地与云端"]
+                            }
+                          ].map((item, idx) => (
+                            <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
+                              <h5 className="font-bold text-white mb-2">{item.chapter}</h5>
+                              <ul className="space-y-1">
+                                {item.points.map((point, pidx) => (
+                                  <li key={pidx} className="text-sm text-slate-400 flex items-start gap-2">
+                                    <Check className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-bold text-blue-400 mb-4">🔧 实战工作流线</h4>
+                        <div className="space-y-3">
+                          {[
+                            { name: "AI Agent 对话工作流", skill: "对接 DeepSeek，搭建你的第一个能对话、查新闻、查天气的 AI Agent" },
+                            { name: "自动订单采集工作流", skill: "打通 Google Sheet，实现表单数据自动入库" },
+                            { name: "9 种数据操作演练工作流", skill: "一次掌握 n8n 全部数据处理套路" },
+                            { name: "智能订单处理工作流", skill: "If 判断 + Gmail 发送，自动化订单确认与通知" },
+                            { name: "本地文件操作工作流", skill: "Webhook + 文件读写，打通本地与云端的数据通道" },
+                            { name: "错误追踪监控工作流", skill: "工作流异常自动告警与问题定位" }
+                          ].map((wf, idx) => (
+                            <div key={idx} className="p-3 bg-slate-800/50 rounded border-l-4 border-blue-500">
+                              <p className="font-medium text-white text-sm">{wf.name}</p>
+                              <p className="text-xs text-slate-400 mt-1">{wf.skill}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-6 p-4 bg-blue-500/10 rounded-lg">
+                          <h5 className="font-bold text-blue-400 mb-2">✅ 阶段交付清单</h5>
+                          <ul className="space-y-1 text-sm text-slate-300">
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />拥有自己的 n8n 平台（本地或云端均可）</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />掌握 26 个核心节点的使用方法</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />能独立搭建包含数据采集、逻辑判断、API 调用的自动化流程</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-blue-400 mt-0.5" />获得 7 个可复用的基础工作流模板</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
               </Card>
-            ))}
+
+              {/* 阶段二 */}
+              <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
+                <div 
+                  className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
+                  onClick={() => setExpandedStage(expandedStage === 2 ? null : 2)}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center">
+                        <span className="text-xl font-bold text-orange-400">02</span>
+                      </div>
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white">AI 进阶 —— 掌握 Agent 四大核心技术栈</h3>
+                        <p className="text-slate-400 mt-1 text-sm">第四 ~ 七章 ｜ 约 35 课时 ｜ 22 个工作流模板 ｜ <span className="text-orange-400">完成后：你能搭建任意 AI Agent</span></p>
+                      </div>
+                    </div>
+                    {expandedStage === 2 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
+                  </div>
+                </div>
+                
+                {expandedStage === 2 && (
+                  <div className="p-6 pt-0 space-y-6">
+                    <div className="p-4 bg-orange-500/10 border border-orange-500/30 rounded-lg">
+                      <p className="text-slate-300 leading-relaxed">
+                        <span className="font-bold text-orange-400">阶段目标：</span> 系统掌握 AI Agent 的四大核心技术栈——大语言模型接入、RAG 知识增强、MCP 协议工具调用、Multi-Agent 多智能体协作。
+                        <span className="text-white font-medium"> 每个技术模块都有对应的可运行工作流，让你在 n8n 中完整复刻业界最前沿的 Agent 架构。</span>
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="text-lg font-bold text-orange-400 mb-4">📚 课程知识线</h4>
+                        <div className="space-y-4 text-sm">
+                          {[
+                            {
+                              chapter: "第四章 · 把 LLM 大模型融入工作流",
+                              points: ["AI 自动化工作流 vs AI 智能体工作流的本质区别", "大语言模型接入实战：Basic LLM Chain、结构化输出、HTML 卡片生成", "API 成本意识建立：DeepSeek 的费用构成与优化策略", "海外模型选型指南：OpenAI / Anthropic / Gemini / Groq 四大家族对比", "多模态实战三连：PDF 文本提取 → Gemini 多模态解析 → Qwen-VL 图片识别"]
+                            },
+                            {
+                              chapter: "第五章 · RAG + 向量数据库 + 长期记忆",
+                              points: ["Agent 能力分层与推理范式深入：ReAct、ReWOO、Anthropic 搭建原则", "向量数据库从零入门：语义搜索原理、Qdrant 实操", "RAG 双场景实战：电影推荐机器人 + 法律知识库 Chatbot", "RAG 工程化：构建 Evaluation 评测体系", "国产平替方案：Qwen3 Embedding——完全免费的国产 RAG 解法", "Agent 记忆系统：CoALA 架构 + Supabase 永久记忆实现"]
+                            },
+                            {
+                              chapter: "第六章 · MCP 协议 —— 让 Agent 拥有无限工具",
+                              points: ["MCP 核心架构全解：两种模式、三种能力", "三种 MCP 服务配置方式全覆盖", "搭建旅游助手 Agent + Claude Desktop MCP 集成", "在 n8n 上搭建自己的 MCP Server", "综合大作业：全能 Gmail Agent"]
+                            },
+                            {
+                              chapter: "第七章 · Multi-Agent 多智能体协作",
+                              points: ["Multi-Agent 协作模式与行业最佳实践", "n8n vs LangGraph：为什么可视化编排更适合 Multi-Agent", "搭建 Research Agent：集成顶级搜索引擎的自动研究智能体", "终极项目：AI 首席资讯官——多 Agent 协作系统"]
+                            }
+                          ].map((item, idx) => (
+                            <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
+                              <h5 className="font-bold text-white mb-2">{item.chapter}</h5>
+                              <ul className="space-y-1">
+                                {item.points.map((point, pidx) => (
+                                  <li key={pidx} className="text-slate-400 flex items-start gap-2">
+                                    <Check className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-bold text-orange-400 mb-4">🤖 实战工作流线</h4>
+                        <div className="space-y-2 text-sm max-h-[600px] overflow-y-auto pr-2">
+                          {[
+                            "AI 节点分类演示工作流",
+                            "每日 AI 新闻卡片生成器",
+                            "PDF 文本信息提取工作流",
+                            "Gemini 多模态解析工作流",
+                            "Qwen-VL 图片识别工作流",
+                            "电影推荐 RAG 工作流",
+                            "法律知识库 RAG 工作流",
+                            "RAG 评测 Evaluation 工作流",
+                            "Qwen Embedding RAG 工作流",
+                            "Metadata 增强 RAG 工作流",
+                            "永久记忆 Chatbot 工作流",
+                            "MCP 旅游助手 Agent",
+                            "全能 Gmail Agent（含 3 个子工作流）",
+                            "轻量级 Research Agent",
+                            "AI 首席资讯官系统（含 4 个子 Agent 工作流）"
+                          ].map((wf, idx) => (
+                            <div key={idx} className="p-2 bg-slate-800/50 rounded border-l-4 border-orange-500">
+                              <p className="text-white">{idx + 1}. {wf}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-6 p-4 bg-orange-500/10 rounded-lg">
+                          <h5 className="font-bold text-orange-400 mb-2">✅ 阶段交付清单</h5>
+                          <ul className="space-y-1 text-sm text-slate-300">
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />掌握五大模型家族的接入方法与成本优化策略</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />能独立搭建 RAG 知识库系统并进行质量评测</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />理解并实操 MCP 协议，让 Agent 调用任意外部工具</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />具备 Multi-Agent 多智能体架构设计与搭建能力</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-orange-400 mt-0.5" />获得 22 个 AI Agent 工作流模板</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </Card>
+
+              {/* 阶段三 */}
+              <Card className="bg-slate-800/50 border-slate-700 overflow-hidden">
+                <div 
+                  className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
+                  onClick={() => setExpandedStage(expandedStage === 3 ? null : 3)}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center">
+                        <span className="text-xl font-bold text-amber-400">03</span>
+                      </div>
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white">商业落地 —— 让 AI Agent 在真实业务中创造收入</h3>
+                        <p className="text-slate-400 mt-1 text-sm">第八章 ｜ 约 10 课时 ｜ 7 个商业级工作流 ｜ <span className="text-amber-400">完成后：你能向客户交付 AI 方案</span></p>
+                      </div>
+                    </div>
+                    {expandedStage === 3 ? <ChevronUp className="text-slate-400" /> : <ChevronDown className="text-slate-400" />}
+                  </div>
+                </div>
+                
+                {expandedStage === 3 && (
+                  <div className="p-6 pt-0 space-y-6">
+                    <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                      <p className="text-slate-300 leading-relaxed">
+                        <span className="font-bold text-amber-400">阶段目标：</span> 将前两个阶段的全部技术能力，转化为可直接交付的商业产品。
+                        聚焦即时通讯生态对接（WhatsApp）、网站智能客服嵌入、AI 驱动的主动获客三大高价值商业场景。
+                        <span className="text-white font-medium"> 完成这个阶段，你将拥有可以直接向客户报价交付的 AI 自动化解决方案。</span>
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="text-lg font-bold text-amber-400 mb-4">📚 课程知识线</h4>
+                        <div className="space-y-4">
+                          {[
+                            {
+                              title: "场景一：即时通讯 × AI Agent —— WhatsApp 生态",
+                              points: ["WhatsApp 与 n8n 基础对接全流程", "商业级案例：7×24 小时蛋糕店销售 Agent", "多模态升级：接入语音理解能力"]
+                            },
+                            {
+                              title: "场景二：网站智能客服",
+                              points: ["为任意网站嵌入 AI Chatbot", "从搭建到部署上线的完整交付流程"]
+                            },
+                            {
+                              title: "场景三：AI 驱动的主动获客",
+                              points: ["使用 Apify 批量抓取潜在客户线索", "AI 自动分析线索特征，生成个性化破冰话术", "从线索采集 → AI 分析 → 个性化触达的完整获客闭环"]
+                            }
+                          ].map((item, idx) => (
+                            <div key={idx} className="p-4 bg-slate-800/50 rounded-lg">
+                              <h5 className="font-bold text-white mb-2">{item.title}</h5>
+                              <ul className="space-y-1">
+                                {item.points.map((point, pidx) => (
+                                  <li key={pidx} className="text-sm text-slate-400 flex items-start gap-2">
+                                    <Check className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-bold text-amber-400 mb-4">💼 商业工作流线</h4>
+                        <div className="space-y-3">
+                          {[
+                            { name: "WhatsApp 蛋糕店售前 Agent（含 3 个子工作流）", desc: "7×24 小时 C 端销售机器人——可迁移至任何零售 / 服务行业" },
+                            { name: "网站嵌入式 AI Chatbot", desc: "官网 / 落地页智能客服——适用于任意有网站的企业" },
+                            { name: "Google Map 线索抓取 + AI 个性化破冰", desc: "主动获客自动化——适用于 B2B 销售、本地服务等获客场景" }
+                          ].map((wf, idx) => (
+                            <div key={idx} className="p-4 bg-slate-800/50 rounded border-l-4 border-amber-500">
+                              <p className="font-medium text-white">{wf.name}</p>
+                              <p className="text-sm text-slate-400 mt-2">{wf.desc}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-6 p-4 bg-amber-500/10 rounded-lg">
+                          <h5 className="font-bold text-amber-400 mb-2">✅ 阶段交付清单</h5>
+                          <ul className="space-y-1 text-sm text-slate-300">
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />掌握 WhatsApp Business API 与 n8n 的完整对接能力</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />具备为任意网站快速部署 AI 智能客服的能力</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />拥有一套从线索抓取到 AI 破冰的自动获客系统</li>
+                            <li className="flex items-start gap-2"><Check className="w-4 h-4 text-amber-400 mt-0.5" />获得 3 套完整商业级工作流方案</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </Card>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA区 */}
-      <section className="container py-24">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          <h2 className="text-4xl md:text-5xl font-bold">
-            <span className="text-white">下一个拥有 AI Agent 的人,</span>
-            <br />
-            <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">就是你</span>
-          </h2>
+      {/* ============================================ */}
+      {/* 数据亮点总览 - 重新设计为"你将带走什么" */}
+      {/* ============================================ */}
+      <section className="py-20 bg-slate-900/50">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              <span className="text-white">你将带走的，不只是知识</span>
+            </h2>
+            <p className="text-slate-400 text-center mb-12 text-lg">
+              而是一整套<span className="text-orange-400 font-semibold">可以立刻投入使用的 AI 自动化资产</span>
+            </p>
 
-          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            在智能体经济时代,掌握「自动化 × AI」的组合能力,就是你最大的竞争壁垒。
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-            <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-12 text-lg">
-              立即加入训练营 →
-            </Button>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+              {[
+                { number: "40+", unit: "工作流模板", desc: "全部可导入 n8n、可部署运行、可商业复用", icon: <Workflow className="w-6 h-6" /> },
+                { number: "8", unit: "章体系课程", desc: "从认知到部署到商业落地的完整路径", icon: <BookOpen className="w-6 h-6" /> },
+                { number: "70+", unit: "节课时", desc: "每节 15-30 分钟，碎片时间可学", icon: <Clock className="w-6 h-6" /> },
+                { number: "5", unit: "大模型生态", desc: "DeepSeek / Qwen / GPT / Gemini / Claude", icon: <Bot className="w-6 h-6" /> },
+                { number: "3", unit: "大商业场景", desc: "WhatsApp 客服 · 网站机器人 · 自动获客", icon: <Rocket className="w-6 h-6" /> },
+                { number: "1", unit: "套完整能力", desc: "从搭建到部署到运维的端到端 AI 自动化能力", icon: <Target className="w-6 h-6" /> }
+              ].map((item, idx) => (
+                <Card key={idx} className="p-6 bg-slate-800/40 border-slate-700 text-center hover:border-orange-500/50 transition-all group">
+                  <div className="text-orange-400/60 flex justify-center mb-3 group-hover:text-orange-400 transition-colors">{item.icon}</div>
+                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent mb-2">
+                    {item.number}
+                  </div>
+                  <div className="text-lg font-bold text-white mb-2">{item.unit}</div>
+                  <div className="text-sm text-slate-400">{item.desc}</div>
+                </Card>
+              ))}
+            </div>
           </div>
+        </div>
+      </section>
 
-          <p className="text-sm text-slate-500 pt-4">
-            一次购买,终身学习 · 课程持续更新 · 社群长期答疑
-          </p>
+      {/* ============================================ */}
+      {/* 适合谁学 */}
+      {/* ============================================ */}
+      <section className="py-20">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+              <span className="text-white">这门课适合你吗？</span>
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: <Check className="w-6 h-6 text-green-400" />,
+                  title: "想入局 AI 但被代码劝退的人",
+                  desc: "你对 AI 充满兴趣，但不是程序员。你需要的是一条不依赖编程就能真正上手 AI Agent 的路径。n8n 的可视化方式，就是为你设计的。"
+                },
+                {
+                  icon: <Check className="w-6 h-6 text-green-400" />,
+                  title: "有业务场景，想用 AI 提效的创业者 / 运营者",
+                  desc: "你有客户、有产品、有流程，缺的是一个能 7×24 小时干活的 AI 助手。这门课直接给你可部署运行的方案——拿来就用。"
+                },
+                {
+                  icon: <Check className="w-6 h-6 text-green-400" />,
+                  title: "想转型 AI 自动化赛道的自由职业者",
+                  desc: "「AI + 自动化」的组合能力在市场上极度稀缺。学完这门课，你可以为企业客户提供 AI 自动化方案的搭建与交付服务——这是一个正在爆发的市场。"
+                },
+                {
+                  icon: <Check className="w-6 h-6 text-green-400" />,
+                  title: "已经在用 n8n 但想深入 AI 方向的老用户",
+                  desc: "从基础自动化进阶到 RAG、MCP、Multi-Agent，这门课帮你把 n8n 的 AI 能力完全吃透，搭建出真正的智能体系统。"
+                }
+              ].map((item, idx) => (
+                <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700 hover:border-green-500/50 transition-all">
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0 mt-1">{item.icon}</div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                      <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            <Card className="mt-6 p-6 bg-red-500/10 border-red-500/30">
+              <div className="flex items-start gap-4">
+                <X className="w-6 h-6 text-red-400 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-lg font-bold text-red-400 mb-2">不适合：</h3>
+                  <p className="text-slate-300 text-sm">只想了解概念但不打算动手的人。这是一门实战课，每章都需要你跟着搭建工作流——学完就要有东西跑起来。</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* 学习方式与交付 */}
+      {/* ============================================ */}
+      <section className="py-20 bg-slate-900/50">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+              <span className="text-white">你会怎样学这门课</span>
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: "📹",
+                  title: "录播视频 + 工作流模板同步交付",
+                  desc: "每节课 15-30 分钟，搭配可直接导入 n8n 的工作流 JSON 文件。边看视频边搭建，当场出成果——不是看完就忘的那种课。"
+                },
+                {
+                  icon: "🚀",
+                  title: "搭建即部署，学完即运行",
+                  desc: "你在课程中搭建的每一个工作流，都可以直接部署到你自己的 n8n 平台上运行。不是练习题，是真正的生产力工具。"
+                },
+                {
+                  icon: "📋",
+                  title: "阶段打卡作业驱动学习",
+                  desc: "关键节点设有打卡作业：搭建第一个 Agent → 部署到自己的平台 → 搭建 Gmail 全能 Agent。确保每学一段就能产出。"
+                },
+                {
+                  icon: "🔄",
+                  title: "课程持续更新，一次购买终身受益",
+                  desc: "内容随 n8n 平台迭代和 AI 技术发展持续更新。新模块自动解锁，社群长期答疑——你的投资会持续增值。"
+                }
+              ].map((item, idx) => (
+                <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700">
+                  <div className="text-4xl mb-4">{item.icon}</div>
+                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* 技术栈全景图 */}
+      {/* ============================================ */}
+      <section className="py-20">
+        <div className="container">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              <span className="text-white">一门课，覆盖 AI Agent 完整技术栈</span>
+            </h2>
+            <p className="text-slate-400 text-center mb-12">从平台部署到商业落地的全链路技术能力</p>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {[
+                { title: "核心平台", items: ["n8n 部署", "节点体系", "数据流", "工作流管理", "错误监控"], color: "border-blue-500/30", titleColor: "text-blue-400" },
+                { title: "大语言模型", items: ["DeepSeek", "Qwen", "OpenAI GPT", "Claude", "Gemini", "Groq"], color: "border-orange-500/30", titleColor: "text-orange-400" },
+                { title: "多模态能力", items: ["PDF 文本提取", "Gemini 视觉理解", "Qwen-VL 图片识别", "语音转文字"], color: "border-purple-500/30", titleColor: "text-purple-400" },
+                { title: "RAG 知识增强", items: ["向量嵌入", "Qdrant", "文档分块", "Metadata 优化", "Evaluation 评测"], color: "border-green-500/30", titleColor: "text-green-400" },
+                { title: "工具调用 & 记忆", items: ["MCP 协议", "SSE / HTTP / Stdio", "MCP Server 搭建", "CoALA 记忆架构", "Supabase 永久记忆"], color: "border-cyan-500/30", titleColor: "text-cyan-400" },
+                { title: "商业生态对接", items: ["WhatsApp API", "网站 Chatbot", "Apify 数据采集", "Google Sheet", "Gmail"], color: "border-amber-500/30", titleColor: "text-amber-400" }
+              ].map((category, idx) => (
+                <Card key={idx} className={`p-5 bg-slate-800/40 border ${category.color}`}>
+                  <h3 className={`text-base font-bold ${category.titleColor} mb-3`}>{category.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {category.items.map((item, iidx) => (
+                      <span key={iidx} className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* FAQ */}
+      {/* ============================================ */}
+      <section className="py-20 bg-slate-900/50">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+              <span className="text-white">常见问题 FAQ</span>
+            </h2>
+
+            <div className="space-y-4">
+              {[
+                {
+                  q: "完全没有编程基础，能学会吗？",
+                  a: "可以。这正是这门课最核心的价值——我们使用 n8n 可视化平台，所有操作都在画布上通过拖拽节点完成。你需要的是逻辑思维能力，而不是编程能力。课程中搭建的每一个 AI Agent，都是在可视化界面上完成的。"
+                },
+                {
+                  q: "搭建出来的工作流真的能独立运行吗？不是只能在本机演示？",
+                  a: "这正是我们和其他 AI 课程最大的区别。n8n 可以部署在你自己的服务器上（课程第二章会教你 5 种部署方式），你搭建的所有工作流都可以 7×24 小时持续运行，通过 Webhook 对外提供服务。这不是 Demo，是真正的生产级系统。"
+                },
+                {
+                  q: "n8n 平台是免费的吗？",
+                  a: "n8n 是开源项目，自部署完全免费。课程第二章会详细教你 5 种部署方式，包括最低成本的云端方案和完全免费的本地方案。你搭建的一切都属于你自己，不依赖任何第三方平台。"
+                },
+                {
+                  q: "课程覆盖国产模型吗？在国内环境能用吗？",
+                  a: "全面覆盖。课程专门讲解了 DeepSeek 和 Qwen（通义千问）系列模型的接入，包括 Qwen-VL 多模态和 Qwen3 Embedding 向量模型。部署章节也专门解决了国内阿里云环境下的适配难题。"
+                },
+                {
+                  q: "和 Dify、Coze 这类平台有什么区别？",
+                  a: "Dify 和 Coze 是托管平台——你搭建的东西运行在别人的服务器上，数据不在你手里，平台规则随时可能变化。n8n 是开源的，你可以部署在自己的服务器上，数据完全自主可控。你搭建的每一个工作流都是你自己的数字资产。"
+                },
+                {
+                  q: "学完能做什么？能变现吗？",
+                  a: "学完你将具备「端到端 AI 自动化方案搭建」的能力。你可以：为自己的业务搭建 AI 自动化系统（客服、获客、数据处理等）；为企业客户提供 AI 自动化方案的搭建与交付服务；在 AI 自动化赛道建立稀缺的复合能力壁垒。"
+                },
+                {
+                  q: "工作流模板可以用于商业项目吗？",
+                  a: "可以。全部 40+ 工作流模板都可以直接导入你的 n8n 平台，根据业务需求修改后用于商业交付。这些模板本身就是按商业场景设计的。"
+                }
+              ].map((item, idx) => (
+                <Card key={idx} className="bg-slate-800/50 border-slate-700 overflow-hidden">
+                  <div 
+                    className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors"
+                    onClick={() => setExpandedFaq(expandedFaq === idx ? null : idx)}
+                  >
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-white pr-4">{item.q}</h3>
+                      {expandedFaq === idx ? <ChevronUp className="text-slate-400 flex-shrink-0" /> : <ChevronDown className="text-slate-400 flex-shrink-0" />}
+                    </div>
+                  </div>
+                  {expandedFaq === idx && (
+                    <div className="px-6 pb-6">
+                      <p className="text-slate-300 leading-relaxed">{item.a}</p>
+                    </div>
+                  )}
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ */}
+      {/* CTA区 - 最终转化 */}
+      {/* ============================================ */}
+      <section className="py-24">
+        <div className="container">
+          <div className="max-w-4xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+              <span className="text-white">普通人进入 AI 世界的钥匙，</span>
+              <br />
+              <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">就在你手中</span>
+            </h2>
+
+            <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+              你不需要成为程序员，也不需要理解复杂的框架代码。
+              <br />
+              你只需要 4 周时间，跟着课程一步步搭建——
+              <br />
+              <span className="text-white font-semibold">你就能拥有自己的 AI 智能体，让它 7×24 小时替你工作。</span>
+            </p>
+
+            {/* 价值强调 */}
+            <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-4">
+              {[
+                { label: "可视化搭建", sub: "不写一行代码" },
+                { label: "可独立部署", sub: "跑在你的服务器上" },
+                { label: "可持续运行", sub: "7×24 小时自动执行" }
+              ].map((item, idx) => (
+                <div key={idx} className="text-center">
+                  <p className="text-orange-400 font-bold">{item.label}</p>
+                  <p className="text-slate-500 text-sm">{item.sub}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+              <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-12 text-lg shadow-lg shadow-orange-500/30">
+                立即加入训练营 →
+              </Button>
+            </div>
+
+            <p className="text-sm text-slate-500 pt-4">
+              一次购买，终身学习 · 课程持续更新 · 社群长期答疑 · 40+ 工作流模板即买即用
+            </p>
+          </div>
         </div>
       </section>
     </div>
