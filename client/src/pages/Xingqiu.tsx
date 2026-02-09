@@ -71,14 +71,14 @@ function HeroSection() {
       <div className="container relative z-10">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           {/* Logo组合 */}
-          <div className="flex justify-center items-center gap-4">
-            <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#F75B7D] to-[#E13A66] flex items-center justify-center">
-              <Sparkles className="w-8 h-8 text-white" />
+          <div className="flex justify-center items-center">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#F75B7D] to-[#E13A66] flex items-center justify-center p-4">
+              <img 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+                alt="JARVIS" 
+                className="w-full h-full object-contain"
+              />
             </div>
-            <span className="text-2xl text-[#B0A8C7] font-light">+</span>
-            <svg className="h-10" viewBox="0 0 87 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" clipRule="evenodd" d="M47.9855 4.8C47.9855 7.45098 45.8365 9.6 43.1855 9.6C40.949 9.6 39.0696 8.0703 38.5368 6H31.8352C30.662 6 29.6607 6.84822 29.4678 8.00544L29.2706 9.18912C29.0832 10.313 28.5147 11.2911 27.7108 12C28.5147 12.7089 29.0832 13.687 29.2706 14.8109L29.4678 15.9946C29.6607 17.1518 30.662 18 31.8352 18H33.7368C34.2696 15.9297 36.149 14.4 38.3855 14.4C41.0365 14.4 43.1855 16.549 43.1855 19.2C43.1855 21.851 41.0365 24 38.3855 24C36.149 24 34.2696 22.4703 33.7368 20.4H31.8352C29.4888 20.4 27.4863 18.7036 27.1005 16.3891L26.9032 15.2054C26.7104 14.0482 25.7091 13.2 24.5359 13.2H22.5782C21.979 15.1681 20.1495 16.6 17.9855 16.6C15.8216 16.6 13.9921 15.1681 13.3929 13.2H10.5782C9.97901 15.1681 8.14949 16.6 5.98554 16.6C3.33458 16.6 1.18555 14.4509 1.18555 11.8C1.18555 9.14904 3.33458 7.00002 5.98554 7.00002C8.29361 7.00002 10.2212 8.62902 10.6812 10.8H13.2899C13.7499 8.62902 15.6775 7.00002 17.9855 7.00002C20.2936 7.00002 22.2212 8.62902 22.6812 10.8H24.5359C25.7091 10.8 26.7104 9.95178 26.9032 8.79456L27.1005 7.61088C27.4863 5.29638 29.4888 3.6 31.8352 3.6H38.5368C39.0696 1.52973 40.949 0 43.1855 0C45.8365 0 47.9855 2.14903 47.9855 4.8Z" fill="#EA4B71"/>
-            </svg>
           </div>
           
           <div className="space-y-4">
