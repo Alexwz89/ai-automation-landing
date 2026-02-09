@@ -1083,14 +1083,6 @@ function PricingSection() {
               </div>
             </div>
 
-            {/* 升级提示 */}
-            <div className="mt-6 p-3 rounded-lg bg-card/80 border border-border/50 text-center">
-              <p className="text-xs text-muted-foreground">
-                已是伴学营学员？费用全额抵扣，只需补差价{" "}
-                <span className="text-fuchsia-400 font-bold">¥7,801</span>{" "}
-                即可升级，享受全部三重保障
-              </p>
-            </div>
           </Card>
         </div>
       </div>
