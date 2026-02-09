@@ -1214,7 +1214,7 @@ export default function BootcampPage() {
             <div className="flex items-center justify-center gap-4 pt-4">
               <span className="text-slate-500 line-through text-2xl">¥5,137</span>
               <span className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">¥1,999</span>
-              <span className="px-3 py-1 bg-red-500/20 text-red-400 text-sm font-bold rounded-full">限时 5 折</span>
+              <span className="px-3 py-1 bg-red-500/20 text-red-400 text-sm font-bold rounded-full">首发优惠</span>
             </div>
 
             {/* 价值强调 */}
