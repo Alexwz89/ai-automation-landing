@@ -530,7 +530,7 @@ function ProductComparisonSection() {
       price: 1999,
       period: "",
       originalPrice: 5137,
-      description: "8大章节 60+课时(20+小时)",
+      description: "8大章节 60+课时",
       subtitle: "从入门到商业落地完整路径",
       features: [
         { text: "n8n AI 自动化完整课程（8 章 60+ 课时）", highlight: true },
