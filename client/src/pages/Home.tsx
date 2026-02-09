@@ -93,7 +93,7 @@ function HeroSection() {
             {/* 主标题 */}
             <div className="space-y-4">
               <h1 className="font-heading text-6xl lg:text-7xl font-bold leading-[1.1]">
-                <span className="block">AI自动化</span>
+                <span className="block pt-12">AI自动化</span>
                 <span className="block gradient-text">成长计划</span>
               </h1>
               <div className="h-1 w-24 bg-gradient-to-r from-primary to-secondary rounded-full" />
