@@ -205,8 +205,12 @@ function CoreBeliefSection() {
         <div className="max-w-5xl mx-auto">
           <div className="p-8 rounded-xl bg-[#1E123A] border-2 border-[#F75B7D]/30 text-center">
             <p className="text-xl font-bold text-white">
-              我们坚信：AI Agent 的终局 = <br />
-              <span className="text-[#F75B7D]">高价值业务场景</span> + <span className="text-blue-400">n8n专业级服务架构</span>
+              我们坚信：<br />
+              <span className="text-[#F75B7D]">一个人走得快，一群人走得远</span>
+            </p>
+            <p className="text-base text-[#B0A8C7] mt-4">
+              在AI自动化的道路上，<span className="text-white font-semibold">体系化学习</span> + <span className="text-white font-semibold">社区陪伴</span> + <span className="text-white font-semibold">实战落地</span>，<br />
+              让每一位星友都能真正掌握n8n，用AI为自己创造价值
             </p>
           </div>
         </div>
