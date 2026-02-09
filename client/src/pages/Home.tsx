@@ -1257,8 +1257,8 @@ function Footer() {
             <h4 className="font-semibold mb-4">学习方案</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="#" className="hover:text-primary transition-colors">知识星球</a></li>
-              <li><Link href="/bootcamp" className="hover:text-primary transition-colors">n8n AI自动化与智能体训练营</Link></li>
-              <li><Link href="/coaching" className="hover:text-primary transition-colors">陪跑营</Link></li>
+              <li><Link href="/bootcamp" className="hover:text-primary transition-colors">n8n AI自动化伴学营</Link></li>
+              <li><Link href="/coaching" className="hover:text-primary transition-colors">AI自动化落地陪跑营</Link></li>
             </ul>
           </div>
           
