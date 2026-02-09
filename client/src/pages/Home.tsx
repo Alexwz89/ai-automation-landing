@@ -115,7 +115,7 @@ function HeroSection() {
             {/* 核心价值主张 - 紧凑2x2网格 */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: BookOpen, text: "独家体系课程", desc: "8章60+课时，从入门到AI Agent全覆盖" },
+                { icon: BookOpen, text: "独家n8n体系课程", desc: "8章60+课时，从入门到AI Agent全覆盖" },
                 { icon: Users, text: "全年社群陪跑", desc: "知识星球+专属社群，52周持续更新不掉队" },
                 { icon: Target, text: "直通商业落地", desc: "不止学会，更能交付──100+真实场景案例库" },
                 { icon: Award, text: "双导师护航", desc: "技术+商业双线指导，少走弯路直达结果" }
