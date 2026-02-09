@@ -146,7 +146,7 @@ export default function BootcampPage() {
               { number: "500+", label: "n8n 社区成员", icon: <Users className="w-5 h-5" /> },
               { number: "40+", label: "可运行工作流", icon: <Workflow className="w-5 h-5" /> },
               { number: "5", label: "大模型生态覆盖", icon: <Globe className="w-5 h-5" /> },
-              { number: "4 周", label: "从零到独立部署", icon: <Clock className="w-5 h-5" /> }
+              { number: "6 周", label: "从零到独立部署", icon: <Clock className="w-5 h-5" /> }
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-3 text-center">
                 <div className="text-orange-400/60">{item.icon}</div>
