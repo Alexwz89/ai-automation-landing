@@ -545,8 +545,12 @@ function MentorsSection() {
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-blue-500/20">
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-600/30 flex items-center justify-center border border-blue-500/20">
-                  <span className="text-2xl font-bold text-blue-400">A</span>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-600/30 flex items-center justify-center border border-blue-500/20 p-3">
+                  <img 
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+                    alt="JARVIS" 
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="font-heading text-2xl font-bold">Alex</h3>
@@ -582,8 +586,12 @@ function MentorsSection() {
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-fuchsia-500/20">
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-fuchsia-600/30 flex items-center justify-center border border-fuchsia-500/20">
-                  <span className="text-2xl font-bold text-fuchsia-400">M</span>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-fuchsia-600/30 flex items-center justify-center border border-fuchsia-500/20 p-3">
+                  <img 
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/zGiaYQNoSuufrbeg.png" 
+                    alt="n8n" 
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="font-heading text-2xl font-bold">Michaell</h3>
