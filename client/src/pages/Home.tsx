@@ -511,7 +511,7 @@ function ProductComparisonSection() {
       price: 1999,
       period: "",
       originalPrice: 5137,
-      description: "8章节70+节课(20+小时)",
+      description: "8大章节 60+课时(20+小时)",
       subtitle: "从入门到商业落地完整路径",
       features: [
         { text: "完整n8n课程体系(永久访问)", highlight: true },
@@ -629,14 +629,16 @@ function ProductComparisonSection() {
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto items-start">
+        <div className="grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto items-stretch">
           {products.map((product, index) => {
             const colors = getThemeColors(product.themeColor);
             return (
             <Card 
               key={index}
-              className={`p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover relative overflow-hidden group ${
-                product.highlight ? 'lg:scale-105 shadow-2xl border-primary/40' : ''
+              className={`p-6 bg-card/50 backdrop-blur-sm card-hover relative overflow-hidden group flex flex-col ${
+                product.highlight 
+                  ? 'lg:scale-[1.03] shadow-2xl border-2 border-primary/40 ring-1 ring-primary/20' 
+                  : 'border border-border/50'
               }`}
             >
               {/* 背景装饰 */}
@@ -648,30 +650,30 @@ function ProductComparisonSection() {
               
               {/* 推荐标签 */}
               {product.badge && (
-                <div className="absolute -top-3 -right-3">
-                  <div className={`px-4 py-1.5 rounded-full text-xs font-bold shadow-lg ${
+                <div className="absolute top-3 right-3 z-10">
+                  <div className={`px-3 py-1 rounded-full text-xs font-bold shadow-lg ${
                     product.highlight 
-                      ? 'bg-gradient-to-r from-primary to-secondary text-background animate-pulse-glow' 
-                      : 'bg-accent text-background'
+                      ? 'bg-gradient-to-r from-primary to-secondary text-background' 
+                      : `${colors.badgeBg} ${colors.badgeText}`
                   }`}>
                     {product.badge}
                   </div>
                 </div>
               )}
               
-              <div className="relative space-y-6">
+              <div className="relative flex flex-col flex-1">
                 {/* 图标 */}
-                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <product.icon className="w-6 h-6 text-primary" />
+                <div className={`w-12 h-12 rounded-xl ${colors.iconBg} flex items-center justify-center group-hover:scale-110 transition-transform mb-4`}>
+                  <product.icon className={`w-6 h-6 ${colors.iconText}`} />
                 </div>
                 
-                {/* 产品名称 */}
-                <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{product.tagline}</p>
-                  <h3 className="font-heading text-2xl font-bold mb-2 leading-tight">
+                {/* 产品名称 - 固定高度区域 */}
+                <div className="mb-4 min-h-[120px]">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{product.tagline}</p>
+                  <h3 className="font-heading text-xl font-bold mb-2 leading-tight">
                     {product.name}
                   </h3>
-                  <p className="text-sm font-semibold text-primary mb-1">
+                  <p className={`text-sm font-semibold ${colors.accentText} mb-1`}>
                     {product.description}
                   </p>
                   <p className="text-xs text-muted-foreground">
@@ -679,48 +681,44 @@ function ProductComparisonSection() {
                   </p>
                 </div>
                 
-                {/* 价格 */}
-                <div className="py-6 border-y border-border/50">
-                  {product.originalPrice && (
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-muted-foreground">原价</span>
-                      <span className="text-sm text-muted-foreground line-through">
-                        ¥{product.originalPrice.toLocaleString()}
-                      </span>
-                    </div>
-                  )}
+                {/* 价格 - 固定高度区域 */}
+                <div className="py-4 border-y border-border/50 mb-4 min-h-[130px] flex flex-col justify-center">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs text-muted-foreground">原价</span>
+                    <span className="text-sm text-muted-foreground line-through">
+                      ¥{product.originalPrice.toLocaleString()}
+                    </span>
+                  </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-xl font-bold">¥</span>
-                    <span className="font-mono text-4xl font-bold">
+                    <span className="text-lg font-bold">¥</span>
+                    <span className="font-mono text-3xl font-bold">
                       {product.price.toLocaleString()}
                     </span>
-                    <span className="text-muted-foreground text-sm">{product.period}</span>
+                    {product.period && <span className="text-muted-foreground text-sm">{product.period}</span>}
                   </div>
                   {product.seedPrice && (
-                    <div className="mt-3 p-2 rounded-lg bg-primary/10 border border-primary/20">
+                    <div className="mt-2 p-2 rounded-lg bg-primary/10 border border-primary/20">
                       <p className="text-xs text-primary font-medium">
                         🎯 种子学员价: <span className="font-bold">¥{product.seedPrice.toLocaleString()}</span>
                       </p>
                     </div>
                   )}
-                  {product.originalPrice && (
-                    <div className="mt-2 flex items-center justify-between text-xs">
-                      <span className="text-muted-foreground">节省</span>
-                      <span className="font-bold text-accent">
-                        ¥{(product.originalPrice - product.price).toLocaleString()}
-                      </span>
-                    </div>
-                  )}
+                  <div className="mt-1 flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">节省</span>
+                    <span className={`font-bold ${colors.accentText}`}>
+                      ¥{(product.originalPrice - product.price).toLocaleString()}
+                    </span>
+                  </div>
                 </div>
                 
-                {/* 特性列表 */}
-                <ul className="space-y-3">
+                {/* 特性列表 - flex-1 填充剩余空间 */}
+                <ul className="space-y-2.5 flex-1 mb-6">
                   {product.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                        feature.highlight ? 'text-primary' : 'text-muted-foreground'
+                        feature.highlight ? colors.accentText : 'text-muted-foreground'
                       }`} />
-                      <span className={`text-sm ${
+                      <span className={`text-sm leading-snug ${
                         feature.highlight ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       }`}>
                         {feature.text}
@@ -729,40 +727,33 @@ function ProductComparisonSection() {
                   ))}
                 </ul>
                 
-                {/* CTA按钮 */}
-                {product.ctaLink ? (
-                  <Link href={product.ctaLink}>
+                {/* CTA按钮 - 始终在底部 */}
+                <div className="mt-auto">
+                  {product.ctaLink ? (
+                    <Link href={product.ctaLink}>
+                      <Button 
+                        className={`w-full group ${
+                          product.highlight 
+                            ? `${colors.buttonGradient} shadow-lg shadow-primary/30` 
+                            : `${colors.buttonGradient}`
+                        }`}
+                        size="lg"
+                      >
+                        {product.cta}
+                        <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
+                  ) : (
                     <Button 
-                      className={`w-full group ${
-                        product.highlight 
-                          ? 'bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg shadow-primary/30' 
-                          : 'bg-primary hover:bg-primary/90'
-                      }`}
+                      className="w-full"
+                      variant="outline"
                       size="lg"
+                      disabled
                     >
                       {product.cta}
-                      <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
-                  </Link>
-                ) : ('ctaAction' in product && typeof product.ctaAction === 'function') ? (
-                  <Button 
-                    className="w-full"
-                    variant="outline"
-                    size="lg"
-                    onClick={product.ctaAction as () => void}
-                  >
-                    {product.cta}
-                  </Button>
-                ) : (
-                  <Button 
-                    className="w-full"
-                    variant="outline"
-                    size="lg"
-                    disabled
-                  >
-                    {product.cta}
-                  </Button>
-                )}
+                  )}
+                </div>
               </div>
             </Card>
             );
