@@ -492,7 +492,7 @@ function ProductComparisonSection() {
         { text: "4大模块25节精品课(4.5小时)", highlight: true },
         { text: "官方认证课程 Level 1/2", highlight: true },
         { text: "明星博主精选 + n8n内参", highlight: false },
-        { text: "每人1次免费1v1咨询", highlight: false }
+        { text: "微信群课程问题答疑", highlight: false }
       ],
       cta: "查看详情",
       ctaLink: "/xingqiu",
@@ -503,7 +503,7 @@ function ProductComparisonSection() {
       themeColor: "blue" // 知识星球 - 蓝色系
     },
     {
-      name: "n8n AI自动化与智能体训练营",
+      name: "n8n AI自动化伴学营",
       tagline: "性价比之选",
       price: 1999,
       period: "",
@@ -511,12 +511,12 @@ function ProductComparisonSection() {
       description: "8大章节 60+课时(20+小时)",
       subtitle: "从入门到商业落地完整路径",
       features: [
-        { text: "完整n8n课程体系(永久访问)", highlight: true },
-        { text: "RAG+Multi-Agent+MCP实战", highlight: true },
-        { text: "40+工作流模板", highlight: true },
-        { text: "WhatsApp/网站商业落地案例", highlight: false },
-        { text: "1年社群答疑+周度作业点评", highlight: false },
-        { text: "结业证书", highlight: false }
+        { text: "n8n AI 自动化完整课程（8 章 60+ 课时）", highlight: true },
+        { text: "1年深度1v1答疑", highlight: true },
+        { text: "每周干货分享", highlight: false },
+        { text: "打卡机制 + 学习节奏 + 作业批改", highlight: false },
+        { text: "1年知识星球会员 + 工作流广场", highlight: true },
+        { text: "贾维斯 API 500点", highlight: false }
       ],
       cta: "了解详情",
       ctaLink: "/bootcamp",
