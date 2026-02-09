@@ -41,9 +41,6 @@ export default function Xingqiu() {
       {/* 核心理念区 */}
       <CoreBeliefSection />
       
-      {/* 双核工程师区 */}
-      <MentorsSection />
-      
       {/* 课程内容区 */}
       <CourseContentSection />
       
@@ -72,7 +69,7 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-[#1E123A] via-[#110B22] to-[#110B22]" />
       
       <div className="container relative z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
+        <div className="max-w-5xl mx-auto text-center space-y-8">
           {/* Logo组合 */}
           <div className="flex justify-center items-center gap-4">
             <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#F75B7D] to-[#E13A66] flex items-center justify-center">
@@ -93,7 +90,7 @@ function HeroSection() {
             </h2>
           </div>
           
-          <div className="space-y-4">
+          <div className="space-y-6">
             <p className="text-xl text-[#B0A8C7]">
               您收获的，不止是全网最体系的<br />
               <span className="text-white font-semibold">零基础n8n中文课程</span>
@@ -109,6 +106,27 @@ function HeroSection() {
             <p className="text-xl text-[#B0A8C7]">
               更是一个<span className="font-bold text-[#F75B7D]">能伴学和跑通业务的实战圈！</span>
             </p>
+
+            {/* 三大核心价值 */}
+            <div className="grid md:grid-cols-3 gap-6 pt-8">
+              <div className="p-6 rounded-xl bg-[#1E123A] border border-[#F75B7D]/30">
+                <div className="text-4xl mb-3">🎉</div>
+                <h3 className="text-lg font-bold text-white mb-2">全网独家n8n中文精品课程</h3>
+                <p className="text-sm text-[#B0A8C7]">4大模块，25节精品课，从零基础到AI实战</p>
+              </div>
+              
+              <div className="p-6 rounded-xl bg-[#1E123A] border border-[#F75B7D]/30">
+                <div className="text-4xl mb-3">💎</div>
+                <h3 className="text-lg font-bold text-white mb-2">星友独家·n8n信息差</h3>
+                <p className="text-sm text-[#B0A8C7]">官方认证课程、明星博主精选、生产秘籍</p>
+              </div>
+              
+              <div className="p-6 rounded-xl bg-[#1E123A] border border-[#F75B7D]/30">
+                <div className="text-4xl mb-3">💬</div>
+                <h3 className="text-lg font-bold text-white mb-2">微信群答疑陪伴</h3>
+                <p className="text-sm text-[#B0A8C7]">1v1免费咨询，共同成长，拥抱AI红利</p>
+              </div>
+            </div>
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
@@ -139,8 +157,8 @@ function HeroSection() {
 function PainPointsSection() {
   const painPoints = [
     {
-      title: '想学n8n，但总在“东拼西凑”？',
-      description: '缺乏“体系化”课程与社区氛围，陷在各种入门课无法自拔'
+      title: '想学n8n，但总在"东拼西凑"？',
+      description: '缺乏"体系化"课程与社区氛围，陷在各种入门课无法自拔'
     },
     {
       title: "有自动化idea，但不知道如何落地？",
@@ -155,22 +173,24 @@ function PainPointsSection() {
   return (
     <section className="py-20 bg-[#110B22]">
       <div className="container">
-        <h3 className="text-3xl font-bold text-center text-white mb-12">
-          想用n8n搞钱，是不是卡在这了？🤯
-        </h3>
-        
-        <div className="max-w-4xl mx-auto space-y-6">
-          {painPoints.map((point, idx) => (
-            <div key={idx} className="flex gap-4 p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
-              <div className="flex-shrink-0">
-                <span className="text-2xl">❌</span>
+        <div className="max-w-5xl mx-auto">
+          <h3 className="text-3xl font-bold text-center text-white mb-12">
+            想用n8n搞钱，是不是卡在这了？🤯
+          </h3>
+          
+          <div className="space-y-6">
+            {painPoints.map((point, idx) => (
+              <div key={idx} className="flex gap-4 p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
+                <div className="flex-shrink-0">
+                  <span className="text-2xl">❌</span>
+                </div>
+                <div className="flex-1 space-y-2">
+                  <h4 className="text-lg font-bold text-white">{point.title}</h4>
+                  <p className="text-[#B0A8C7]">{point.description}</p>
+                </div>
               </div>
-              <div className="flex-1 space-y-2">
-                <h4 className="text-lg font-bold text-white">{point.title}</h4>
-                <p className="text-[#B0A8C7]">{point.description}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -182,59 +202,12 @@ function CoreBeliefSection() {
   return (
     <section className="py-12 bg-[#110B22]">
       <div className="container">
-        <div className="max-w-3xl mx-auto p-8 rounded-xl bg-[#1E123A] border-2 border-[#F75B7D]/30 text-center">
-          <p className="text-xl font-bold text-white">
-            我们坚信：AI Agent 的终局 = <br />
-            <span className="text-[#F75B7D]">高价值业务场景</span> + <span className="text-blue-400">n8n专业级服务架构</span>
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 双核工程师区
-function MentorsSection() {
-  return (
-    <section className="py-20 bg-[#110B22]">
-      <div className="container">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-center text-white mb-12">
-            "双核工程师"为你带路 🚀
-          </h3>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Alex */}
-            <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#F75B7D] to-[#E13A66] flex items-center justify-center text-3xl">
-                  👨‍💼
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-[#F75B7D]">Alex</h4>
-                  <p className="text-sm text-[#B0A8C7]">千万级项目负责人</p>
-                </div>
-              </div>
-              <p className="text-[#B0A8C7]">
-                曾负责多个千万级开发项目，擅长将AI技术与业务场景结合，打造可落地的解决方案。
-              </p>
-            </div>
-            
-            {/* Jarvis */}
-            <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-3xl">
-                  🤖
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-blue-400">Jarvis</h4>
-                  <p className="text-sm text-[#B0A8C7]">星球创始人 / SaaS全能选手</p>
-                </div>
-              </div>
-              <p className="text-[#B0A8C7]">
-                「拥有贾维斯吧」星球创始人，专注n8n和SaaS落地秘诀，n8n-AI应用探索者。
-              </p>
-            </div>
+        <div className="max-w-5xl mx-auto">
+          <div className="p-8 rounded-xl bg-[#1E123A] border-2 border-[#F75B7D]/30 text-center">
+            <p className="text-xl font-bold text-white">
+              我们坚信：AI Agent 的终局 = <br />
+              <span className="text-[#F75B7D]">高价值业务场景</span> + <span className="text-blue-400">n8n专业级服务架构</span>
+            </p>
           </div>
         </div>
       </div>
@@ -345,9 +318,29 @@ function ExclusiveResourcesSection() {
     <section className="py-20 bg-[#110B22]">
       <div className="container">
         <div className="max-w-5xl mx-auto">
-          <h3 className="text-3xl font-bold text-center text-white mb-12">
+          <h3 className="text-3xl font-bold text-center text-white mb-4">
             💎 星友独家·n8n信息差
           </h3>
+          
+          {/* 官方认证徽章展示 */}
+          <div className="flex justify-center gap-6 mb-12">
+            <div className="text-center">
+              <img 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/RyxVtoHVLEVzMoSI.png" 
+                alt="n8n官方认证 Level 1" 
+                className="w-24 h-24 mx-auto mb-2"
+              />
+              <p className="text-sm text-[#B0A8C7]">官方认证 L1</p>
+            </div>
+            <div className="text-center">
+              <img 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/xVXWQzsbjKWItUEd.png" 
+                alt="n8n官方认证 Level 2" 
+                className="w-24 h-24 mx-auto mb-2"
+              />
+              <p className="text-sm text-[#B0A8C7]">官方认证 L2</p>
+            </div>
+          </div>
           
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
@@ -383,7 +376,7 @@ function PracticeSection() {
   return (
     <section className="py-20 bg-[#110B22]">
       <div className="container">
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-5xl mx-auto space-y-8">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
             <h4 className="text-xl font-bold text-white mb-4">✅ 使用国内生态的n8n实践分享(持续刷新...)</h4>
             <p className="text-[#B0A8C7] mb-4">官方文档没有的"骚操作"，帮你用灵巧的方式解决复杂问题。</p>
@@ -406,7 +399,7 @@ function CommunitySection() {
   return (
     <section className="py-20 bg-[#110B22]">
       <div className="container">
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="max-w-5xl mx-auto space-y-6">
           <div className="p-6 rounded-xl bg-[#1E123A] border border-[#3A2F5C]">
             <h4 className="text-xl font-bold text-white mb-3">🎯 共同成长，拥抱AI红利的星球</h4>
             <p className="text-[#B0A8C7] mb-4">欢迎您在星球发帖提问，沉淀经验，帮助他人</p>
@@ -429,7 +422,7 @@ function CTASection() {
   return (
     <section id="cta-section" className="py-24 bg-[#110B22]">
       <div className="container">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="p-8 rounded-2xl bg-[#1E123A] border-2 border-[#F75B7D]/30">
             <h3 className="text-4xl font-bold text-center text-white mb-8">
               🚀 立即上车，抢早鸟票！
@@ -467,11 +460,13 @@ function CTASection() {
               </div>
             </div>
             
-            {/* 二维码占位 */}
+            {/* 知识星球二维码 */}
             <div className="mb-8">
-              <div className="w-full max-w-xs mx-auto aspect-square bg-white rounded-xl flex items-center justify-center">
-                <p className="text-gray-400">知识星球二维码</p>
-              </div>
+              <img 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HtdCyaWBzNBSbeJY.png" 
+                alt="知识星球二维码" 
+                className="w-full max-w-xs mx-auto rounded-xl shadow-lg"
+              />
             </div>
             
             <Button 
@@ -502,21 +497,23 @@ function Footer() {
   return (
     <footer className="py-12 bg-[#110B22] border-t border-[#3A2F5C]">
       <div className="container">
-        <div className="text-center space-y-4">
-          <div className="flex justify-center gap-6">
-            <Link href="/" className="text-[#B0A8C7] hover:text-white transition-colors">
-              首页
-            </Link>
-            <Link href="/banxue" className="text-[#B0A8C7] hover:text-white transition-colors">
-              n8n AI自动化与智能体训练营
-            </Link>
-            <Link href="/paopao" className="text-[#B0A8C7] hover:text-white transition-colors">
-              陪跑营
-            </Link>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center space-y-4">
+            <div className="flex justify-center gap-6">
+              <Link href="/" className="text-[#B0A8C7] hover:text-white transition-colors">
+                首页
+              </Link>
+              <Link href="/bootcamp" className="text-[#B0A8C7] hover:text-white transition-colors">
+                伴学营
+              </Link>
+              <Link href="/coaching" className="text-[#B0A8C7] hover:text-white transition-colors">
+                陪跑营
+              </Link>
+            </div>
+            <p className="text-[#B0A8C7] text-sm">
+              © 2026 拥有贾维斯吧 | AI自动化成长计划
+            </p>
           </div>
-          <p className="text-[#B0A8C7] text-sm">
-            © 2026 拥有贾维斯吧 | AI自动化成长计划
-          </p>
         </div>
       </div>
     </footer>
