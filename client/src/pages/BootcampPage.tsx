@@ -96,7 +96,7 @@ export default function BootcampPage() {
 
           {/* 数据标签条 */}
           <div className="flex flex-wrap justify-center gap-3 text-sm">
-            {["8 章 70+ 课时", "40+ 即用工作流模板", "零编程门槛", "5 大模型生态全覆盖"].map((tag, idx) => (
+            {["8 章 60+ 课时", "40+ 即用工作流模板", "零编程门槛", "5 大模型生态全覆盖"].map((tag, idx) => (
               <span key={idx} className="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-full text-slate-300">{tag}</span>
             ))}
           </div>
@@ -664,7 +664,7 @@ export default function BootcampPage() {
               {[
                 { number: "40+", unit: "工作流模板", desc: "全部可导入 n8n、可部署运行、可商业复用", icon: <Workflow className="w-6 h-6" /> },
                 { number: "8", unit: "章体系课程", desc: "从认知到部署到商业落地的完整路径", icon: <BookOpen className="w-6 h-6" /> },
-                { number: "70+", unit: "节课时", desc: "每节 15-30 分钟，碎片时间可学", icon: <Clock className="w-6 h-6" /> },
+                { number: "60+", unit: "节课时", desc: "每节 15-30 分钟，碎片时间可学", icon: <Clock className="w-6 h-6" /> },
                 { number: "5", unit: "大模型生态", desc: "DeepSeek / Qwen / GPT / Gemini / Claude", icon: <Bot className="w-6 h-6" /> },
                 { number: "3", unit: "大商业场景", desc: "WhatsApp 客服 · 网站机器人 · 自动获客", icon: <Rocket className="w-6 h-6" /> },
                 { number: "1", unit: "套完整能力", desc: "从搭建到部署到运维的端到端 AI 自动化能力", icon: <Target className="w-6 h-6" /> }
@@ -711,7 +711,7 @@ export default function BootcampPage() {
               {/* 价值拆解表 */}
               <div className="space-y-4 mb-8">
                 {[
-                  { item: "n8n AI 自动化完整课程（8 章 70+ 课时，永久更新）", value: "¥1,999" },
+                  { item: "n8n AI 自动化完整课程（8 章 60+ 课时，永久更新）", value: "¥1,999" },
                   { item: "40+ 可直接导入运行的工作流模板", value: "¥800" },
                   { item: "1 年深度社群答疑", value: "¥800" },
                   { item: "52 期每周干货分享", value: "¥800" },
