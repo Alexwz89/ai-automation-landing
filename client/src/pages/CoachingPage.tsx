@@ -359,7 +359,7 @@ function TripleGuaranteeSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            三重保障，让你的 ¥9,800 花得明明白白
+            三重保障，让你的投资明明白白
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             市面上的高价课程和训练营，收了钱就结束了。我们不一样——我们卖的是确定性，所以我们敢把保障写在前面。
