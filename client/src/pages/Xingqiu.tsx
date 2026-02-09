@@ -72,13 +72,11 @@ function HeroSection() {
         <div className="max-w-5xl mx-auto text-center space-y-8">
           {/* Logo组合 */}
           <div className="flex justify-center items-center">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#F75B7D] to-[#E13A66] flex items-center justify-center p-4">
-              <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-                alt="JARVIS" 
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+              alt="JARVIS" 
+              className="w-20 h-20 object-contain"
+            />
           </div>
           
           <div className="space-y-4">
