@@ -884,19 +884,17 @@ function MentorsSection() {
   const mentors = [
     {
       name: "Alex",
-      title: "n8n自动化专家",
-      avatar: "👨‍💻",
-      expertise: ["n8n架构设计", "AI Agent开发", "企业级部署"],
-      experience: "5年自动化经验,服务50+企业客户",
-      highlight: "擅长将复杂业务流程转化为自动化方案"
+      title: "课程定制 + AI 自动化技术导师",
+      avatar: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/VMXbYPzZmkVNUdAf.png",
+      description: "n8n AI 自动化体系课程核心开发者与主讲人。深耕 AI 自动化领域，精通 n8n 平台从基础自动化到 RAG、MCP、Multi-Agent 的全技术栈。擅长将复杂的 AI Agent 架构转化为可视化工作流。",
+      color: "blue"
     },
     {
-      name: "Michael",
-      title: "AI应用架构师",
-      avatar: "👨‍🔬",
-      expertise: ["LLM应用开发", "RAG系统", "多模型协作"],
-      experience: "AI领域3年实战,20+AI产品落地经验",
-      highlight: "精通各类AI模型的实际应用场景"
+      name: "Michaell",
+      title: "商业落地 + SaaS 战略导师",
+      avatar: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png",
+      description: "资深 SaaS 行业专家，拥有丰富的企业数字化转型与商业化落地经验。擅长从商业视角审视技术方案，确保 AI 自动化不只是“能跑”，而是“能为业务创造真实价值”。",
+      color: "fuchsia"
     }
   ];
   
@@ -911,62 +909,55 @@ function MentorsSection() {
             专业导师团队
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            n8n专家 + AI架构师,为你提供全方位指导
+            两位导师，从“技术”和“商业”两条线帮你落地
           </p>
         </div>
         
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {mentors.map((mentor, index) => (
-            <Card key={index} className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-4xl flex-shrink-0">
-                    {mentor.avatar}
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-2xl font-bold mb-1">
-                      {mentor.name}
-                    </h3>
-                    <p className="text-primary font-medium mb-2">
-                      {mentor.title}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {mentor.experience}
-                    </p>
-                  </div>
+          {/* Alex */}
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-blue-500/20 card-hover">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-600/30 flex items-center justify-center border border-blue-500/20 overflow-hidden flex-shrink-0">
+                  <img 
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/VMXbYPzZmkVNUdAf.png" 
+                    alt="Alex"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                
-                <div className="space-y-3">
-                  <p className="text-sm font-semibold text-foreground">
-                    专业领域:
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {mentor.expertise.map((skill, idx) => (
-                      <span key={idx} className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                
-                <div className="pt-4 border-t border-border/50">
-                  <p className="text-sm text-muted-foreground italic">
-                    "{mentor.highlight}"
+                <div>
+                  <h3 className="font-heading text-2xl font-bold">Alex</h3>
+                  <p className="text-blue-400 text-sm font-medium">
+                    课程定制 + AI 自动化技术导师
                   </p>
                 </div>
               </div>
-            </Card>
-          ))}
-        </div>
-        
-        <div className="text-center mt-12">
-          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
-            <p className="text-sm font-medium mb-1">
-              📚 导师简介占位
-            </p>
-            <p className="text-xs text-muted-foreground">
-              请提供真实的导师照片和详细简介
-            </p>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                n8n AI 自动化体系课程核心开发者与主讲人。深耕 AI 自动化领域，精通 n8n 平台从基础自动化到 RAG、MCP、Multi-Agent 的全技术栈。擅长将复杂的 AI Agent 架构转化为可视化工作流。
+              </p>
+            </div>
+          </Card>
+
+          {/* Michaell */}
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-fuchsia-500/20 card-hover">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <img 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+                  alt="Michaell"
+                  className="w-16 h-16 object-contain rounded-xl"
+                />
+                <div>
+                  <h3 className="font-heading text-2xl font-bold">Michaell</h3>
+                  <p className="text-fuchsia-400 text-sm font-medium">
+                    商业落地 + SaaS 战略导师
+                  </p>
+                </div>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                资深 SaaS 行业专家，拥有丰富的企业数字化转型与商业化落地经验。擅长从商业视角审视技术方案，确保 AI 自动化不只是“能跑”，而是“能为业务创造真实价值”。
+              </p>
+            </div>
           </Card>
         </div>
       </div>
