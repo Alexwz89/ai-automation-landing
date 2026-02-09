@@ -277,7 +277,7 @@ function ToolsPlatformSection() {
   ];
 
   return (
-    <section className="py-16 bg-background overflow-hidden">
+    <section className="pt-8 pb-16 bg-background overflow-hidden">
       <div className="container">
         <h2 className="text-center text-base md:text-lg font-semibold text-foreground mb-12 tracking-wide">
           系统掌握把AI编排到生产系统的自动化构建能力
@@ -1179,11 +1179,11 @@ function LearningPathSection() {
         {/* 底部总结 */}
         <div className="mt-12 text-center">
           <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
-            <p className="text-sm font-medium mb-2">
-              🎯 <span className="text-foreground">从Day 1就开始动手实践</span>
+            <p className="text-xl font-medium mb-2">
+              🎯 <span className="text-foreground">从 Day 1 就动手，每个阶段都有可交付的成果</span>
             </p>
-            <p className="text-xs text-muted-foreground max-w-2xl">
-              M1基础建设→知识星球 · M2 AI能力深化→n8n AI自动化与智能体训练营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
+            <p className="text-base text-muted-foreground max-w-2xl">
+              M1基础建设→知识星球 · M2 AI能力深化→n8n AI自动化伴学营 · M3生态集成→社群信息差 · M4商业交付→AI自动化落地陪跑营
             </p>
           </Card>
         </div>
