@@ -26,7 +26,7 @@ export function LearningPathSection() {
       number: "02",
       title: "AI能力深化",
       subtitle: "从调用API到构建Agent",
-      tag: "伴学营",
+      tag: "n8n AI自动化 | 智能体训练营",
       color: "purple" as const,
       gradient: "from-purple-500 to-violet-400",
       highlights: [
@@ -201,7 +201,7 @@ export function LearningPathSection() {
               🎯 <span className="text-foreground">从Day 1就开始动手实践</span>
             </p>
             <p className="text-xs text-muted-foreground max-w-2xl">
-              M1基础建设→知识星球 · M2 AI能力深化→伴学营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
+              M1基础建设→知识星球 · M2 AI能力深化→n8n AI自动化 | 智能体训练营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
             </p>
           </Card>
         </div>

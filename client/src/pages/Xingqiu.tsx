@@ -508,7 +508,7 @@ function Footer() {
               首页
             </Link>
             <Link href="/banxue" className="text-[#B0A8C7] hover:text-white transition-colors">
-              伴学营
+              n8n AI自动化 | 智能体训练营
             </Link>
             <Link href="/paopao" className="text-[#B0A8C7] hover:text-white transition-colors">
               陪跑营

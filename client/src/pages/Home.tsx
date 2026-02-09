@@ -511,7 +511,7 @@ function ProductComparisonSection() {
       themeColor: "blue" // 知识星球 - 蓝色系
     },
     {
-      name: "n8n AI自动化伴学营",
+      name: "n8n AI自动化n8n AI自动化 | 智能体训练营",
       tagline: "性价比之选",
       price: 1999,
       period: "",
@@ -531,7 +531,7 @@ function ProductComparisonSection() {
       highlight: false,
       badge: "限时5折",
       icon: TrendingUp,
-      themeColor: "orange" // 伴学营 - 橙色系
+      themeColor: "orange" // n8n AI自动化 | 智能体训练营 - 橙色系
     },
     {
       name: "AI自动化落地陪跑营",
@@ -547,7 +547,7 @@ function ProductComparisonSection() {
         { text: "4次关键节点辅导(3小时)", highlight: true },
         { text: "60天全程社群答疑", highlight: false },
         { text: "周度进度反馈", highlight: false },
-        { text: "包含伴学营全部内容", highlight: true },
+        { text: "包含n8n AI自动化 | 智能体训练营全部内容", highlight: true },
         { text: "结营验收 + 迭代指南", highlight: false }
       ],
       cta: "立即咨询",
@@ -779,7 +779,7 @@ function ProductComparisonSection() {
               💡 <span className="font-semibold text-foreground">灵活升级</span>
             </p>
             <p className="text-xs text-muted-foreground max-w-md">
-              已购伴学营可全额抵扣升级陪跑营 · 星球会员享专属优惠价
+              已购n8n AI自动化 | 智能体训练营可全额抵扣升级陪跑营 · 星球会员享专属优惠价
             </p>
           </Card>
         </div>
@@ -1009,7 +1009,7 @@ function LearningPathSection() {
       number: "02",
       title: "AI能力深化",
       subtitle: "从调用API到构建Agent",
-      tag: "伴学营",
+      tag: "n8n AI自动化 | 智能体训练营",
       color: "orange" as const,
       gradient: "from-orange-500 to-amber-400",
       highlights: [
@@ -1184,7 +1184,7 @@ function LearningPathSection() {
               🎯 <span className="text-foreground">从Day 1就开始动手实践</span>
             </p>
             <p className="text-xs text-muted-foreground max-w-2xl">
-              M1基础建设→知识星球 · M2 AI能力深化→伴学营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
+              M1基础建设→知识星球 · M2 AI能力深化→n8n AI自动化 | 智能体训练营 · M3生态集成→社群信息差 · M4商业交付→陪跑营
             </p>
           </Card>
         </div>
@@ -1199,19 +1199,19 @@ function FAQSection() {
   const faqs = [
     {
       question: "我应该选择哪个方案?",
-      answer: "如果你是新手,建议从知识星球开始了解;如果想系统学习,选择伴学营;如果有明确业务场景需要落地,直接选择陪跑营。"
+      answer: "如果你是新手,建议从知识星球开始了解;如果想系统学习,选择n8n AI自动化 | 智能体训练营;如果有明确业务场景需要落地,直接选择陪跑营。"
     },
     {
       question: "可以中途升级吗?",
-      answer: "可以!已购伴学营可全额抵扣升级陪跑营,知识星球会员享有专属升级优惠。"
+      answer: "可以!已购n8n AI自动化 | 智能体训练营可全额抵扣升级陪跑营,知识星球会员享有专属升级优惠。"
     },
     {
       question: "零基础能学会吗?",
-      answer: "完全可以!伴学营和陪跑营都包含基础课程,从零开始教学,配合社群答疑和导师指导,零基础也能掌握。"
+      answer: "完全可以!n8n AI自动化 | 智能体训练营和陪跑营都包含基础课程,从零开始教学,配合社群答疑和导师指导,零基础也能掌握。"
     },
     {
       question: "学完能达到什么水平?",
-      answer: "伴学营学员能独立搭建中等复杂度的自动化流程;陪跑营学员能落地真实业务场景,并具备持续迭代的能力。"
+      answer: "n8n AI自动化 | 智能体训练营学员能独立搭建中等复杂度的自动化流程;陪跑营学员能落地真实业务场景,并具备持续迭代的能力。"
     }
   ];
   
@@ -1277,7 +1277,7 @@ function Footer() {
             <h4 className="font-semibold mb-4">学习方案</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="#" className="hover:text-primary transition-colors">知识星球</a></li>
-              <li><Link href="/bootcamp" className="hover:text-primary transition-colors">伴学营</Link></li>
+              <li><Link href="/bootcamp" className="hover:text-primary transition-colors">n8n AI自动化 | 智能体训练营</Link></li>
               <li><Link href="/coaching" className="hover:text-primary transition-colors">陪跑营</Link></li>
             </ul>
           </div>

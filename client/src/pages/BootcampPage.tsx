@@ -1,10 +1,10 @@
 /**
- * 设计风格:橙色主题 - 伴学营
+ * 设计风格:橙色主题 - n8n AI自动化 | 智能体训练营
  * - 橙色+琥珀色主色调,突出性价比和系统学习
  */
 /**
  * 设计风格:科技精英主义 (Tech Elitism)
- * n8n AI自动化伴学营详情页
+ * n8n AI自动化n8n AI自动化 | 智能体训练营详情页
  */
 
 import { Button } from "@/components/ui/button";
@@ -99,7 +99,7 @@ function HeroSection() {
             {/* 主标题 */}
             <h1 className="font-heading text-5xl lg:text-7xl font-bold leading-tight">
               <span className="block">n8n AI自动化</span>
-              <span className="block gradient-text">伴学营</span>
+              <span className="block gradient-text">n8n AI自动化 | 智能体训练营</span>
             </h1>
             
             {/* 副标题 */}
@@ -609,7 +609,7 @@ function CTASection() {
             准备好开始学习了吗?
           </h2>
           <p className="text-xl text-muted-foreground">
-            加入伴学营,开启你的AI自动化之旅
+            加入n8n AI自动化 | 智能体训练营,开启你的AI自动化之旅
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
