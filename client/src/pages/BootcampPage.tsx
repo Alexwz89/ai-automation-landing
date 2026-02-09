@@ -714,10 +714,13 @@ export default function BootcampPage() {
                   <span className="w-1 h-5 bg-blue-500 rounded"></span>
                   核心产品价值
                 </h4>
+                <p className="text-slate-500 text-sm mb-3">课程 + 服务</p>
                 <div className="space-y-3">
                   {[
                     { item: "n8n AI 自动化完整课程（8 章 60+ 课时）", value: "¥1,999" },
-                    { item: "1 年知识星球会员 + 工作流广场", value: "¥588" }
+                    { item: "1 年深度 1v1 答疑", value: "¥800" },
+                    { item: "每周干货分享（52 周）", value: "¥800" },
+                    { item: "打卡机制 + 学习节奏 + 作业批改", value: "¥400" }
                   ].map((row, idx) => (
                     <div key={idx} className="flex items-center justify-between py-2">
                       <div className="flex items-center gap-3">
@@ -730,7 +733,7 @@ export default function BootcampPage() {
                 </div>
                 <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-slate-700/30">
                   <span className="text-slate-500 text-sm">小计</span>
-                  <span className="text-blue-400 font-bold">¥2,587</span>
+                  <span className="text-blue-400 font-bold">¥3,999</span>
                 </div>
               </div>
 
@@ -738,14 +741,13 @@ export default function BootcampPage() {
               <div className="mb-8">
                 <h4 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 bg-amber-500 rounded"></span>
-                  增值服务价值
+                  增值服务
                 </h4>
+                <p className="text-slate-500 text-sm mb-3">赠送资源</p>
                 <div className="space-y-3">
                   {[
-                    { item: "贾维斯 API 500 点", value: "¥550" },
-                    { item: "1 年深度 1v1 答疑", value: "¥800" },
-                    { item: "每周干货分享（52 周）", value: "¥800" },
-                    { item: "打卡机制 + 学习节奏 + 作业批改", value: "¥400" }
+                    { item: "1 年知识星球会员 + 工作流广场", value: "¥588" },
+                    { item: "贾维斯 API 500 点", value: "¥550" }
                   ].map((row, idx) => (
                     <div key={idx} className="flex items-center justify-between py-2">
                       <div className="flex items-center gap-3">
@@ -758,7 +760,7 @@ export default function BootcampPage() {
                 </div>
                 <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-slate-700/30">
                   <span className="text-slate-500 text-sm">小计</span>
-                  <span className="text-amber-400 font-bold">¥2,550</span>
+                  <span className="text-amber-400 font-bold">¥1,138</span>
                 </div>
               </div>
 
