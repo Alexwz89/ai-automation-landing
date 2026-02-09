@@ -1248,7 +1248,7 @@ function Footer() {
               <Sparkles className="w-5 h-5 text-primary" />
               <span className="font-heading text-xl font-bold">拥有贾维斯吧</span>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed pr-32">
               专注于n8n AI自动化教育和企业落地服务,帮助个人和企业提升效率,实现业务自动化。
             </p>
           </div>
