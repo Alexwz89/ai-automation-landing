@@ -701,7 +701,7 @@ export default function BootcampPage() {
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
                 你的投入 vs 你的收获
               </h2>
               <p className="text-slate-400 text-lg">
