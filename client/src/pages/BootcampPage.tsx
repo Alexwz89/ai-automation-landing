@@ -104,9 +104,9 @@ export default function BootcampPage() {
           {/* Hero CTA - 带价格锚点 */}
           <div className="flex flex-col items-center gap-4 mt-8">
             <div className="flex items-center gap-3">
-              <span className="text-slate-500 line-through text-lg">¥4,887</span>
+              <span className="text-slate-500 line-through text-lg">¥5,137</span>
               <span className="text-3xl md:text-4xl font-bold text-orange-400">¥1,999</span>
-              <span className="px-2 py-1 bg-red-500/20 text-red-400 text-xs font-bold rounded">省 ¥2,888</span>
+              <span className="px-2 py-1 bg-red-500/20 text-red-400 text-xs font-bold rounded">省 ¥3,138</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-8 text-lg shadow-lg shadow-orange-500/30" onClick={scrollToPrice}>
@@ -742,7 +742,7 @@ export default function BootcampPage() {
                 </h4>
                 <div className="space-y-3">
                   {[
-                    { item: "贾维斯 API 300 点", value: "¥300" },
+                    { item: "贾维斯 API 500 点", value: "¥550" },
                     { item: "1 年深度 1v1 答疑", value: "¥800" },
                     { item: "每周干货分享（52 周）", value: "¥800" },
                     { item: "打卡机制 + 学习节奏 + 作业批改", value: "¥400" }
@@ -758,7 +758,7 @@ export default function BootcampPage() {
                 </div>
                 <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-slate-700/30">
                   <span className="text-slate-500 text-sm">小计</span>
-                  <span className="text-amber-400 font-bold">¥2,300</span>
+                  <span className="text-amber-400 font-bold">¥2,550</span>
                 </div>
               </div>
 
@@ -766,17 +766,17 @@ export default function BootcampPage() {
               <div className="bg-slate-900/60 rounded-xl p-6 mb-8">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-slate-400">总价值</span>
-                  <span className="text-slate-400 text-lg">¥4,887</span>
+                  <span className="text-slate-400 text-lg">¥5,137</span>
                 </div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-slate-400">你省下了</span>
-                  <span className="text-green-400 font-bold text-lg">- ¥2,888</span>
+                  <span className="text-green-400 font-bold text-lg">- ¥3,138</span>
                 </div>
                 <div className="h-px bg-slate-700 my-3" />
                 <div className="flex items-center justify-between">
                   <span className="text-white font-bold text-lg">首发活动价</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-slate-500 line-through text-xl">¥4,887</span>
+                    <span className="text-slate-500 line-through text-xl">¥5,137</span>
                     <span className="text-4xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">¥1,999</span>
                   </div>
                 </div>
@@ -806,7 +806,7 @@ export default function BootcampPage() {
                   </div>
                 </div>
                 <p className="text-red-400/80 text-sm text-center mt-3">
-                  优惠结束后将恢复原价 ¥4,887，后续每次课程更新都可能调价
+                  优惠结束后将恢复原价 ¥5,137，后续每次课程更新都可能调价
                 </p>
               </div>
 
@@ -1197,7 +1197,7 @@ export default function BootcampPage() {
 
             {/* 价格再次展示 */}
             <div className="flex items-center justify-center gap-4 pt-4">
-              <span className="text-slate-500 line-through text-2xl">¥4,887</span>
+              <span className="text-slate-500 line-through text-2xl">¥5,137</span>
               <span className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">¥1,999</span>
               <span className="px-3 py-1 bg-red-500/20 text-red-400 text-sm font-bold rounded-full">限时 5 折</span>
             </div>
