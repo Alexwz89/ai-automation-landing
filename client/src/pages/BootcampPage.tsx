@@ -996,27 +996,73 @@ export default function BootcampPage() {
               </div>
             </div>
 
-            {/* 学习旅程时间线 */}
-            <div className="bg-gradient-to-r from-slate-800/60 via-slate-800/80 to-slate-800/60 border border-slate-700/50 rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-white text-center mb-6">你的学习旅程</h3>
-              <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
-                {[
-                  { week: "第 1 周", action: "部署 n8n + 掌握自动化基础", icon: "🔧" },
-                  { week: "第 2 周", action: "接入 AI 模型 + 搭建首个 Agent", icon: "🤖" },
-                  { week: "第 3 周", action: "RAG + MCP + 记忆系统进阶", icon: "🧠" },
-                  { week: "第 4 周", action: "商业级项目交付 + 独立部署", icon: "🚀" }
-                ].map((step, idx) => (
-                  <div key={idx} className="flex md:flex-col items-center gap-3 md:gap-2 w-full md:w-auto">
-                    <div className="text-2xl">{step.icon}</div>
-                    <div className="text-center">
-                      <div className="text-amber-400 font-bold text-sm">{step.week}</div>
-                      <div className="text-slate-300 text-xs mt-1 max-w-[160px]">{step.action}</div>
-                    </div>
-                    {idx < 3 && <div className="hidden md:block text-slate-600 text-2xl mx-2">→</div>}
+            {/* 2+4 周学习旅程时间线 */}
+            <div className="bg-gradient-to-r from-slate-800/60 via-slate-800/80 to-slate-800/60 border border-slate-700/50 rounded-2xl p-8 md:p-10">
+              <h3 className="text-xl font-bold text-white text-center mb-2">你的 6 周学习旅程</h3>
+              <p className="text-slate-400 text-sm text-center mb-8">2 周自动化筑基 + 4 周 AI 核心课程 = 完整的 AI 自动化能力</p>
+
+              {/* 阶段一：知识星球筑基 */}
+              <div className="mb-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full">
+                    <span className="text-blue-400 text-xs font-bold">阶段一 · 知识星球筑基</span>
                   </div>
-                ))}
+                  <div className="flex-1 h-px bg-gradient-to-r from-blue-500/30 to-transparent" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ml-2">
+                  {[
+                    { week: "第 1 周", action: "安装部署 n8n · 熟悉平台界面与核心概念", icon: "⚙️", detail: "在知识星球跟着教程完成 n8n 私有部署" },
+                    { week: "第 2 周", action: "自动化筑基 · 掌握节点体系与数据流", icon: "🔧", detail: "搭建第一批自动化工作流，打好底盘" }
+                  ].map((step, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-4 bg-slate-700/30 rounded-xl border border-slate-700/50">
+                      <div className="text-2xl mt-0.5">{step.icon}</div>
+                      <div>
+                        <div className="text-blue-400 font-bold text-sm">{step.week}</div>
+                        <div className="text-white text-sm font-medium mt-1">{step.action}</div>
+                        <div className="text-slate-500 text-xs mt-1">{step.detail}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <p className="text-center text-slate-500 text-xs mt-6">每节课 15-30 分钟 · 搭配可导入的工作流 JSON 文件 · 边学边搭建 · 当场出成果</p>
+
+              {/* 分隔箭头 */}
+              <div className="flex items-center justify-center gap-3 my-6">
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
+                <div className="flex items-center gap-2 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-full">
+                  <span className="text-amber-400 text-sm font-bold">筑基完成 → 进入 AI 核心课程</span>
+                </div>
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
+              </div>
+
+              {/* 阶段二：AI 训练营核心 */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="px-3 py-1 bg-amber-500/20 border border-amber-500/30 rounded-full">
+                    <span className="text-amber-400 text-xs font-bold">阶段二 · AI 训练营核心课程</span>
+                  </div>
+                  <div className="flex-1 h-px bg-gradient-to-r from-amber-500/30 to-transparent" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ml-2">
+                  {[
+                    { week: "第 3 周", action: "接入大模型 · 搭建你的首个 AI Agent", icon: "🤖", detail: "DeepSeek / GPT / Qwen 多模型对接实战" },
+                    { week: "第 4 周", action: "RAG 知识库 · 让 Agent 拥有专业知识", icon: "📚", detail: "向量数据库 + 文档分块 + 语义搜索" },
+                    { week: "第 5 周", action: "MCP + 记忆系统 · Agent 能力全面进阶", icon: "🧠", detail: "工具调用 + 永久记忆 + Multi-Agent 协作" },
+                    { week: "第 6 周", action: "商业级项目交付 · 独立部署上线", icon: "🚀", detail: "WhatsApp 客服 / 网站机器人 / 自动获客" }
+                  ].map((step, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-4 bg-slate-700/30 rounded-xl border border-amber-500/10">
+                      <div className="text-2xl mt-0.5">{step.icon}</div>
+                      <div>
+                        <div className="text-amber-400 font-bold text-sm">{step.week}</div>
+                        <div className="text-white text-sm font-medium mt-1">{step.action}</div>
+                        <div className="text-slate-500 text-xs mt-1">{step.detail}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className="text-center text-slate-500 text-xs mt-8">每节课 15-30 分钟 · 搭配可导入的工作流 JSON 文件 · 边学边搭建 · 当场出成果</p>
             </div>
           </div>
         </div>
