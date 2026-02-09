@@ -9,7 +9,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowLeft, Check, X, ChevronDown, ChevronUp, ArrowRight, Zap, Eye, Server, Workflow, Bot, Shield, Globe, Rocket, Clock, Code2, Layers, Target, Users, BookOpen, MessageCircle, Star, TrendingUp, Award, Gift, Timer, Flame, ShieldCheck, RefreshCw, Headphones } from "lucide-react";
+import { ArrowLeft, Check, X, ChevronDown, ChevronUp, ArrowRight, Zap, Eye, Server, Workflow, Bot, Shield, Globe, Rocket, Clock, Code2, Layers, Target, Users, BookOpen, MessageCircle, Star, TrendingUp, Award, Gift, Timer, Flame, ShieldCheck, RefreshCw, Headphones, CalendarCheck } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 export default function BootcampPage() {
@@ -879,25 +879,144 @@ export default function BootcampPage() {
       {/* ============================================ */}
       {/* 学习方式与交付 */}
       {/* ============================================ */}
+      {/* 社区陪伴体系 */}
+      {/* ============================================ */}
       <section className="py-20">
         <div className="container">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              <span className="text-white">你会怎样学这门课</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+              <span className="text-white">你不是一个人在学</span>
             </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                { icon: "📹", title: "录播视频 + 工作流模板同步交付", desc: "每节课 15-30 分钟，搭配可直接导入 n8n 的工作流 JSON 文件。边看视频边搭建，当场出成果——不是看完就忘的那种课。" },
-                { icon: "🚀", title: "搭建即部署，学完即运行", desc: "课程第二章就教你部署 n8n。后续每个工作流都可以直接在你的平台上运行——不是 Demo，是真正的生产系统。" },
-                { icon: "📋", title: "阶段打卡作业驱动学习", desc: "关键节点设有打卡作业：搭建第一个 Agent → 部署到自己的平台 → 搭建 Gmail 全能 Agent。确保每学一段就能产出。" },
-                { icon: "🔄", title: "课程持续更新，一次购买终身受益", desc: "内容随 n8n 平台迭代和 AI 技术发展持续更新。新模块自动解锁，社群长期答疑——你的投资会持续增值。" }
-              ].map((item, idx) => (
-                <Card key={idx} className="p-6 bg-slate-800/50 border-slate-700">
-                  <div className="text-4xl mb-4">{item.icon}</div>
-                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+            <p className="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
+              购买即加入完整的<span className="text-amber-400 font-semibold">社区陪伴体系</span>——从答疑到打卡到每周干货，确保你学得会、跟得上、用得好
+            </p>
+
+            {/* 核心陪伴体系 - 四大板块 */}
+            <div className="grid md:grid-cols-2 gap-6 mb-10">
+              {/* 1v1 答疑群 */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl blur-sm group-hover:blur-md transition-all" />
+                <Card className="relative p-6 bg-slate-800/80 border-amber-500/30 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center flex-shrink-0">
+                      <MessageCircle className="w-6 h-6 text-amber-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-lg font-bold text-white">AI 自动化训练营 · 1v1 答疑群</h3>
+                        <span className="px-2 py-0.5 bg-amber-500/20 text-amber-400 text-xs rounded-full font-medium">购买即入</span>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-3">
+                        购买课程后立即加入专属答疑群。搭建过程中遇到任何问题——节点配置、API 对接、部署报错——直接在群里提问，导师 1v1 解答，不让你卡在任何一步。
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">导师实时答疑</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">问题截图诊断</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">搭建思路指导</span>
+                      </div>
+                    </div>
+                  </div>
                 </Card>
-              ))}
+              </div>
+
+              {/* 知识星球 1 年权益 */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-sm group-hover:blur-md transition-all" />
+                <Card className="relative p-6 bg-slate-800/80 border-blue-500/30 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                      <Star className="w-6 h-6 text-blue-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-lg font-bold text-white">知识星球 · 1 年完整权益</h3>
+                        <span className="px-2 py-0.5 bg-blue-500/20 text-blue-400 text-xs rounded-full font-medium">自动解锁</span>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-3">
+                        购买即获得 1 年「拥有贾维斯吧」知识星球会员。解锁全年 <span className="text-blue-400 font-medium">52 期 AI 自动化每周干货分享</span> + 工作流广场——持续获取最新的 n8n 实战案例、工作流模板和行业动态。
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">52 期周刊</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">工作流广场</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">行业案例</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* 打卡社群 */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl blur-sm group-hover:blur-md transition-all" />
+                <Card className="relative p-6 bg-slate-800/80 border-green-500/30 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                      <CalendarCheck className="w-6 h-6 text-green-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-lg font-bold text-white">打卡机制 + 学习节奏保障</h3>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-3">
+                        关键节点设有打卡作业：部署 n8n → 搭建第一个 Agent → 部署 Gmail 全能 Agent → 完成商业级项目。每完成一个里程碑，你就离独立交付 AI 方案更近一步。社群同学互相督促，不掉队。
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">阶段打卡</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">里程碑驱动</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">同伴互助</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* 持续更新 */}
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500/20 to-violet-500/20 rounded-xl blur-sm group-hover:blur-md transition-all" />
+                <Card className="relative p-6 bg-slate-800/80 border-purple-500/30 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-violet-500/20 flex items-center justify-center flex-shrink-0">
+                      <RefreshCw className="w-6 h-6 text-purple-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-lg font-bold text-white">课程持续更新 · 一次购买终身受益</h3>
+                      </div>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-3">
+                        AI 技术日新月异，n8n 平台持续迭代——我们的课程也一样。新节点、新模型、新玩法，持续更新到课程中。你今天买的不只是 60+ 节课，而是一个<span className="text-purple-400 font-medium">持续增值的 AI 自动化知识库</span>。
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">永久更新</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">新模块自动解锁</span>
+                        <span className="px-2.5 py-1 bg-slate-700/60 text-slate-300 text-xs rounded-full">终身学习</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* 学习旅程时间线 */}
+            <div className="bg-gradient-to-r from-slate-800/60 via-slate-800/80 to-slate-800/60 border border-slate-700/50 rounded-2xl p-8">
+              <h3 className="text-lg font-bold text-white text-center mb-6">你的学习旅程</h3>
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
+                {[
+                  { week: "第 1 周", action: "部署 n8n + 掌握自动化基础", icon: "🔧" },
+                  { week: "第 2 周", action: "接入 AI 模型 + 搭建首个 Agent", icon: "🤖" },
+                  { week: "第 3 周", action: "RAG + MCP + 记忆系统进阶", icon: "🧠" },
+                  { week: "第 4 周", action: "商业级项目交付 + 独立部署", icon: "🚀" }
+                ].map((step, idx) => (
+                  <div key={idx} className="flex md:flex-col items-center gap-3 md:gap-2 w-full md:w-auto">
+                    <div className="text-2xl">{step.icon}</div>
+                    <div className="text-center">
+                      <div className="text-amber-400 font-bold text-sm">{step.week}</div>
+                      <div className="text-slate-300 text-xs mt-1 max-w-[160px]">{step.action}</div>
+                    </div>
+                    {idx < 3 && <div className="hidden md:block text-slate-600 text-2xl mx-2">→</div>}
+                  </div>
+                ))}
+              </div>
+              <p className="text-center text-slate-500 text-xs mt-6">每节课 15-30 分钟 · 搭配可导入的工作流 JSON 文件 · 边学边搭建 · 当场出成果</p>
             </div>
           </div>
         </div>
