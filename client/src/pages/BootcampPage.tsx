@@ -260,10 +260,10 @@ export default function BootcampPage() {
                 { emoji: "🧩", title: "学了 AI 不会自动化，学了自动化不会接 AI", desc: "你想让 AI 自动读邮件、写报告、回客户消息——但没人教你怎么把 AI 和业务流程串起来，跑成一个完整的自动化链路。", highlight: "你需要的是自动化 × AI 的深度融合" },
                 { emoji: "💀", title: "搭出来的东西只能在本机跑，关掉电脑就没了", desc: "好不容易跟着教程搭了个 Demo，结果只能在自己电脑上演示。不能部署、不能持续运行、不能对外服务——这不是资产，这是作业。", highlight: "你需要的是可部署、可运行的生产级系统" }
               ].map((item, idx) => (
-                <Card key={idx} className="p-6 bg-slate-800/30 border-slate-700 hover:border-orange-500/30 transition-all group">
+                <Card key={idx} className="py-0 px-6 bg-slate-800/30 border-slate-700 hover:border-orange-500/30 transition-all group h-56">
                   <div className="text-3xl mb-3">{item.emoji}</div>
-                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-orange-400 transition-colors">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-4">{item.desc}</p>
+                  <h3 className="text-lg font-bold text-white mb-0 group-hover:text-orange-400 transition-colors">{item.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-0">{item.desc}</p>
                   <div className="px-3 py-2 bg-orange-500/10 rounded-lg">
                     <p className="text-orange-400 text-sm font-medium">→ {item.highlight}</p>
                   </div>
