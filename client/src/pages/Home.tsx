@@ -89,16 +89,6 @@ function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* 左侧内容 */}
           <div className="space-y-8 animate-fade-in-up">
-            {/* 品牌标识 */}
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 backdrop-blur-md border border-primary/30">
-              <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-                alt="JARVIS" 
-                className="w-5 h-5 object-contain animate-pulse"
-              />
-              <span className="text-sm font-semibold tracking-wide">拥有贾维斯吧</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            </div>
             
             {/* 主标题 */}
             <div className="space-y-4">
