@@ -83,10 +83,10 @@ function HeroSection() {
           
           <div className="space-y-4">
             <h1 className="text-4xl lg:text-5xl font-extrabold text-white">
-              加入「拥有贾维斯吧」
+              加入「拥有贾维斯吧」知识星球
             </h1>
             <h2 className="text-4xl lg:text-5xl font-extrabold bg-gradient-to-r from-[#F75B7D] to-purple-500 bg-clip-text text-transparent">
-              搞定 n8n 自动化 与 AI Agent
+              搞定 AI 自动化
             </h2>
           </div>
           
