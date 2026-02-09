@@ -144,7 +144,7 @@ function HeroSection() {
           {/* 价格预告 */}
           <div className="flex items-baseline gap-3 pt-2">
             <span className="text-muted-foreground line-through text-lg">
-              原价 ¥19,800
+              原价 ¥20,388
             </span>
             <span className="text-fuchsia-400 font-mono text-3xl font-bold">
               活动价 ¥9,800
@@ -935,6 +935,10 @@ function PricingSection() {
       value: 3999,
     },
     {
+      label: "1 年知识星球会员（52 期周刊 + 工作流广场）",
+      value: 588,
+    },
+    {
       label: "4 次关键节点 1v1 辅导（共约 3 小时）",
       value: 4500,
     },
@@ -1234,7 +1238,7 @@ function CTASection() {
             <br />
             当前活动价{" "}
             <span className="text-fuchsia-400 font-bold">¥9,800</span>（原价
-            ¥19,800）
+            ¥20,388）
           </p>
 
           {/* 三重保障提醒 */}
