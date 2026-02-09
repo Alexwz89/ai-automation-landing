@@ -36,6 +36,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
+import WorkflowAnimation from "@/components/WorkflowAnimation";
 
 export default function Home() {
   return (
@@ -154,21 +155,17 @@ function HeroSection() {
             </div>
           </div>
           
-          {/* 右侧视觉元素 - 占5列，上下填满 */}
+          {/* 右侧视觉元素 - 占5列，动态Workflow展示 */}
           <div className="hidden lg:flex lg:col-span-5 animate-fade-in-up items-center justify-center" style={{ animationDelay: '0.2s' }}>
             <div className="relative w-full">
               {/* 发光背景 */}
-              <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-secondary/15 to-primary/10 rounded-3xl blur-2xl" />
+              <div className="absolute -inset-6 bg-gradient-to-br from-primary/15 via-secondary/10 to-primary/5 rounded-3xl blur-3xl" />
               
-              {/* 主图片 */}
-              <img 
-                src="https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-2_1770466842000_na1fn_YXV0b21hdGlvbi13b3JrZmxvdw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTJfMTc3MDQ2Njg0MjAwMF9uYTFmbl9ZWFYwYjIxaGRHbHZiaTEzYjNKclpteHZkdy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=RjZXw0gL~8OCGz4MBJeaP6D0geYChCC~jxCr4z9VRy4EEAJ8zPMq5NhCsw~kfPfJL3DlPmCbpIRXskRmEPBhZkF-~dorOYe-ex2eHmXV0IH93A9Y2wedfaiN0mVY8XQfREntbulzdS7dY9Dn~lKKy6bxPncyW03Zcu0y-7sxh9R8T3W0t6SRDl3pBB57p6qf-LkXRQ2GXEu0NyWosNCW2eRAtPyHICP1bXUzysqKpcRpCT~iEym2cLR5PVs3xKJIcqLlyiT8MGnEJY4I2up1cQ2ZB0Hg2954QRY90Z9EMtcRucUcLLOlGABmvN7Cgunf48lDQmu3b9WIfv5oDgqYAw__"
-                alt="n8n Workflow"
-                className="relative w-full rounded-2xl shadow-2xl border border-primary/20"
-              />
+              {/* 动态Workflow组件 */}
+              <WorkflowAnimation />
               
               {/* 浮动装饰卡片 - 右上角 */}
-              <div className="absolute -top-3 -right-3 px-4 py-2 rounded-xl bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 backdrop-blur-md shadow-lg">
+              <div className="absolute -top-3 -right-3 z-20 px-4 py-2 rounded-xl bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 backdrop-blur-md shadow-lg">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                   <span className="text-sm font-bold text-green-400">500+</span>
@@ -177,7 +174,7 @@ function HeroSection() {
               </div>
               
               {/* 浮动装饰卡片 - 左下角 */}
-              <div className="absolute -bottom-3 -left-3 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 backdrop-blur-md shadow-lg">
+              <div className="absolute -bottom-3 -left-3 z-20 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 backdrop-blur-md shadow-lg">
                 <div className="flex items-center gap-2">
                   <Rocket className="w-4 h-4 text-orange-400" />
                   <span className="text-sm font-bold text-orange-400">100+</span>
