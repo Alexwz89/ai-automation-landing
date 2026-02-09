@@ -514,7 +514,7 @@ function ProductComparisonSection() {
         { text: "4大模块25节精品课(4.5小时)", highlight: true },
         { text: "官方认证课程 Level 1/2", highlight: true },
         { text: "明星博主精选 + n8n内参", highlight: false },
-        { text: "微信群课程问题答疑", highlight: false }
+        { text: "课程问题答疑", highlight: false }
       ],
       cta: "查看详情",
       ctaLink: "/xingqiu",
@@ -559,7 +559,7 @@ function ProductComparisonSection() {
       subtitle: "60天跑通你的第一个自动化场景",
       features: [
         { text: "需求诊断 + 定制落地方案", highlight: true },
-        { text: "定制学习路径 + 技术选型", highlight: false },
+        { text: "定制学习路径 + 方案技术选型", highlight: false },
         { text: "4次1v1辅导 约3小时", highlight: true },
         { text: "60天专属社群 + 周度反馈 + 48h响应", highlight: false },
         { text: "结营后1年运维咨询支持", highlight: false },
@@ -736,12 +736,8 @@ function ProductComparisonSection() {
                 <ul className="space-y-2.5 flex-1 mb-6">
                   {product.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${
-                        feature.highlight ? colors.accentText : 'text-muted-foreground'
-                      }`} />
-                      <span className={`text-sm leading-snug ${
-                        feature.highlight ? 'font-semibold text-foreground' : 'text-muted-foreground'
-                      }`}>
+                      <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${colors.accentText}`} />
+                      <span className={`text-sm leading-snug text-foreground ${feature.highlight ? 'font-semibold' : ''}`}>
                         {feature.text}
                       </span>
                     </li>
