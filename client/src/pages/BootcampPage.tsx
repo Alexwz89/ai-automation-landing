@@ -1045,7 +1045,7 @@ export default function BootcampPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ml-2">
                   {[
-                    { week: "第 3 周", action: "接入大模型 · 搭建你的首个 AI Agent", icon: "🤖", detail: "DeepSeek / GPT / Qwen 多模型对接实战" },
+                    { week: "第 3 周", action: "接入核心大语言模型 API · 搭建首个 AI Agent", icon: "🤖", detail: "DeepSeek / GPT / Qwen 对接实战 + 成本控制与模型选型策略" },
                     { week: "第 4 周", action: "RAG 知识库 · 让 Agent 拥有专业知识", icon: "📚", detail: "向量数据库 + 文档分块 + 语义搜索" },
                     { week: "第 5 周", action: "MCP + 记忆系统 · Agent 能力全面进阶", icon: "🧠", detail: "工具调用 + 永久记忆 + Multi-Agent 协作" },
                     { week: "第 6 周", action: "商业级项目交付 · 独立部署上线", icon: "🚀", detail: "WhatsApp 客服 / 网站机器人 / 自动获客" }
