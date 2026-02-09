@@ -586,13 +586,11 @@ function MentorsSection() {
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-fuchsia-500/20">
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-fuchsia-600/30 flex items-center justify-center border border-fuchsia-500/20 p-3">
-                  <img 
-                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-                    alt="JARVIS" 
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+                <img 
+                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+                  alt="JARVIS" 
+                  className="w-16 h-16 object-contain rounded-xl"
+                />
                 <div>
                   <h3 className="font-heading text-2xl font-bold">Michaell</h3>
                   <p className="text-fuchsia-400 text-sm font-medium">
