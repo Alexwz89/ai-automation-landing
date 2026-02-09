@@ -109,9 +109,7 @@ function HeroSection() {
             
             {/* 使命宣言 */}
             <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl">
-              赋能每一位<span className="text-foreground font-semibold">非程序员</span>，
-              从<span className="text-foreground font-semibold">零基础入门</span>到<span className="text-foreground font-semibold">业务落地</span>，
-              构建属于自己的AI工作流与智能体
+              赋能每一位<span className="text-foreground font-semibold">非程序员</span>，构建属于自己的<span className="text-foreground font-semibold">AI工作流</span>与<span className="text-foreground font-semibold">智能体</span>
             </p>
             
             {/* 核心价值主张 - 紧凑2x2网格 */}
