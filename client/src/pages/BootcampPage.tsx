@@ -1,4 +1,8 @@
 /**
+ * 设计风格:橙色主题 - 伴学营
+ * - 橙色+琥珀色主色调,突出性价比和系统学习
+ */
+/**
  * 设计风格:科技精英主义 (Tech Elitism)
  * n8n AI自动化伴学营详情页
  */
@@ -76,7 +80,7 @@ function HeroSection() {
       
       {/* 返回按钮 */}
       <Link href="/">
-        <button className="absolute top-8 left-8 z-20 flex items-center gap-2 px-4 py-2 rounded-lg bg-card/50 backdrop-blur-sm border border-primary/20 hover:bg-card/70 transition-colors">
+        <button className="absolute top-8 left-8 z-20 flex items-center gap-2 px-4 py-2 rounded-lg bg-card/50 backdrop-blur-sm border border-orange-500/20 hover:bg-card/70 transition-colors">
           <ArrowRight className="w-4 h-4 rotate-180" />
           <span className="text-sm">返回首页</span>
         </button>
@@ -87,8 +91,8 @@ function HeroSection() {
           {/* 左侧文字内容 */}
           <div className="space-y-8 animate-fade-in-up">
             {/* 品牌标识 */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-primary/20">
-              <Sparkles className="w-4 h-4 text-primary" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-orange-500/20">
+              <Sparkles className="w-4 h-4 text-orange-400" />
               <span className="text-sm font-medium">拥有贾维斯吧</span>
             </div>
             
@@ -108,15 +112,15 @@ function HeroSection() {
             {/* 核心卖点 */}
             <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-orange-400" />
                 <span className="font-medium">完整课程体系</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-orange-400" />
                 <span className="font-medium">50+工作流模板</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-orange-400" />
                 <span className="font-medium">1年陪伴式学习</span>
               </div>
             </div>
@@ -125,7 +129,7 @@ function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg shadow-primary/30"
+                className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-amber-600 hover:from-primary/90 hover:to-amber-600/90 shadow-lg shadow-primary/30"
                 onClick={() => document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 立即报名
@@ -142,8 +146,8 @@ function HeroSection() {
             </div>
             
             {/* 限时优惠提示 */}
-            <div className="inline-block p-4 rounded-xl bg-primary/10 border border-primary/20">
-              <p className="text-sm font-semibold text-primary">
+            <div className="inline-block p-4 rounded-xl bg-primary/10 border border-orange-500/20">
+              <p className="text-sm font-semibold text-orange-400">
                 🔥 限时5折优惠 · 原价¥3999 · 现价¥1999
               </p>
             </div>
@@ -151,19 +155,19 @@ function HeroSection() {
           
           {/* 右侧数据展示 */}
           <div className="grid grid-cols-2 gap-6">
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
               <div className="text-4xl font-bold gradient-text mb-2">70+</div>
               <div className="text-sm text-muted-foreground">节精品课程</div>
             </Card>
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
               <div className="text-4xl font-bold gradient-text mb-2">20+</div>
               <div className="text-sm text-muted-foreground">小时内容</div>
             </Card>
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
               <div className="text-4xl font-bold gradient-text mb-2">50+</div>
               <div className="text-sm text-muted-foreground">工作流模板</div>
             </Card>
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
               <div className="text-4xl font-bold gradient-text mb-2">1年</div>
               <div className="text-sm text-muted-foreground">陪伴式学习</div>
             </Card>
@@ -205,7 +209,7 @@ function PainPointsSection() {
         
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {painPoints.map((point, idx) => (
-            <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
               <h3 className="text-lg font-bold mb-3">{point.title}</h3>
               <p className="text-sm text-muted-foreground">{point.description}</p>
             </Card>
@@ -302,8 +306,8 @@ function CurriculumSection() {
     <section id="curriculum-section" className="py-24 bg-background">
       <div className="container">
         <div className="text-center mb-16">
-          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-4">
-            <span className="text-sm font-semibold text-primary">完整课程体系</span>
+          <div className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-orange-500/20 mb-4">
+            <span className="text-sm font-semibold text-orange-400">完整课程体系</span>
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold mb-4">
             8大章节 · 从入门到落地
@@ -318,7 +322,7 @@ function CurriculumSection() {
             <Card 
               key={chapter.number}
               className={`overflow-hidden transition-all duration-300 ${
-                chapter.highlight ? 'border-primary/40 shadow-lg' : 'border-primary/20'
+                chapter.highlight ? 'border-primary/40 shadow-lg' : 'border-orange-500/20'
               } ${expandedChapter === chapter.number ? 'bg-card' : 'bg-card/50'}`}
             >
               <button
@@ -332,9 +336,9 @@ function CurriculumSection() {
                 <div className="flex-1 text-left">
                   <div className="flex items-center gap-3 mb-1">
                     <span className="text-sm font-semibold text-muted-foreground">第{chapter.number}章</span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{chapter.lessons}节课</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-orange-400">{chapter.lessons}节课</span>
                     {chapter.highlight && (
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold">重点</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-gradient-to-r from-primary to-amber-600 text-white font-bold">重点</span>
                     )}
                   </div>
                   <h3 className="text-xl font-bold mb-1">{chapter.title}</h3>
@@ -351,7 +355,7 @@ function CurriculumSection() {
                     <div className="grid md:grid-cols-2 gap-2">
                       {chapter.topics.map((topic, idx) => (
                         <div key={idx} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
                           <span className="text-sm">{topic}</span>
                         </div>
                       ))}
@@ -364,7 +368,7 @@ function CurriculumSection() {
         </div>
         
         <div className="mt-12 text-center">
-          <Card className="inline-block p-6 bg-gradient-to-r from-primary/10 to-secondary/10 border-primary/30">
+          <Card className="inline-block p-6 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border-orange-500/30">
             <p className="text-lg font-bold mb-2">📦 配套资源</p>
             <p className="text-sm text-muted-foreground">
               50+工作流模板 · 永久访问 · 持续更新
@@ -419,16 +423,16 @@ function ServiceSection() {
         
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, idx) => (
-            <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/40 transition-colors">
+            <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20 hover:border-primary/40 transition-colors">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <service.icon className="w-6 h-6 text-primary" />
+                <service.icon className="w-6 h-6 text-orange-400" />
               </div>
               <h3 className="text-lg font-bold mb-2">{service.title}</h3>
               <p className="text-sm text-muted-foreground mb-4">{service.description}</p>
               <ul className="space-y-2">
                 {service.features.map((feature, fidx) => (
                   <li key={fidx} className="flex items-center gap-2 text-sm">
-                    <Check className="w-4 h-4 text-primary" />
+                    <Check className="w-4 h-4 text-orange-400" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -456,39 +460,39 @@ function StudentWorksSection() {
         </div>
         
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
             <div className="text-4xl mb-4">🤖</div>
             <h3 className="text-lg font-bold mb-2">WhatsApp销售机器人</h3>
             <p className="text-sm text-muted-foreground mb-4">
               某电商公司,7×24小时自动回复客户咨询,转化率提升40%
             </p>
             <div className="flex gap-2">
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">WhatsApp</span>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">RAG</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">WhatsApp</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">RAG</span>
             </div>
           </Card>
           
-          <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
             <div className="text-4xl mb-4">📊</div>
             <h3 className="text-lg font-bold mb-2">数据分析自动化</h3>
             <p className="text-sm text-muted-foreground mb-4">
               某咨询公司,自动抓取数据生成分析报告,效率提升5倍
             </p>
             <div className="flex gap-2">
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Apify</span>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">LLM</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">Apify</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">LLM</span>
             </div>
           </Card>
           
-          <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
             <div className="text-4xl mb-4">💬</div>
             <h3 className="text-lg font-bold mb-2">智能客服系统</h3>
             <p className="text-sm text-muted-foreground mb-4">
               某SaaS公司,网站嵌入式AI客服,客服成本降低60%
             </p>
             <div className="flex gap-2">
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Chatbot</span>
-              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Multi-Agent</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">Chatbot</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-orange-400">Multi-Agent</span>
             </div>
           </Card>
         </div>
@@ -526,14 +530,14 @@ function PricingSection() {
                   <div className="flex items-baseline gap-2">
                     <span className="text-6xl font-bold gradient-text">¥1,999</span>
                   </div>
-                  <p className="text-sm text-primary font-semibold mt-2">
+                  <p className="text-sm text-orange-400 font-semibold mt-2">
                     🔥 节省 ¥2,000
                   </p>
                 </div>
                 
                 <Button 
                   size="lg" 
-                  className="w-full text-lg py-7 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg shadow-primary/30"
+                  className="w-full text-lg py-7 bg-gradient-to-r from-primary to-amber-600 hover:from-primary/90 hover:to-amber-600/90 shadow-lg shadow-primary/30"
                 >
                   立即报名
                   <ArrowRight className="ml-2 w-5 h-5" />
@@ -549,28 +553,28 @@ function PricingSection() {
                 <p className="font-semibold mb-4">你将获得:</p>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium">8大章节70+节课(永久)</p>
                       <p className="text-xs text-muted-foreground">价值¥2,999</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium">50+工作流模板</p>
                       <p className="text-xs text-muted-foreground">价值¥999</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium">1年社群答疑+作业点评</p>
                       <p className="text-xs text-muted-foreground">价值¥1,999</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium">结业证书</p>
                       <p className="text-xs text-muted-foreground">价值¥299</p>
@@ -580,7 +584,7 @@ function PricingSection() {
                 
                 <div className="pt-4 border-t border-border/50">
                   <p className="text-sm font-semibold">
-                    总价值: <span className="text-primary">¥6,296</span>
+                    总价值: <span className="text-orange-400">¥6,296</span>
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
                     现在报名仅需 ¥1,999,超值!
@@ -611,7 +615,7 @@ function CTASection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg shadow-primary/30"
+              className="text-lg px-8 py-7 bg-gradient-to-r from-primary to-amber-600 hover:from-primary/90 hover:to-amber-600/90 shadow-lg shadow-primary/30"
             >
               立即报名 ¥1,999
               <ArrowRight className="ml-2 w-5 h-5" />
@@ -665,7 +669,7 @@ function FAQSection() {
           
           <div className="space-y-6">
             {faqs.map((faq, idx) => (
-              <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+              <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-orange-500/20">
                 <h3 className="text-lg font-bold mb-2">{faq.q}</h3>
                 <p className="text-sm text-muted-foreground">{faq.a}</p>
               </Card>

@@ -1,6 +1,6 @@
 /**
- * 设计风格:科技精英主义 (Tech Elitism)
- * - 深邃蓝+科技蓝主色调,渐变紫CTA,琥珀橙价格标签
+ * 设计风格:科技精英主义 (Tech Elitism) - 紫色主题
+ * - 紫色+品红色主色调,突出深度陪跑的高端定位
  * - 非对称布局,卡片悬浮系统
  * - Space Grotesk(标题) + Inter(正文) + JetBrains Mono(数字)
  * - 渐变网格背景,发光效果,动态数字动画
@@ -77,15 +77,15 @@ function HeroSection() {
           {/* 左侧文字内容 - 70%宽度 */}
           <div className="space-y-8 animate-fade-in-up">
             {/* 品牌标识 */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-primary/20">
-              <Sparkles className="w-4 h-4 text-primary" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-purple-500/20">
+              <Sparkles className="w-4 h-4 text-purple-400" />
               <span className="text-sm font-medium">拥有贾维斯吧</span>
             </div>
             
             {/* 主标题 */}
             <h1 className="font-heading text-5xl lg:text-7xl font-bold leading-tight">
               <span className="block">60天,帮你跑通</span>
-              <span className="block gradient-text">第一个AI自动化</span>
+              <span className="block bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent">第一个AI自动化</span>
               <span className="block">业务场景</span>
             </h1>
             
@@ -99,15 +99,15 @@ function HeroSection() {
             {/* 核心卖点 */}
             <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-purple-400" />
                 <span className="text-lg">4次关键1v1辅导</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-purple-400" />
                 <span className="text-lg">定制落地方案</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-primary" />
+                <Check className="w-5 h-5 text-purple-400" />
                 <span className="text-lg">全程社群答疑</span>
               </div>
             </div>
@@ -116,7 +116,7 @@ function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Button 
                 size="lg" 
-                className="text-lg px-8 py-6 bg-gradient-to-r from-secondary to-secondary/80 hover:from-secondary/90 hover:to-secondary/70 animate-pulse-glow"
+                className="text-lg px-8 py-6 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:from-purple-500/90 hover:to-fuchsia-700 animate-pulse-glow"
                 onClick={() => document.getElementById('cta-section')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 立即预约需求诊断
@@ -125,7 +125,7 @@ function HeroSection() {
               <Button 
                 size="lg" 
                 variant="outline"
-                className="text-lg px-8 py-6 border-primary/30 hover:bg-primary/10"
+                className="text-lg px-8 py-6 border-purple-500/30 hover:bg-purple-500/10"
                 onClick={() => document.getElementById('solution-section')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 了解60天流程
@@ -135,8 +135,8 @@ function HeroSection() {
             {/* 价格预告 */}
             <div className="flex items-baseline gap-3 pt-4">
               <span className="text-muted-foreground line-through text-lg">原价 ¥19,800</span>
-              <span className="text-accent font-mono text-3xl font-bold">活动价 ¥9,800</span>
-              <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-sm font-medium">
+              <span className="text-fuchsia-400 font-mono text-3xl font-bold">活动价 ¥9,800</span>
+              <span className="px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-400 text-sm font-medium">
                 省 ¥10,000
               </span>
             </div>
@@ -199,13 +199,13 @@ function PainPointsSection() {
           {painPoints.map((point, index) => (
             <Card 
               key={index}
-              className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover"
+              className="p-6 bg-card/50 backdrop-blur-sm border-purple-500/20 card-hover"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="flex gap-4">
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                    <point.icon className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                    <point.icon className="w-6 h-6 text-purple-400" />
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -284,17 +284,17 @@ function SolutionSection() {
           {milestones.map((milestone, index) => (
             <Card 
               key={index}
-              className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 card-hover"
+              className="p-6 bg-card/50 backdrop-blur-sm border-purple-500/20 card-hover"
             >
               <div className="flex gap-4">
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                    <milestone.icon className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                    <milestone.icon className="w-6 h-6 text-purple-400" />
                   </div>
                 </div>
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-accent font-medium">{milestone.week}</span>
+                    <span className="text-sm text-fuchsia-400 font-medium">{milestone.week}</span>
                     <span className="text-sm text-muted-foreground">{milestone.duration}</span>
                   </div>
                   <h3 className="font-heading text-xl font-semibold">
@@ -311,21 +311,21 @@ function SolutionSection() {
         
         {/* 日常交付 */}
         <div className="mt-12 max-w-3xl mx-auto">
-          <Card className="p-8 bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/30">
+          <Card className="p-8 bg-gradient-to-br from-purple-500/10 to-fuchsia-500/10 border-purple-500/30">
             <h3 className="font-heading text-2xl font-bold mb-4 text-center">
               全程陪伴,不只是4次会议
             </h3>
             <div className="grid sm:grid-cols-3 gap-6 text-center">
               <div>
-                <div className="text-3xl font-bold text-primary mb-2">每周</div>
+                <div className="text-3xl font-bold text-purple-400 mb-2">每周</div>
                 <div className="text-muted-foreground">打卡反馈</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary mb-2">每天</div>
+                <div className="text-3xl font-bold text-purple-400 mb-2">每天</div>
                 <div className="text-muted-foreground">社群答疑</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-primary mb-2">随时</div>
+                <div className="text-3xl font-bold text-purple-400 mb-2">随时</div>
                 <div className="text-muted-foreground">里程碑检查</div>
               </div>
             </div>
@@ -351,7 +351,7 @@ function CaseStudySection() {
         </div>
         
         <div className="max-w-4xl mx-auto">
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20">
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div>
                 <img 
@@ -361,7 +361,7 @@ function CaseStudySection() {
                 />
               </div>
               <div className="space-y-4">
-                <div className="inline-block px-3 py-1 rounded-full bg-accent/20 text-accent text-sm font-medium">
+                <div className="inline-block px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-400 text-sm font-medium">
                   电商行业
                 </div>
                 <h3 className="font-heading text-2xl font-bold">
@@ -373,15 +373,15 @@ function CaseStudySection() {
                 </p>
                 <div className="pt-4 space-y-2">
                   <div className="flex items-center gap-2">
-                    <Check className="w-5 h-5 text-primary" />
+                    <Check className="w-5 h-5 text-purple-400" />
                     <span>60天完成从诊断到上线</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Check className="w-5 h-5 text-primary" />
+                    <Check className="w-5 h-5 text-purple-400" />
                     <span>每月节省人力成本¥15,000+</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Check className="w-5 h-5 text-primary" />
+                    <Check className="w-5 h-5 text-purple-400" />
                     <span>客户响应速度提升3倍</span>
                   </div>
                 </div>
@@ -430,14 +430,14 @@ function MentorsSection() {
         
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Alex导师 */}
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20 card-hover">
             <div className="space-y-4">
               <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-3xl font-bold">
                 A
               </div>
               <div>
                 <h3 className="font-heading text-2xl font-bold mb-2">Alex</h3>
-                <p className="text-primary font-medium mb-4">n8n实战专家 · AI自动化架构师</p>
+                <p className="text-purple-400 font-medium mb-4">n8n实战专家 · AI自动化架构师</p>
                 <p className="text-muted-foreground mb-4">
                   5年AI自动化实战经验,帮助100+企业落地自动化方案。
                   精通n8n、AI Agent开发、业务流程设计,擅长将复杂业务需求转化为可落地的自动化方案。
@@ -453,14 +453,14 @@ function MentorsSection() {
           </Card>
           
           {/* Michael导师 */}
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover">
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20 card-hover">
             <div className="space-y-4">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-3xl font-bold">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-accent flex items-center justify-center text-3xl font-bold">
                 M
               </div>
               <div>
                 <h3 className="font-heading text-2xl font-bold mb-2">Michael</h3>
-                <p className="text-primary font-medium mb-4">自动化架构师 · 业务流程专家</p>
+                <p className="text-purple-400 font-medium mb-4">自动化架构师 · 业务流程专家</p>
                 <p className="text-muted-foreground mb-4">
                   深耕企业数字化转型领域,擅长从业务视角设计自动化方案。
                   帮助多家企业实现从0到1的自动化落地,注重方案的可维护性和可扩展性。
@@ -477,7 +477,7 @@ function MentorsSection() {
         </div>
         
         <div className="text-center mt-12">
-          <Card className="inline-block p-6 bg-gradient-to-r from-primary/20 to-secondary/20 border-primary/30">
+          <Card className="inline-block p-6 bg-gradient-to-r from-primary/20 to-secondary/20 border-purple-500/30">
             <p className="text-lg font-medium">
               "我们不只是教你工具,更陪你跑通业务场景"
             </p>
@@ -514,7 +514,7 @@ function PricingSection() {
         </div>
         
         <div className="max-w-2xl mx-auto">
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20">
             <div className="space-y-4 mb-6">
               {valueItems.map((item, index) => (
                 <div key={index} className="flex justify-between items-center py-3 border-b border-border/50 last:border-0">
@@ -524,7 +524,7 @@ function PricingSection() {
               ))}
             </div>
             
-            <div className="border-t-2 border-primary/30 pt-6 space-y-4">
+            <div className="border-t-2 border-purple-500/30 pt-6 space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-xl font-bold">总价值</span>
                 <span className="font-mono text-3xl font-bold">¥{totalValue.toLocaleString()}</span>
@@ -532,17 +532,17 @@ function PricingSection() {
               
               <div className="flex justify-between items-center">
                 <span className="text-xl font-bold">当前活动价</span>
-                <span className="font-mono text-4xl font-bold text-accent">¥9,800</span>
+                <span className="font-mono text-4xl font-bold text-fuchsia-400">¥9,800</span>
               </div>
               
               <div className="flex justify-between items-center">
                 <span className="text-xl font-bold">你省下了</span>
-                <span className="font-mono text-3xl font-bold text-primary">¥{(totalValue - 9800).toLocaleString()}</span>
+                <span className="font-mono text-3xl font-bold text-purple-400">¥{(totalValue - 9800).toLocaleString()}</span>
               </div>
             </div>
             
             <div className="mt-8 p-4 rounded-lg bg-accent/10 border border-accent/30">
-              <p className="text-center text-accent font-medium">
+              <p className="text-center text-fuchsia-400 font-medium">
                 💰 相当于<span className="text-2xl font-bold mx-2">{((totalValue - 9800) / totalValue * 100).toFixed(0)}%</span>的折扣
               </p>
             </div>
@@ -594,14 +594,14 @@ function CountdownSection() {
     <section className="py-24 bg-card/30">
       <div className="container">
         <div className="max-w-4xl mx-auto">
-          <Card className="p-12 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 border-primary/30 text-center">
+          <Card className="p-12 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 border-purple-500/30 text-center">
             <div className="space-y-8">
               <div>
                 <div className="inline-block px-4 py-2 rounded-full bg-accent text-background font-bold mb-4">
                   限时优惠
                 </div>
                 <h2 className="font-heading text-3xl lg:text-4xl font-bold mb-4">
-                  种子学员¥7,800仅剩<span className="text-accent">3</span>个名额
+                  种子学员¥7,800仅剩<span className="text-fuchsia-400">3</span>个名额
                 </h2>
                 <p className="text-lg text-muted-foreground">
                   前10名种子学员享早鸟价¥7,800,当前已报名7人
@@ -616,8 +616,8 @@ function CountdownSection() {
                   { label: '秒', value: timeLeft.seconds }
                 ].map((item, index) => (
                   <div key={index} className="space-y-2">
-                    <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 border border-primary/30">
-                      <div className="font-mono text-4xl lg:text-5xl font-bold text-primary animate-count-up">
+                    <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 border border-purple-500/30">
+                      <div className="font-mono text-4xl lg:text-5xl font-bold text-purple-400 animate-count-up">
                         {String(item.value).padStart(2, '0')}
                       </div>
                     </div>
@@ -659,13 +659,13 @@ function CTASection() {
           <p className="text-xl text-muted-foreground">
             扫描下方微信二维码,添加导师微信
             <br />
-            免费获得<span className="text-primary font-semibold">15分钟业务场景诊断</span>
+            免费获得<span className="text-purple-400 font-semibold">15分钟业务场景诊断</span>
           </p>
           
-          <Card className="p-12 bg-card/50 backdrop-blur-sm border-primary/20 inline-block">
+          <Card className="p-12 bg-card/50 backdrop-blur-sm border-purple-500/20 inline-block">
             <div className="space-y-6">
               {/* 微信二维码占位 */}
-              <div className="w-64 h-64 mx-auto bg-muted/20 rounded-lg flex items-center justify-center border-2 border-dashed border-primary/30">
+              <div className="w-64 h-64 mx-auto bg-muted/20 rounded-lg flex items-center justify-center border-2 border-dashed border-purple-500/30">
                 <div className="text-center space-y-2">
                   <div className="text-6xl">📱</div>
                   <div className="text-sm text-muted-foreground">微信二维码</div>
@@ -688,15 +688,15 @@ function CTASection() {
             </p>
             <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
               <div className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                <Check className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                 <span className="text-sm">免费业务场景诊断</span>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                <Check className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                 <span className="text-sm">定制化方案建议</span>
               </div>
               <div className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                <Check className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                 <span className="text-sm">更多成功案例分享</span>
               </div>
             </div>
@@ -746,7 +746,7 @@ function FAQSection() {
         
         <div className="max-w-3xl mx-auto space-y-4">
           {faqs.map((faq, index) => (
-            <Card key={index} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card key={index} className="p-6 bg-card/50 backdrop-blur-sm border-purple-500/20">
               <h3 className="font-heading text-lg font-semibold mb-3">
                 {faq.question}
               </h3>
@@ -763,7 +763,7 @@ function FAQSection() {
           </p>
           <Button 
             variant="outline"
-            className="border-primary/30 hover:bg-primary/10"
+            className="border-purple-500/30 hover:bg-purple-500/10"
             onClick={() => document.getElementById('cta-section')?.scrollIntoView({ behavior: 'smooth' })}
           >
             联系导师咨询
@@ -792,7 +792,7 @@ function Footer() {
               暂时不适合陪跑营?
             </p>
             <button 
-              className="text-sm text-primary hover:underline"
+              className="text-sm text-purple-400 hover:underline"
               onClick={() => {
                 alert('了解其他学习方式:\n\n1. n8n AI自动化伴学营 - ¥1,999\n   系统课程+1年社群答疑\n\n2. 知识星球 - ¥388/年\n   日常资讯+轻量问答\n\n请添加导师微信了解详情');
               }}

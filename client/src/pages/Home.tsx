@@ -507,7 +507,8 @@ function ProductComparisonSection() {
       ctaLink: "/xingqiu",
       highlight: false,
       badge: "早鸟价",
-      icon: BookOpen
+      icon: BookOpen,
+      themeColor: "blue" // 知识星球 - 蓝色系
     },
     {
       name: "n8n AI自动化伴学营",
@@ -529,7 +530,8 @@ function ProductComparisonSection() {
       ctaLink: "/bootcamp",
       highlight: false,
       badge: "限时5折",
-      icon: TrendingUp
+      icon: TrendingUp,
+      themeColor: "orange" // 伴学营 - 橙色系
     },
     {
       name: "AI自动化落地陪跑营",
@@ -552,9 +554,68 @@ function ProductComparisonSection() {
       ctaLink: "/coaching",
       highlight: true,
       badge: "最受欢迎",
-      icon: Rocket
+      icon: Rocket,
+      themeColor: "purple" // 陪跑营 - 紫色系
     }
   ];
+
+  // 根据主题色获取对应的颜色类
+  const getThemeColors = (themeColor: string) => {
+    switch(themeColor) {
+      case "blue":
+        return {
+          iconBg: "bg-blue-500/20",
+          iconText: "text-blue-400",
+          accentText: "text-blue-400",
+          accentBg: "bg-blue-500/10",
+          accentBorder: "border-blue-500/20",
+          gradientFrom: "from-blue-500/10",
+          gradientTo: "to-blue-600/5",
+          badgeBg: "bg-blue-500/20",
+          badgeText: "text-blue-300",
+          buttonGradient: "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+        };
+      case "orange":
+        return {
+          iconBg: "bg-orange-500/20",
+          iconText: "text-orange-400",
+          accentText: "text-orange-400",
+          accentBg: "bg-orange-500/10",
+          accentBorder: "border-orange-500/20",
+          gradientFrom: "from-orange-500/10",
+          gradientTo: "to-orange-600/5",
+          badgeBg: "bg-orange-500/20",
+          badgeText: "text-orange-300",
+          buttonGradient: "bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700"
+        };
+      case "purple":
+        return {
+          iconBg: "bg-purple-500/20",
+          iconText: "text-purple-400",
+          accentText: "text-purple-400",
+          accentBg: "bg-purple-500/10",
+          accentBorder: "border-purple-500/20",
+          gradientFrom: "from-purple-500/10",
+          gradientTo: "to-fuchsia-600/5",
+          badgeBg: "bg-purple-500/20",
+          badgeText: "text-purple-300",
+          buttonGradient: "bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-700"
+        };
+      default:
+        return {
+          iconBg: "bg-primary/20",
+          iconText: "text-primary",
+          accentText: "text-primary",
+          accentBg: "bg-primary/10",
+          accentBorder: "border-primary/20",
+          gradientFrom: "from-primary/10",
+          gradientTo: "to-secondary/5",
+          badgeBg: "bg-primary/20",
+          badgeText: "text-primary",
+          buttonGradient: "bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90"
+        };
+    }
+  };
   
   return (
     <section id="products-section" className="py-24 bg-gradient-to-b from-card/30 to-background">
@@ -572,7 +633,9 @@ function ProductComparisonSection() {
         </div>
         
         <div className="grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto items-start">
-          {products.map((product, index) => (
+          {products.map((product, index) => {
+            const colors = getThemeColors(product.themeColor);
+            return (
             <Card 
               key={index}
               className={`p-8 bg-card/50 backdrop-blur-sm border-primary/20 card-hover relative overflow-hidden group ${
@@ -705,7 +768,8 @@ function ProductComparisonSection() {
                 )}
               </div>
             </Card>
-          ))}
+            );
+          })}
         </div>
         
         {/* 底部提示 */}
