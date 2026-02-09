@@ -279,7 +279,7 @@ export default function BootcampPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                4 周后，你将拥有这些<span className="text-orange-400">可运行的 AI 系统</span>
+                6 周后，你将拥有这些<span className="text-orange-400">可运行的 AI 系统</span>
               </h2>
               <p className="text-slate-400 text-lg max-w-3xl mx-auto">
                 不是概念，不是笔记，不是 Demo——是真正部署在服务器上、7×24 小时运行的 AI 智能体
