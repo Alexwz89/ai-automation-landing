@@ -1010,8 +1010,8 @@ function LearningPathSection() {
       title: "AI能力深化",
       subtitle: "从调用API到构建Agent",
       tag: "伴学营",
-      color: "purple" as const,
-      gradient: "from-purple-500 to-violet-400",
+      color: "orange" as const,
+      gradient: "from-orange-500 to-amber-400",
       highlights: [
         "主流模型选型",
         "RAG知识库系统",
@@ -1042,8 +1042,8 @@ function LearningPathSection() {
       title: "商业交付",
       subtitle: "技术能力到商业方案",
       tag: "陪跑营",
-      color: "amber" as const,
-      gradient: "from-amber-500 to-orange-400",
+      color: "purple" as const,
+      gradient: "from-purple-500 to-fuchsia-400",
       highlights: [
         "需求分析拆解",
         "项目全流程交付",
@@ -1063,13 +1063,13 @@ function LearningPathSection() {
       tagBg: "bg-blue-500/15",
       hover: "hover:border-blue-500/50 hover:shadow-blue-500/20"
     },
-    purple: {
-      bg: "bg-purple-500/10",
-      border: "border-purple-500/30",
-      text: "text-purple-400",
-      dot: "bg-purple-500",
-      tagBg: "bg-purple-500/15",
-      hover: "hover:border-purple-500/50 hover:shadow-purple-500/20"
+    orange: {
+      bg: "bg-orange-500/10",
+      border: "border-orange-500/30",
+      text: "text-orange-400",
+      dot: "bg-orange-500",
+      tagBg: "bg-orange-500/15",
+      hover: "hover:border-orange-500/50 hover:shadow-orange-500/20"
     },
     emerald: {
       bg: "bg-emerald-500/10",
@@ -1079,13 +1079,13 @@ function LearningPathSection() {
       tagBg: "bg-emerald-500/15",
       hover: "hover:border-emerald-500/50 hover:shadow-emerald-500/20"
     },
-    amber: {
-      bg: "bg-amber-500/10",
-      border: "border-amber-500/30",
-      text: "text-amber-400",
-      dot: "bg-amber-500",
-      tagBg: "bg-amber-500/15",
-      hover: "hover:border-amber-500/50 hover:shadow-amber-500/20"
+    purple: {
+      bg: "bg-purple-500/10",
+      border: "border-purple-500/30",
+      text: "text-purple-400",
+      dot: "bg-purple-500",
+      tagBg: "bg-purple-500/15",
+      hover: "hover:border-purple-500/50 hover:shadow-purple-500/20"
     }
   };
 

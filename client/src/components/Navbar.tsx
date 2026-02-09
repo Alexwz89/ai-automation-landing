@@ -8,8 +8,9 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/", label: "首页" },
-    { href: "/coaching", label: "陪跑营" },
+    { href: "/xingqiu", label: "知识星球" },
     { href: "/bootcamp", label: "伴学营" },
+    { href: "/coaching", label: "陪跑营" },
   ];
 
   return (
