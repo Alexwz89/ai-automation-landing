@@ -74,7 +74,11 @@ function HeroSection() {
         <div className="max-w-4xl space-y-8 animate-fade-in-up">
           {/* 品牌标识 */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-purple-500/20">
-            <Sparkles className="w-4 h-4 text-purple-400" />
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+              alt="JARVIS" 
+              className="w-5 h-5 object-contain"
+            />
             <span className="text-sm font-medium">
               AI 自动化落地陪跑营 · 每期限 5 人
             </span>

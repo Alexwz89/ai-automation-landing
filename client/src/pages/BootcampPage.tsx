@@ -63,6 +63,15 @@ export default function BootcampPage() {
           </div>
           
           {/* 主标题 */}
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <img 
+              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/zGiaYQNoSuufrbeg.png" 
+              alt="n8n" 
+              className="w-12 h-12 md:w-16 md:h-16 object-contain"
+            />
+            <span className="text-2xl md:text-3xl text-slate-400 font-light">×</span>
+            <span className="text-2xl md:text-3xl text-orange-400 font-bold">AI Agent</span>
+          </div>
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
             <span className="text-white">6 周，从零搭建</span>
             <br />

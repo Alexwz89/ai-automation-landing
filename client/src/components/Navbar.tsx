@@ -20,9 +20,11 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/">
             <span className="flex items-center gap-2 font-heading text-xl font-bold hover:opacity-80 transition-opacity cursor-pointer">
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-primary-foreground" />
-              </span>
+              <img 
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+                alt="拥有贾维斯吧" 
+                className="w-8 h-8 rounded-lg object-contain"
+              />
               <span className="hidden sm:inline">拥有贾维斯吧</span>
             </span>
           </Link>
