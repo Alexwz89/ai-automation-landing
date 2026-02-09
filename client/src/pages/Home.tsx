@@ -491,10 +491,7 @@ function ProductComparisonSection() {
       features: [
         { text: "4大模块25节精品课(4.5小时)", highlight: true },
         { text: "官方认证课程 Level 1/2", highlight: true },
-        { text: "明星博主油管精选(中英双语)", highlight: false },
-        { text: "n8n内参&生产秘籍", highlight: false },
-        { text: "国内生态n8n实践分享", highlight: false },
-        { text: "贾维斯播客业务实战经验", highlight: false },
+        { text: "明星博主精选 + n8n内参", highlight: false },
         { text: "每人1次免费1v1咨询", highlight: false }
       ],
       cta: "查看详情",
