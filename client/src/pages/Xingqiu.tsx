@@ -75,7 +75,7 @@ function HeroSection() {
             <img 
               src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
               alt="JARVIS" 
-              className="w-20 h-20 object-contain"
+              className="w-20 h-20 object-contain rounded-xl"
             />
           </div>
           
