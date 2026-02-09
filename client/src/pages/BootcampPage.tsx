@@ -64,7 +64,7 @@ export default function BootcampPage() {
           
           {/* 主标题 */}
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-            <span className="text-white">4 周，从零搭建</span>
+            <span className="text-white">6 周，从零搭建</span>
             <br />
             <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">
               可独立部署运行的 AI 智能体
