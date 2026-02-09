@@ -558,12 +558,14 @@ function ProductComparisonSection() {
       description: "1v1定制 + 业务落地",
       subtitle: "60天跑通你的第一个自动化场景",
       features: [
-        { text: "需求诊断 + 定制落地方案 (¥5,000)", highlight: true },
-        { text: "定制学习路径 + 技术选型 (¥3,000)", highlight: false },
-        { text: "4次1v1辅导 约3小时 (¥4,500)", highlight: true },
-        { text: "60天专属社群 + 周度反馈 + 48h响应 (¥2,000)", highlight: false },
-        { text: "结营后1年运维咨询支持 (¥1,800)", highlight: false },
-        { text: "赠: 完整课程¥1,999 + 星球¥588 + API¥1,100", highlight: true }
+        { text: "需求诊断 + 定制落地方案", highlight: true },
+        { text: "定制学习路径 + 技术选型", highlight: false },
+        { text: "4次1v1辅导 约3小时", highlight: true },
+        { text: "60天专属社群 + 周度反馈 + 48h响应", highlight: false },
+        { text: "结营后1年运维咨询支持", highlight: false },
+        { text: "赠 n8n AI自动化完整课程", highlight: true },
+        { text: "赠 知识星球1年会员", highlight: true },
+        { text: "赠 贾维斯API 1000点", highlight: true }
       ],
       cta: "立即咨询",
       ctaLink: "/coaching",
