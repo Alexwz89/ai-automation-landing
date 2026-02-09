@@ -18,11 +18,13 @@ export default function Navbar() {
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold hover:opacity-80 transition-opacity">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <span className="hidden sm:inline">拥有贾维斯吧</span>
+          <Link href="/">
+            <span className="flex items-center gap-2 font-heading text-xl font-bold hover:opacity-80 transition-opacity cursor-pointer">
+              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <Sparkles className="w-4 h-4 text-primary-foreground" />
+              </span>
+              <span className="hidden sm:inline">拥有贾维斯吧</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
