@@ -50,15 +50,15 @@ RUN pnpm config set registry https://registry.npmmirror.com && \
 COPY package.json pnpm-lock.yaml ./
 COPY patches ./patches
 
-# Install dependencies (production only)
-RUN pnpm install --prod
+# Install all dependencies (need esbuild for building)
+RUN pnpm install
 
 # Copy server source
 COPY server ./server
 COPY tsconfig.json tsconfig.node.json ./
 
-# Build backend with esbuild
-RUN pnpm run build
+# Build backend with esbuild only
+RUN pnpm exec esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
 
 # ---------------------
 # Stage 3: Production
