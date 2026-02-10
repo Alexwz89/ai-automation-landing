@@ -1297,13 +1297,6 @@ function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4">联系我们</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>微信咨询: (待提供)</li>
-              <li>邮箱: (待提供)</li>
-            </ul>
-          </div>
         </div>
 
         <div className="pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
