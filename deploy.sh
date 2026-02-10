@@ -46,17 +46,35 @@ if ! command -v docker-compose &> /dev/null && ! docker compose version &> /dev/
     exit 1
 fi
 
-# 2. 停止并删除旧容器（如果存在）
+# 2. 检查必要文件
+if [ ! -f "pnpm-lock.yaml" ]; then
+    log_error "pnpm-lock.yaml 文件不存在，请确保完整克隆了仓库"
+    exit 1
+fi
+
+# 3. 停止并删除旧容器（如果存在）
 log_info "停止旧容器..."
-docker-compose down 2>/dev/null || docker compose down 2>/dev/null || true
+if docker compose version &> /dev/null; then
+    docker compose down 2>/dev/null || true
+else
+    docker-compose down 2>/dev/null || true
+fi
 
-# 3. 构建新镜像
+# 4. 构建新镜像
 log_info "构建 Docker 镜像..."
-docker-compose build --no-cache || docker compose build --no-cache
+if docker compose version &> /dev/null; then
+    docker compose build
+else
+    docker-compose build
+fi
 
-# 4. 启动容器
+# 5. 启动容器
 log_info "启动容器..."
-docker-compose up -d || docker compose up -d
+if docker compose version &> /dev/null; then
+    docker compose up -d
+else
+    docker-compose up -d
+fi
 
 # 5. 等待容器启动
 log_info "等待容器启动..."

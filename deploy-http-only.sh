@@ -32,12 +32,28 @@ if docker ps -a | grep -q "n8n-learning-website"; then
     docker-compose down 2>/dev/null || docker compose down 2>/dev/null || true
 fi
 
-# 构建并启动
+# 检查必要文件
+if [ ! -f "pnpm-lock.yaml" ]; then
+    log_error "pnpm-lock.yaml 文件不存在，请确保完整克隆了仓库"
+    exit 1
+fi
+
+# 构建并启动（兼容新旧版本的 docker-compose）
 log_info "构建 Docker 镜像..."
-docker-compose build --no-cache || docker compose build --no-cache
+if docker compose version &> /dev/null; then
+    # Docker Compose V2
+    docker compose build
+else
+    # Docker Compose V1
+    docker-compose build
+fi
 
 log_info "启动容器..."
-docker-compose up -d || docker compose up -d
+if docker compose version &> /dev/null; then
+    docker compose up -d
+else
+    docker-compose up -d
+fi
 
 # 等待启动
 sleep 5
