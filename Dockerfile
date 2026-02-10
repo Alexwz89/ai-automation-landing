@@ -48,6 +48,7 @@ RUN pnpm config set registry https://registry.npmmirror.com && \
 
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
+COPY patches ./patches
 
 # Install dependencies (production only)
 RUN pnpm install --prod
