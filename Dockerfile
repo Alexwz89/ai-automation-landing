@@ -15,15 +15,16 @@ WORKDIR /app
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@10.4.1 --activate
 
-# Configure npm registry (use Taobao mirror for faster downloads in China)
-RUN pnpm config set registry https://registry.npmmirror.com
+# Configure npm registry and timeout (use Taobao mirror for faster downloads in China)
+RUN pnpm config set registry https://registry.npmmirror.com && \
+    pnpm config set network-timeout 300000
 
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 COPY patches ./patches
 
-# Install dependencies with increased timeout
-RUN pnpm install --frozen-lockfile --network-timeout 300000
+# Install dependencies
+RUN pnpm install
 
 # Copy source code
 COPY . .
@@ -41,14 +42,15 @@ WORKDIR /app
 # Install pnpm
 RUN corepack enable && corepack prepare pnpm@10.4.1 --activate
 
-# Configure npm registry (use Taobao mirror for faster downloads in China)
-RUN pnpm config set registry https://registry.npmmirror.com
+# Configure npm registry and timeout (use Taobao mirror for faster downloads in China)
+RUN pnpm config set registry https://registry.npmmirror.com && \
+    pnpm config set network-timeout 300000
 
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install dependencies (production only) with increased timeout
-RUN pnpm install --frozen-lockfile --prod --network-timeout 300000
+# Install dependencies (production only)
+RUN pnpm install --prod
 
 # Copy server source
 COPY server ./server
