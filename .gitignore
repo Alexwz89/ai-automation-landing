@@ -107,3 +107,13 @@ temp/
 
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
+
+# Claude AI
+.claude/
+
+# Manus logs
+.manus-logs/
+
+# Deployment artifacts
+*.tar.gz
+*.zip

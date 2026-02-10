@@ -63,7 +63,7 @@ function HeroSection() {
     <section
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{
-        backgroundImage: `url('https://private-us-east-1.manuscdn.com/sessionFile/EnecpRaSP3ItsJGkxWTmC9/sandbox/7P9n7FFH38WgPxR7YbRA5o-img-1_1770466847000_na1fn_aGVyby1iZw.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvRW5lY3BSYVNQM0l0c0pHa3hXVG1DOS9zYW5kYm94LzdQOW43RkZIMzhXZ1B4UjdZYlJBNW8taW1nLTFfMTc3MDQ2Njg0NzAwMF9uYTFmbl9hR1Z5YnkxaVp3LnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=JYKSknnnpXcGyR3MUb8C92WRCfSfEnjZnfm7mxDuHwNrMkDmzfY3soKv1OjsSi7PAfYK67wfToG00akxtxO57poBAFoVY2xm~kjAEnU-ZmOj6OQU7ODZ2OcahFS8ER-DbVCNB4QYDgfyTij~m7tWDOC36lg1btEqDZgFKkw85uSdo6KpPdpfVj6wo~XBZ-7tE488SaprrKHbuUYAOdzdnxpaw5QTwVJ1whzU4-aDNi-HQPc0VCJLDJn1BABLMeYsTeMmulR~DCC2KW9kRiCZOXUNDAy3eifKIuhxEbcPpI5te7x0SXMFmty6razzcDueU-FQfeux~8DSbsSI090XaQ__')`,
+        backgroundImage: `url('/image/hero-bg.webp')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
@@ -74,9 +74,9 @@ function HeroSection() {
         <div className="max-w-4xl space-y-8 animate-fade-in-up">
           {/* 品牌标识 */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-purple-500/20">
-            <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-              alt="JARVIS" 
+            <img
+              src="/image/avatar-jarvis.png"
+              alt="JARVIS"
               className="w-5 h-5 object-contain"
             />
             <span className="text-sm font-medium">
@@ -315,11 +315,10 @@ function ValuePropositionSection() {
           {deliverables.map((item, index) => (
             <Card
               key={index}
-              className={`p-6 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-2px] ${
-                item.highlight
-                  ? "bg-gradient-to-br from-purple-500/20 to-fuchsia-500/20 border-purple-500/40"
-                  : "bg-card/50 border-purple-500/10 hover:border-purple-500/30"
-              }`}
+              className={`p-6 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-2px] ${item.highlight
+                ? "bg-gradient-to-br from-purple-500/20 to-fuchsia-500/20 border-purple-500/40"
+                : "bg-card/50 border-purple-500/10 hover:border-purple-500/30"
+                }`}
             >
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
@@ -533,62 +532,18 @@ function MentorsSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            两位导师，从"技术"和"商业"两条线帮您落地
+            两位导师，从"商业"和"技术"两条线帮您落地
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            市面上很少有训练营同时覆盖技术和商业两条线
-          </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {/* Alex */}
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-blue-500/20">
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-600/30 flex items-center justify-center border border-blue-500/20 overflow-hidden">
-                  <img 
-                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/VMXbYPzZmkVNUdAf.png" 
-                    alt="Alex" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-heading text-2xl font-bold">Alex</h3>
-                  <p className="text-blue-400 text-sm font-medium">
-                    课程定制 + AI 自动化技术导师
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                n8n AI 自动化体系课程核心开发者与主讲人。深耕 AI 自动化领域，精通 n8n 平台从基础自动化到 RAG、MCP、Multi-Agent 的全技术栈。擅长将复杂的 AI Agent 架构转化为可视化工作流。
-              </p>
-
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-blue-400">在陪跑营中负责：</p>
-                {[
-                  "1v1 需求诊断：理解业务场景，明确自动化切入点",
-                  "定制最短学习路径：从 60+ 节课中量身规划",
-                  "技术选型：帮您选择最适合的模型、工具和架构",
-                  "工作流搭建指导：关键节点排障、优化、调通",
-                  "过程保障执行人：里程碑检查、48h 卡点响应",
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <Check className="w-3.5 h-3.5 text-blue-400 flex-shrink-0 mt-1" />
-                    <span className="text-xs text-muted-foreground">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Card>
-
           {/* Michaell */}
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-fuchsia-500/20">
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <img 
-                  src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-                  alt="JARVIS" 
+                <img
+                  src="/image/avatar-jarvis.png"
+                  alt="JARVIS"
                   className="w-16 h-16 object-contain rounded-xl"
                 />
                 <div>
@@ -608,8 +563,8 @@ function MentorsSection() {
                   在陪跑营中负责：
                 </p>
                 {[
-                  "商业场景诊断：识别业务中 ROI 最高的自动化切入点",
-                  "方案可行性把关：从成本、维护、扩展性等维度评估",
+                  "商业价值评估：识别业务中 ROI 最高的自动化切入点",
+                  "可行性把关：从成本、维护、扩展性等维度评估",
                   "落地策略设计：制定从 MVP 到规模化的落地节奏",
                   "价值验证：帮您量化 AI 自动化带来的实际业务提升",
                   "结果保障共同责任人：验收标准制定、商业价值确认",
@@ -622,6 +577,49 @@ function MentorsSection() {
               </div>
             </div>
           </Card>
+
+          {/* Alex */}
+          <Card className="p-8 bg-card/50 backdrop-blur-sm border-blue-500/20">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-600/30 flex items-center justify-center border border-blue-500/20 overflow-hidden">
+                  <img
+                    src="/image/avatar-alex.png"
+                    alt="Alex"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-heading text-2xl font-bold">Alex</h3>
+                  <p className="text-blue-400 text-sm font-medium">
+                    课程定制 + AI 自动化技术导师
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                n8n AI 自动化体系课程核心开发与主讲人。深耕 AI 自动化领域，精通 n8n 平台从基础自动化到 RAG、MCP、Multi-Agent 的全技术栈。擅长将复杂的 AI Agent 架构转化为可视化工作流。
+              </p>
+
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-blue-400">在陪跑营中负责：</p>
+                {[
+                  "定制最短学习路径：从 60+ 节课中量身规划",
+                  "技术选型：帮您选择最适合的模型、工具和架构",
+                  "方案架构设计：从需求到可落地的技术方案",
+                  "工作流搭建指导：关键节点排障、优化、调通",
+                  "过程保障执行人：里程碑检查、48h 卡点响应",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-blue-400 flex-shrink-0 mt-1" />
+                    <span className="text-xs text-muted-foreground">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Card>
+
+
         </div>
 
         {/* 双导师协作流程 */}
@@ -632,11 +630,11 @@ function MentorsSection() {
             </h4>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-2">
               {[
-                { label: "您的业务场景", color: "text-white" },
+                { label: "共同诊断业务需求", color: "text-white" },
                 { label: "→", color: "text-purple-500" },
-                { label: "Alex 诊断技术可行性", color: "text-blue-400" },
-                { label: "+", color: "text-purple-500" },
-                { label: "Michaell 诊断商业价值", color: "text-fuchsia-400" },
+                { label: "Alex 定制技术路径", color: "text-blue-400" },
+                { label: "→", color: "text-purple-500" },
+                { label: "Michaell 把控商业落地", color: "text-fuchsia-400" },
                 { label: "→", color: "text-purple-500" },
                 { label: "联合输出定制方案", color: "text-purple-400" },
                 { label: "→", color: "text-purple-500" },
@@ -925,6 +923,18 @@ function CaseScenariosSection() {
             </Card>
           ))}
         </div>
+
+        <div className="text-center mt-12">
+          <a
+            href="https://believethenobtain.com/xing-ye-jie-jue-fang-an"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-1 border-b-2 border-transparent hover:border-purple-300 pb-0.5"
+          >
+            更多场景请点击链接获取 —— 拥有贾维斯吧 | 解决方案
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -1099,7 +1109,7 @@ function WhoIsItForSection() {
       <div className="container">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="font-heading text-3xl lg:text-5xl font-bold mb-4">
-            陪跑营专为这类人设计
+            陪跑营面向的人群
           </h2>
         </div>
 
@@ -1242,9 +1252,8 @@ function FAQSection() {
                   {faq.question}
                 </h3>
                 <ChevronDown
-                  className={`w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
+                  className={`w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""
+                    }`}
                 />
               </div>
               {openIndex === index && (
@@ -1300,26 +1309,45 @@ function CTASection() {
           </div>
 
           {/* 微信二维码 */}
-          <Card className="p-10 bg-card/50 backdrop-blur-sm border-purple-500/20 inline-block">
-            <div className="space-y-6">
-              <div className="w-56 h-56 mx-auto bg-muted/20 rounded-lg flex items-center justify-center border-2 border-dashed border-purple-500/30">
-                <div className="text-center space-y-2">
-                  <div className="text-5xl">📱</div>
-                  <div className="text-sm text-muted-foreground">微信二维码</div>
-                  <div className="text-xs text-muted-foreground">
-                    (请提供真实二维码)
-                  </div>
+          <div id="contact-section" className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            {/* Jarvis */}
+            <Card className="p-8 bg-card/50 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/40 transition-all duration-300">
+              <div className="flex flex-col items-center text-center space-y-6">
+                <div className="w-48 h-48 bg-white p-2 rounded-xl">
+                  <img
+                    src="/image/Jarvis_QR.png"
+                    alt="Jarvis QR Code"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-heading text-xl font-bold">Jarvis — Michaell</h3>
+                  <p className="text-sm text-muted-foreground max-w-xs mx-auto">
+                    聊聊你的业务场景，看 AI 自动化能帮你做什么
+                  </p>
                 </div>
               </div>
+            </Card>
 
-              <div className="space-y-2">
-                <p className="font-medium text-lg">预约免费诊断</p>
-                <p className="text-sm text-muted-foreground">
-                  备注"陪跑营"优先回复
-                </p>
+            {/* Alex */}
+            <Card className="p-8 bg-card/50 backdrop-blur-sm border-blue-500/20 hover:border-blue-500/40 transition-all duration-300">
+              <div className="flex flex-col items-center text-center space-y-6">
+                <div className="w-48 h-48 bg-white p-2 rounded-xl">
+                  <img
+                    src="/image/Alex_QR.png"
+                    alt="Alex QR Code"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-heading text-xl font-bold">Alex</h3>
+                  <p className="text-sm text-muted-foreground max-w-xs mx-auto">
+                    聊聊你的技术基础，帮你评估学习路径
+                  </p>
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+          </div>
 
           <div className="pt-4">
             <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">

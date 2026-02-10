@@ -9,6 +9,7 @@ import CoachingPage from "./pages/CoachingPage";
 import BootcampPage from "./pages/BootcampPage";
 import Xingqiu from "./pages/Xingqiu";
 import Navbar from "./components/Navbar";
+import ScrollToTop from "./components/ScrollToTop";
 
 function Router() {
   return (
@@ -29,6 +30,7 @@ function App() {
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
+          <ScrollToTop />
           <Navbar />
           <Router />
         </TooltipProvider>

@@ -37,6 +37,10 @@ export default function BootcampPage() {
     document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const scrollToFinalCta = () => {
+    document.getElementById('final-cta-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       {/* 返回按钮 */}
@@ -61,18 +65,18 @@ export default function BootcampPage() {
             <span className="text-slate-500">|</span>
             <span className="text-red-400 text-sm font-semibold">首发优惠进行中</span>
           </div>
-          
+
           {/* 主标题 */}
           <div className="flex items-center justify-center gap-4 mb-4">
-            <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
-              alt="JARVIS" 
+            <img
+              src="/image/avatar-jarvis.png"
+              alt="JARVIS"
               className="w-12 h-12 md:w-16 md:h-16 object-contain"
             />
             <span className="text-2xl md:text-3xl text-slate-400 font-light">+</span>
-            <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/zGiaYQNoSuufrbeg.png" 
-              alt="n8n" 
+            <img
+              src="/image/logo-n8n.png"
+              alt="n8n"
               className="w-12 h-12 md:w-16 md:h-16 object-contain"
             />
           </div>
@@ -826,7 +830,7 @@ export default function BootcampPage() {
               </div>
 
               {/* CTA */}
-              <Button size="lg" className="w-full bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-lg py-6 shadow-lg shadow-orange-500/30">
+              <Button size="lg" className="w-full bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-lg py-6 shadow-lg shadow-orange-500/30" onClick={scrollToFinalCta}>
                 立即加入伴学营 · ¥1,999 →
               </Button>
 
@@ -1171,7 +1175,7 @@ export default function BootcampPage() {
                 { q: "工作流模板可以用于商业项目吗？", a: "可以。全部 40+ 工作流模板都可以直接导入您的 n8n 平台，根据业务需求修改后用于商业交付。这些模板本身就是按商业场景设计的。" },
                 { q: "已经买了其他 AI 课程，还有必要学吗？", a: "如果您学完其他课程后，仍然没有一个可以独立运行的 AI 系统，那说明您缺的不是知识，而是一条从学到用的完整路径。这门课的终点不是「您理解了 AI」，而是「您拥有了可运行的 AI 系统」。" }
               ].map((item, idx) => (
-                <Card key={idx} className="bg-slate-800/50 border-slate-700 overflow-hidden">
+                <Card key={idx} className="bg-slate-800/50 border-slate-700 overflow-hidden pt-0 pb-0">
                   <div className="p-6 cursor-pointer hover:bg-slate-800/70 transition-colors" onClick={() => setExpandedFaq(expandedFaq === idx ? null : idx)}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg font-bold text-white pr-4">{item.q}</h3>
@@ -1193,73 +1197,92 @@ export default function BootcampPage() {
       {/* ============================================ */}
       {/* 最终 CTA - 强转化 */}
       {/* ============================================ */}
-      <section className="py-24 bg-gradient-to-b from-slate-900 to-slate-950">
+      <section id="final-cta-section" className="py-24 bg-gradient-to-b from-slate-900 to-slate-950">
         <div className="container">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-              <span className="text-white">普通人进入 AI 世界的钥匙，</span>
-              <br />
-              <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">就在您手中</span>
-            </h2>
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left Column: Main CTA */}
+              <div className="text-left space-y-8">
+                <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+                  <span className="text-white">AI应用落地的捷径，</span>
+                  <br />
+                  <span className="bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">就在这里</span>
+                </h2>
 
-            <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-              您不需要成为程序员，也不需要理解复杂的框架代码。
-              <br />
-              您只需要 <span className="text-orange-400 font-bold">4 周时间</span>，跟着课程一步步搭建——
-              <br />
-              <span className="text-white font-semibold">您就能拥有自己的 AI 智能体，让它 7×24 小时替您工作。</span>
-            </p>
+                <p className="text-xl text-slate-300 leading-relaxed">
+                  您不需要成为程序员，也不需要理解复杂的框架代码。
+                  <br />
+                  您只需要 <span className="text-orange-400 font-bold">4 周时间</span>，跟着课程一步步搭建——
+                  <br />
+                  <span className="text-white font-semibold">就能手搓出自己的 AI 各种智能体，让它 7×24 小时替您工作，逐步解放自己的双手。</span>
+                </p>
 
-            {/* 价格再次展示 */}
-            <div className="flex items-center justify-center gap-4 pt-4">
-              <span className="text-slate-500 line-through text-2xl">¥5,137</span>
-              <span className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">¥1,999</span>
-              <span className="px-3 py-1 bg-red-500/20 text-red-400 text-sm font-bold rounded-full">首发优惠</span>
-            </div>
-
-            {/* 价值强调 */}
-            <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-4">
-              {[
-                { label: "可视化搭建", sub: "不写一行代码" },
-                { label: "可独立部署", sub: "跑在您的服务器上" },
-                { label: "可持续运行", sub: "7×24 小时自动执行" }
-              ].map((item, idx) => (
-                <div key={idx} className="text-center">
-                  <p className="text-orange-400 font-bold">{item.label}</p>
-                  <p className="text-slate-500 text-sm">{item.sub}</p>
+                {/* 价格再次展示 */}
+                <div className="flex items-center gap-4 pt-4">
+                  <span className="text-slate-500 line-through text-2xl">¥5,137</span>
+                  <span className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">¥1,999</span>
+                  <span className="px-3 py-1 bg-red-500/20 text-red-400 text-sm font-bold rounded-full">首发优惠</span>
                 </div>
-              ))}
+
+                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-12 text-lg shadow-lg shadow-orange-500/30" >
+                    立即加入伴学营 · ¥1,999 →
+                  </Button>
+                </div>
+
+                {/* 保障承诺 */}
+                <div className="flex flex-wrap gap-x-6 gap-y-2 pt-4 text-sm text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-green-400" />
+                    <span>一次购买，终身学习</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <RefreshCw className="w-4 h-4 text-green-400" />
+                    <span>课程持续更新</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Gift className="w-4 h-4 text-green-400" />
+                    <span>40+ 工作流模板即买即用</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Consultation / QR Code */}
+              <div className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-8 hover:border-blue-500/30 transition-all duration-300">
+                <div className="flex flex-col items-center text-center space-y-6">
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-bold text-white">课程咨询 & 交流</h3>
+                    <p className="text-slate-400 text-base">
+                      添加我的企业微信，直接与我沟通
+                    </p>
+                  </div>
+
+                  <div className="relative group">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg opacity-30 group-hover:opacity-50 blur transition duration-200"></div>
+                    <div className="relative bg-white p-2 rounded-lg">
+                      <img
+                        src="/image/Alex_QR.png"
+                        alt="Alex Enterprise WeChat QR Code"
+                        className="w-48 h-48 md:w-56 md:h-56 object-contain"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <p className="text-blue-400 font-bold text-lg">Alex@JARVIS</p>
+                    <p className="text-slate-500 text-sm">扫码添加，备注<span className="text-white font-medium">“伴学营”</span></p>
+                  </div>
+
+
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <Button size="lg" className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white px-12 text-lg shadow-lg shadow-orange-500/30" onClick={scrollToPrice}>
-                立即加入伴学营 · ¥1,999 →
-              </Button>
+            <div className="text-center mt-16 pt-8 border-t border-slate-800/50">
+              <p className="text-slate-500 text-sm">
+                已有 n8n 自动化经验？这门课的核心课程只需 4 周，就能帮您打开 AI 世界的大门。
+              </p>
             </div>
-
-            {/* 保障承诺 */}
-            <div className="flex flex-wrap justify-center gap-6 pt-4 text-sm text-slate-400">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-green-400" />
-                <span>一次购买，终身学习</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-green-400" />
-                <span>课程持续更新</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Headphones className="w-4 h-4 text-green-400" />
-                <span>1 年社群答疑</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-green-400" />
-                <span>40+ 工作流模板即买即用</span>
-              </div>
-            </div>
-
-            <p className="text-slate-500 text-sm pt-4">
-              已有 n8n 自动化经验？这门课的核心课程只需 4 周，就能帮您打开 AI 世界的大门。
-            </p>
           </div>
         </div>
       </section>

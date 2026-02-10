@@ -73,7 +73,7 @@ function HeroSection() {
           {/* Logo组合 */}
           <div className="flex justify-center items-center">
             <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HknKZtPXdompqjPa.png" 
+              src="/image/avatar-jarvis.png" 
               alt="JARVIS" 
               className="w-20 h-20 object-contain rounded-xl"
             />
@@ -328,7 +328,7 @@ function ExclusiveResourcesSection() {
           <div className="flex justify-center gap-6 mb-12">
             <div className="text-center">
               <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/RyxVtoHVLEVzMoSI.png" 
+                src="/image/icon-qdrant.png" 
                 alt="n8n官方认证 Level 1" 
                 className="w-24 h-24 mx-auto mb-2 object-contain"
               />
@@ -336,7 +336,7 @@ function ExclusiveResourcesSection() {
             </div>
             <div className="text-center">
               <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/xVXWQzsbjKWItUEd.png" 
+                src="/image/icon-ai-agent.png" 
                 alt="n8n官方认证 Level 2" 
                 className="w-24 h-24 mx-auto mb-2 object-contain"
               />
@@ -465,7 +465,7 @@ function CTASection() {
             {/* 知识星球二维码 */}
             <div className="mb-8">
               <img 
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663032685687/HtdCyaWBzNBSbeJY.png" 
+                src="/image/icon-workflow.png" 
                 alt="知识星球二维码" 
                 className="w-full max-w-xs mx-auto rounded-xl shadow-lg"
               />
